@@ -73,6 +73,29 @@ class EvidenceTest(unittest.TestCase):
             poison(data)
             self.assertEqual(validate(data)["status"],"abstain")
 
+    def test_equal_amount_from_wrong_payment_does_not_validate(self):
+        class MislinkedPaymentStore(Store):
+            def access(self, scope, case_id, cutoff, tool, **kwargs):
+                rows=super().access(scope,case_id,cutoff,tool,**kwargs)
+                if tool=="payments":
+                    # Preserve case, availability, amount and currency. Only the
+                    # authoritative capture linkage differs.
+                    rows=[r | {"payment_id":"different-capture-same-amount"} for r in rows]
+                return rows
+
+        clean=run(self.store,"case-001")
+        self.assertEqual(clean["draft"]["status"],"draft")
+        mislinked=run(MislinkedPaymentStore(),"case-001")
+        self.assertEqual(mislinked["draft"],
+                         {"status":"abstain","reason":"payment_reference_mismatch","claims":[]})
+
+    def test_capture_citation_cannot_be_sourced_from_history_tool(self):
+        out=run(self.store,"case-001")
+        capture=out["payments"][0] | {"id":"case-001:history-capture-lookalike"}
+        out["history"].append(capture)
+        out["draft"]["claims"][1]["cite"]=[capture["id"]]
+        self.assertEqual(validate(out)["reason"],"invalid_evidence_citation")
+
     def test_strict_citations_are_invariant_to_source_delivery_order(self):
         cases=load("heldout_cases")
         # Include equally valid, independently keyed records. Most frozen

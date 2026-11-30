@@ -111,7 +111,7 @@ class Store:
         if self._scopes.get(scope.token) != scope:
             raise PermissionError("invalid scope")
         c = self._cases[scope.case_id]
-        return {k:c[k] for k in ("id","filing","family","as_of")}
+        return {k:c[k] for k in ("id","filing","family","as_of","payment_id")}
 
 
 def safe_retries(store, scope, tool, trace, fault, policy_date=None, hidden=None, policy_strict=True):
@@ -141,6 +141,7 @@ class State(TypedDict, total=False):
     case_id: str
     cutoff: str
     filing: str
+    expected_payment_id: str
     history: list | None
     payments: list | None
     policies: list | None
@@ -189,6 +190,12 @@ def validate(state):
     draft=state["draft"]
     if draft["status"]=="abstain":
         return draft
+    expected_payment_id = state.get("expected_payment_id")
+    if not expected_payment_id or any(
+        row.get("payment_id") != expected_payment_id or row.get("kind") != "captured"
+        for row in state["payments"]
+    ):
+        return abstain("payment_reference_mismatch")
     valid = {}
     for tool in TOOLS[:2]:
         for row in state[tool]:
@@ -202,10 +209,14 @@ def validate(state):
     if not (policy["effective"] <= state["filing"] and (not policy["end"] or state["filing"]<policy["end"])
             and policy["available"] <= state["cutoff"]):
         return abstain("invalid_policy_citation")
+    trusted_capture_ids = {row["id"] for row in state["payments"]}
     def content_matches(claim, r):
         match claim["type"]:
             case "effective_policy": return r["kind"]=="filing" and claim["value"]==policy["id"]
-            case "settled_capture": return r["kind"]=="captured" and claim["value"]==[r["amount_minor"],r["currency"]]
+            case "settled_capture":
+                return (r["id"] in trusted_capture_ids and r.get("payment_id") == expected_payment_id
+                        and r["kind"] == "captured"
+                        and claim["value"] == [r["amount_minor"], r["currency"]])
             case "required_document": return claim["value"]==r["kind"]==policy["required"]
             case _: return False
     claims = draft["claims"]
@@ -227,7 +238,8 @@ def run(store, case_id, *, cutoff=None, what_if=None, hidden=None, fault="none",
         filing = what_if or c["filing"]
         if iso_day(filing)>iso_day(scope.cutoff):
             raise ValueError("filing date cannot follow the as-of cutoff")
-        state = {"case_id":case_id,"cutoff":scope.cutoff,"filing":filing,"trace":[]}
+        state = {"case_id":case_id,"cutoff":scope.cutoff,"filing":filing,
+                 "expected_payment_id":c["payment_id"],"trace":[]}
         def node(tool):
             def execute(s):
                 trace = list(s["trace"])

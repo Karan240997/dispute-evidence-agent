@@ -7,6 +7,26 @@ exact citation validation recovered 20 drafts that the simpler latest-policy
 baseline withheld. That is useful evidence that the workflow handles version
 changes in this fixture, not evidence that it can decide real disputes.
 
+## Failure case: the right amount on the wrong capture
+
+Separate partial captures on the same order can have the same amount and
+currency. Matching by amount, customer, order, or even case alone can lead a
+reviewer to cite the wrong settlement. A stable-looking draft is not evidence
+that the money movement was correctly identified.
+
+**Invariant:** The case header supplies the expected payment reference. Both
+the retrieval join and the final validator enforce that reference. A
+settlement citation must come from the payments read, with the exact reference
+and matching minor units and currency. Mismatched payment rows yield an explicit
+abstention even when all other fields agree; a lookalike record from history
+cannot support the claim.
+
+**Demo:** `make verify`, then run either focused regression with
+`.venv/bin/python -m unittest discover -s tests -p test_evidence.py -k payment`
+or `-k history_tool`. The in-process fixture checks a mislinked equal-value
+capture and a lookalike history record; it does not model a live processor join,
+multiple captures per dispute, or settlement-effective timestamps.
+
 ## Two-minute walkthrough
 
 With Python 3.12 and Make, run `make demo` and open **http://127.0.0.1:8765**. The first run downloads pinned dependencies; after that the desk and evaluation are local, with no API key. To run without Make: `python3 -m venv .venv`, `.venv/bin/pip install -r requirements.lock`, then `.venv/bin/python serve.py`.
