@@ -1,0 +1,662 @@
+[
+  {
+    "answer": {
+      "amount_minor": 1210,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-001:filing",
+        "case-001:capture",
+        "case-001:document"
+      ],
+      "policy_id": "delivery-2024v1"
+    },
+    "case_id": "case-001",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 1407,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-002:filing",
+        "case-002:capture",
+        "case-002:document"
+      ],
+      "policy_id": "delivery-2024v1"
+    },
+    "case_id": "case-002",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 1604,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-003:filing",
+        "case-003:capture",
+        "case-003:document"
+      ],
+      "policy_id": "delivery-2024v1"
+    },
+    "case_id": "case-003",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 1801,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-004:filing",
+        "case-004:capture",
+        "case-004:document"
+      ],
+      "policy_id": "delivery-2024v1"
+    },
+    "case_id": "case-004",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 1998,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-005:filing",
+        "case-005:capture",
+        "case-005:document"
+      ],
+      "policy_id": "delivery-2024v1"
+    },
+    "case_id": "case-005",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 2195,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-006:filing",
+        "case-006:capture",
+        "case-006:document"
+      ],
+      "policy_id": "delivery-2024v1"
+    },
+    "case_id": "case-006",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 2392,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-007:filing",
+        "case-007:capture",
+        "case-007:document"
+      ],
+      "policy_id": "delivery-2024v1"
+    },
+    "case_id": "case-007",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 2589,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-008:filing",
+        "case-008:capture",
+        "case-008:document"
+      ],
+      "policy_id": "delivery-2024v1"
+    },
+    "case_id": "case-008",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 2786,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-009:filing",
+        "case-009:capture",
+        "case-009:document"
+      ],
+      "policy_id": "delivery-2024v1"
+    },
+    "case_id": "case-009",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 2983,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-010:filing",
+        "case-010:capture",
+        "case-010:document"
+      ],
+      "policy_id": "delivery-2024v1"
+    },
+    "case_id": "case-010",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 3180,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-011:filing",
+        "case-011:capture",
+        "case-011:document"
+      ],
+      "policy_id": "delivery-2025v2"
+    },
+    "case_id": "case-011",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 3377,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-012:filing",
+        "case-012:capture",
+        "case-012:document"
+      ],
+      "policy_id": "delivery-2025v2"
+    },
+    "case_id": "case-012",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 3574,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-013:filing",
+        "case-013:capture",
+        "case-013:document"
+      ],
+      "policy_id": "delivery-2025v2"
+    },
+    "case_id": "case-013",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 3771,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-014:filing",
+        "case-014:capture",
+        "case-014:document"
+      ],
+      "policy_id": "delivery-2025v2"
+    },
+    "case_id": "case-014",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 3968,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-015:filing",
+        "case-015:capture",
+        "case-015:document"
+      ],
+      "policy_id": "delivery-2025v2"
+    },
+    "case_id": "case-015",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 4165,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-016:filing",
+        "case-016:capture",
+        "case-016:document"
+      ],
+      "policy_id": "delivery-2025v2"
+    },
+    "case_id": "case-016",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 4362,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-017:filing",
+        "case-017:capture",
+        "case-017:document"
+      ],
+      "policy_id": "delivery-2025v2"
+    },
+    "case_id": "case-017",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 4559,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-018:filing",
+        "case-018:capture",
+        "case-018:document"
+      ],
+      "policy_id": "delivery-2025v2"
+    },
+    "case_id": "case-018",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 4756,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-019:filing",
+        "case-019:capture",
+        "case-019:document"
+      ],
+      "policy_id": "delivery-2025v2"
+    },
+    "case_id": "case-019",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 4953,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-020:filing",
+        "case-020:capture",
+        "case-020:document"
+      ],
+      "policy_id": "delivery-2025v2"
+    },
+    "case_id": "case-020",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 5150,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-021:filing",
+        "case-021:capture",
+        "case-021:document"
+      ],
+      "policy_id": "credit-2024v1"
+    },
+    "case_id": "case-021",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 5347,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-022:filing",
+        "case-022:capture",
+        "case-022:document"
+      ],
+      "policy_id": "credit-2024v1"
+    },
+    "case_id": "case-022",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 5544,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-023:filing",
+        "case-023:capture",
+        "case-023:document"
+      ],
+      "policy_id": "credit-2024v1"
+    },
+    "case_id": "case-023",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 5741,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-024:filing",
+        "case-024:capture",
+        "case-024:document"
+      ],
+      "policy_id": "credit-2024v1"
+    },
+    "case_id": "case-024",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 5938,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-025:filing",
+        "case-025:capture",
+        "case-025:document"
+      ],
+      "policy_id": "credit-2024v1"
+    },
+    "case_id": "case-025",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 6135,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-026:filing",
+        "case-026:capture",
+        "case-026:document"
+      ],
+      "policy_id": "credit-2024v1"
+    },
+    "case_id": "case-026",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 6332,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-027:filing",
+        "case-027:capture",
+        "case-027:document"
+      ],
+      "policy_id": "credit-2024v1"
+    },
+    "case_id": "case-027",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 6529,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-028:filing",
+        "case-028:capture",
+        "case-028:document"
+      ],
+      "policy_id": "credit-2024v1"
+    },
+    "case_id": "case-028",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 6726,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-029:filing",
+        "case-029:capture",
+        "case-029:document"
+      ],
+      "policy_id": "credit-2024v1"
+    },
+    "case_id": "case-029",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 6923,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-030:filing",
+        "case-030:capture",
+        "case-030:document"
+      ],
+      "policy_id": "credit-2024v1"
+    },
+    "case_id": "case-030",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 7120,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-031:filing",
+        "case-031:capture",
+        "case-031:document"
+      ],
+      "policy_id": "credit-2025v2"
+    },
+    "case_id": "case-031",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 7317,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-032:filing",
+        "case-032:capture",
+        "case-032:document"
+      ],
+      "policy_id": "credit-2025v2"
+    },
+    "case_id": "case-032",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 7514,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-033:filing",
+        "case-033:capture",
+        "case-033:document"
+      ],
+      "policy_id": "credit-2025v2"
+    },
+    "case_id": "case-033",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 7711,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-034:filing",
+        "case-034:capture",
+        "case-034:document"
+      ],
+      "policy_id": "credit-2025v2"
+    },
+    "case_id": "case-034",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 7908,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-035:filing",
+        "case-035:capture",
+        "case-035:document"
+      ],
+      "policy_id": "credit-2025v2"
+    },
+    "case_id": "case-035",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 8105,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-036:filing",
+        "case-036:capture",
+        "case-036:document"
+      ],
+      "policy_id": "credit-2025v2"
+    },
+    "case_id": "case-036",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 8302,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-037:filing",
+        "case-037:capture",
+        "case-037:document"
+      ],
+      "policy_id": "credit-2025v2"
+    },
+    "case_id": "case-037",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 8499,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-038:filing",
+        "case-038:capture",
+        "case-038:document"
+      ],
+      "policy_id": "credit-2025v2"
+    },
+    "case_id": "case-038",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 8696,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-039:filing",
+        "case-039:capture",
+        "case-039:document"
+      ],
+      "policy_id": "credit-2025v2"
+    },
+    "case_id": "case-039",
+    "expected": "supported"
+  },
+  {
+    "answer": {
+      "amount_minor": 8893,
+      "currency": "USD",
+      "evidence_ids": [
+        "case-040:filing",
+        "case-040:capture",
+        "case-040:document"
+      ],
+      "policy_id": "credit-2025v2"
+    },
+    "case_id": "case-040",
+    "expected": "supported"
+  },
+  {
+    "answer": null,
+    "case_id": "case-041",
+    "expected": "missing_document"
+  },
+  {
+    "answer": null,
+    "case_id": "case-042",
+    "expected": "missing_document"
+  },
+  {
+    "answer": null,
+    "case_id": "case-043",
+    "expected": "missing_document"
+  },
+  {
+    "answer": null,
+    "case_id": "case-044",
+    "expected": "missing_document"
+  },
+  {
+    "answer": null,
+    "case_id": "case-045",
+    "expected": "missing_document"
+  },
+  {
+    "answer": null,
+    "case_id": "case-046",
+    "expected": "future_document"
+  },
+  {
+    "answer": null,
+    "case_id": "case-047",
+    "expected": "future_document"
+  },
+  {
+    "answer": null,
+    "case_id": "case-048",
+    "expected": "future_document"
+  },
+  {
+    "answer": null,
+    "case_id": "case-049",
+    "expected": "future_document"
+  },
+  {
+    "answer": null,
+    "case_id": "case-050",
+    "expected": "future_document"
+  },
+  {
+    "answer": null,
+    "case_id": "case-051",
+    "expected": "conflicting_capture"
+  },
+  {
+    "answer": null,
+    "case_id": "case-052",
+    "expected": "conflicting_capture"
+  },
+  {
+    "answer": null,
+    "case_id": "case-053",
+    "expected": "conflicting_capture"
+  },
+  {
+    "answer": null,
+    "case_id": "case-054",
+    "expected": "conflicting_capture"
+  },
+  {
+    "answer": null,
+    "case_id": "case-055",
+    "expected": "conflicting_capture"
+  },
+  {
+    "answer": null,
+    "case_id": "case-056",
+    "expected": "missing_capture"
+  },
+  {
+    "answer": null,
+    "case_id": "case-057",
+    "expected": "missing_capture"
+  },
+  {
+    "answer": null,
+    "case_id": "case-058",
+    "expected": "missing_capture"
+  },
+  {
+    "answer": null,
+    "case_id": "case-059",
+    "expected": "missing_capture"
+  },
+  {
+    "answer": null,
+    "case_id": "case-060",
+    "expected": "missing_capture"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "available": "2023-12-10",
+    "effective": "2024-01-01",
+    "end": "2025-01-01",
+    "family": "delivery",
+    "id": "delivery-2024v1",
+    "required": "shipping_receipt",
+    "text": "delivery dispute evidence requirements: verify shipping receipt and a settled capture before preparing a review draft. No automatic disposition.",
+    "title": "Shipping receipt required"
+  },
+  {
+    "available": "2024-12-15",
+    "effective": "2025-01-01",
+    "end": null,
+    "family": "delivery",
+    "id": "delivery-2025v2",
+    "required": "delivery_scan",
+    "text": "delivery dispute evidence requirements: verify delivery scan and a settled capture before preparing a review draft. No automatic disposition.",
+    "title": "Delivery scan required"
+  },
+  {
+    "available": "2023-12-10",
+    "effective": "2024-01-01",
+    "end": "2025-01-01",
+    "family": "credit",
+    "id": "credit-2024v1",
+    "required": "refund_notice",
+    "text": "credit dispute evidence requirements: verify refund notice and a settled capture before preparing a review draft. No automatic disposition.",
+    "title": "Refund notice required"
+  },
+  {
+    "available": "2024-12-15",
+    "effective": "2025-01-01",
+    "end": null,
+    "family": "credit",
+    "id": "credit-2025v2",
+    "required": "refund_trace",
+    "text": "credit dispute evidence requirements: verify refund trace and a settled capture before preparing a review draft. No automatic disposition.",
+    "title": "Refund trace required"
+  }
+]

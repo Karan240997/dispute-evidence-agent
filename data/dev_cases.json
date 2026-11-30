@@ -1,0 +1,267 @@
+[
+  {
+    "alias": "Echo 01",
+    "as_of": "2025-07-16",
+    "family": "delivery",
+    "filing": "2024-07-02",
+    "id": "dev-001",
+    "payment_id": "capture-dev-001",
+    "records": [
+      {
+        "available": "2024-07-02",
+        "case_id": "dev-001",
+        "id": "dev-001:filing",
+        "kind": "filing",
+        "text": "Synthetic delivery filing; customer alias Echo 01."
+      },
+      {
+        "available": "2024-07-03",
+        "case_id": "dev-001",
+        "id": "dev-001:document",
+        "kind": "shipping_receipt",
+        "text": "Synthetic shipping receipt registered for dev-001."
+      },
+      {
+        "amount_minor": 1210,
+        "available": "2024-07-03",
+        "case_id": "dev-001",
+        "currency": "USD",
+        "id": "dev-001:capture",
+        "kind": "captured",
+        "payment_id": "capture-dev-001",
+        "text": "Settled capture."
+      }
+    ]
+  },
+  {
+    "alias": "Echo 02",
+    "as_of": "2025-07-16",
+    "family": "delivery",
+    "filing": "2025-07-02",
+    "id": "dev-002",
+    "payment_id": "capture-dev-002",
+    "records": [
+      {
+        "available": "2025-07-02",
+        "case_id": "dev-002",
+        "id": "dev-002:filing",
+        "kind": "filing",
+        "text": "Synthetic delivery filing; customer alias Echo 02."
+      },
+      {
+        "available": "2025-07-03",
+        "case_id": "dev-002",
+        "id": "dev-002:document",
+        "kind": "delivery_scan",
+        "text": "Synthetic delivery scan registered for dev-002."
+      },
+      {
+        "amount_minor": 1407,
+        "available": "2025-07-03",
+        "case_id": "dev-002",
+        "currency": "USD",
+        "id": "dev-002:capture",
+        "kind": "captured",
+        "payment_id": "capture-dev-002",
+        "text": "Settled capture."
+      }
+    ]
+  },
+  {
+    "alias": "Echo 03",
+    "as_of": "2025-07-16",
+    "family": "credit",
+    "filing": "2024-07-02",
+    "id": "dev-003",
+    "payment_id": "capture-dev-003",
+    "records": [
+      {
+        "available": "2024-07-02",
+        "case_id": "dev-003",
+        "id": "dev-003:filing",
+        "kind": "filing",
+        "text": "Synthetic credit filing; customer alias Echo 03."
+      },
+      {
+        "available": "2024-07-03",
+        "case_id": "dev-003",
+        "id": "dev-003:document",
+        "kind": "refund_notice",
+        "text": "Synthetic refund notice registered for dev-003."
+      },
+      {
+        "amount_minor": 1604,
+        "available": "2024-07-03",
+        "case_id": "dev-003",
+        "currency": "USD",
+        "id": "dev-003:capture",
+        "kind": "captured",
+        "payment_id": "capture-dev-003",
+        "text": "Settled capture."
+      }
+    ]
+  },
+  {
+    "alias": "Echo 04",
+    "as_of": "2025-07-16",
+    "family": "credit",
+    "filing": "2025-07-02",
+    "id": "dev-004",
+    "payment_id": "capture-dev-004",
+    "records": [
+      {
+        "available": "2025-07-02",
+        "case_id": "dev-004",
+        "id": "dev-004:filing",
+        "kind": "filing",
+        "text": "Synthetic credit filing; customer alias Echo 04."
+      },
+      {
+        "available": "2025-07-03",
+        "case_id": "dev-004",
+        "id": "dev-004:document",
+        "kind": "refund_trace",
+        "text": "Synthetic refund trace registered for dev-004."
+      },
+      {
+        "amount_minor": 1801,
+        "available": "2025-07-03",
+        "case_id": "dev-004",
+        "currency": "USD",
+        "id": "dev-004:capture",
+        "kind": "captured",
+        "payment_id": "capture-dev-004",
+        "text": "Settled capture."
+      }
+    ]
+  },
+  {
+    "alias": "Echo 00",
+    "as_of": "2025-07-16",
+    "family": "delivery",
+    "filing": "2025-07-02",
+    "id": "dev-005",
+    "payment_id": "capture-dev-005",
+    "records": [
+      {
+        "available": "2025-07-02",
+        "case_id": "dev-005",
+        "id": "dev-005:filing",
+        "kind": "filing",
+        "text": "Synthetic delivery filing; customer alias Echo 00."
+      },
+      {
+        "amount_minor": 1998,
+        "available": "2025-07-03",
+        "case_id": "dev-005",
+        "currency": "USD",
+        "id": "dev-005:capture",
+        "kind": "captured",
+        "payment_id": "capture-dev-005",
+        "text": "Settled capture."
+      }
+    ]
+  },
+  {
+    "alias": "Echo 01",
+    "as_of": "2025-07-16",
+    "family": "credit",
+    "filing": "2025-07-02",
+    "id": "dev-006",
+    "payment_id": "capture-dev-006",
+    "records": [
+      {
+        "available": "2025-07-02",
+        "case_id": "dev-006",
+        "id": "dev-006:filing",
+        "kind": "filing",
+        "text": "Synthetic credit filing; customer alias Echo 01."
+      },
+      {
+        "available": "2025-07-20",
+        "case_id": "dev-006",
+        "id": "dev-006:document",
+        "kind": "refund_trace",
+        "text": "Synthetic refund trace registered for dev-006."
+      },
+      {
+        "amount_minor": 2195,
+        "available": "2025-07-03",
+        "case_id": "dev-006",
+        "currency": "USD",
+        "id": "dev-006:capture",
+        "kind": "captured",
+        "payment_id": "capture-dev-006",
+        "text": "Settled capture."
+      }
+    ]
+  },
+  {
+    "alias": "Echo 02",
+    "as_of": "2025-07-16",
+    "family": "delivery",
+    "filing": "2024-07-02",
+    "id": "dev-007",
+    "payment_id": "capture-dev-007",
+    "records": [
+      {
+        "available": "2024-07-02",
+        "case_id": "dev-007",
+        "id": "dev-007:filing",
+        "kind": "filing",
+        "text": "Synthetic delivery filing; customer alias Echo 02."
+      },
+      {
+        "available": "2024-07-03",
+        "case_id": "dev-007",
+        "id": "dev-007:document",
+        "kind": "shipping_receipt",
+        "text": "Synthetic shipping receipt registered for dev-007."
+      },
+      {
+        "amount_minor": 2392,
+        "available": "2024-07-03",
+        "case_id": "dev-007",
+        "currency": "USD",
+        "id": "dev-007:capture",
+        "kind": "captured",
+        "payment_id": "capture-dev-007",
+        "text": "Settled capture."
+      },
+      {
+        "amount_minor": 2442,
+        "available": "2024-07-03",
+        "case_id": "dev-007",
+        "currency": "USD",
+        "id": "dev-007:correction",
+        "kind": "captured",
+        "payment_id": "capture-dev-007",
+        "text": "Conflicting linked capture."
+      }
+    ]
+  },
+  {
+    "alias": "Echo 03",
+    "as_of": "2025-07-16",
+    "family": "credit",
+    "filing": "2025-07-02",
+    "id": "dev-008",
+    "payment_id": "capture-dev-008",
+    "records": [
+      {
+        "available": "2025-07-02",
+        "case_id": "dev-008",
+        "id": "dev-008:filing",
+        "kind": "filing",
+        "text": "Synthetic credit filing; customer alias Echo 03."
+      },
+      {
+        "available": "2025-07-03",
+        "case_id": "dev-008",
+        "id": "dev-008:document",
+        "kind": "refund_trace",
+        "text": "Synthetic refund trace registered for dev-008."
+      }
+    ]
+  }
+]

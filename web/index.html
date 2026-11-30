@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute evidence | Review desk</title>
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#controls">Skip to replay controls</a>
+<header>
+  <p class="kicker">PAYMENT OPERATIONS / EVIDENCE WORKBENCH</p>
+  <h1>Evidence before disposition.</h1>
+  <p>A read-only investigation of synthetic disputes. Change the filing date, remove an artifact, or interrupt a tool to see what the workflow can still support.</p>
+</header>
+<main id="controls">
+  <form id="form" class="controls">
+    <label>Case <select id="case"></select></label>
+    <label>Filing date (what-if) <input id="date" type="date"></label>
+    <label>Evidence visibility <select id="visibility"></select></label>
+    <label>Fault scenario <select id="fault">
+      <option value="none">None</option><option value="delay">Timeout once</option><option value="duplicate">Duplicate response</option>
+      <option value="unavailable">Payment tool unavailable</option><option value="conflicting_duplicate">Conflicting duplicate</option>
+    </select></label>
+    <button id="run">Replay case</button>
+  </form>
+  <p id="state" role="status" aria-live="polite"></p>
+  <div class="panels">
+    <section aria-labelledby="draft-title">
+      <h2 id="draft-title">Review draft</h2>
+      <div id="draft"></div>
+    </section>
+    <section aria-labelledby="citations-title">
+      <h2 id="citations-title">Scoped evidence</h2>
+      <div id="citations"></div>
+    </section>
+  </div>
+  <section>
+    <h2>Release evidence</h2>
+    <p>Export the underlying case trace or score both workflows on 60 frozen synthetic cases. No model API calls or financial actions.</p>
+    <button id="trace" disabled>Export trace</button> <button id="scores">Load scorecard</button>
+    <pre id="score" aria-live="polite"></pre>
+  </section>
+</main>
+</body>
+</html>

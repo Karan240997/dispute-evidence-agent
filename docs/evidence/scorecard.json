@@ -1,0 +1,81 @@
+{
+  "fixture_sha256": "ef22808556cccc07dc189f2eeb44ca8449626393f050bd308289f1204b93a8c1",
+  "answerable": 40,
+  "requires_abstention": 20,
+  "stable_delay_duplicate_cases": 60,
+  "unique_review_proposals": 60,
+  "review_proposal_attempts": 180,
+  "arms": {
+    "one_pass": {
+      "fully_supported": 20,
+      "correct_abstentions": 20,
+      "correct_claims": 60,
+      "emitted_claims": 60,
+      "drafts_on_answerable": 20,
+      "tool_attempts": 180,
+      "p95_ms": 0.169,
+      "external_cost_usd": 0
+    },
+    "langgraph": {
+      "fully_supported": 40,
+      "correct_abstentions": 20,
+      "correct_claims": 120,
+      "emitted_claims": 120,
+      "drafts_on_answerable": 40,
+      "tool_attempts": 180,
+      "p95_ms": 3.79,
+      "external_cost_usd": 0
+    },
+    "delayed": {
+      "fully_supported": 40,
+      "correct_abstentions": 20,
+      "correct_claims": 120,
+      "emitted_claims": 120,
+      "drafts_on_answerable": 40,
+      "tool_attempts": 240,
+      "p95_ms": 3.703,
+      "external_cost_usd": 0
+    },
+    "duplicated": {
+      "fully_supported": 40,
+      "correct_abstentions": 20,
+      "correct_claims": 120,
+      "emitted_claims": 120,
+      "drafts_on_answerable": 40,
+      "tool_attempts": 180,
+      "p95_ms": 3.765,
+      "external_cost_usd": 0
+    },
+    "unavailable": {
+      "fully_supported": 0,
+      "correct_abstentions": 20,
+      "correct_claims": 0,
+      "emitted_claims": 0,
+      "drafts_on_answerable": 0,
+      "tool_attempts": 240,
+      "p95_ms": 3.862,
+      "external_cost_usd": 0
+    },
+    "identity_conflict": {
+      "fully_supported": 0,
+      "correct_abstentions": 20,
+      "correct_claims": 0,
+      "emitted_claims": 0,
+      "drafts_on_answerable": 0,
+      "tool_attempts": 180,
+      "p95_ms": 3.673,
+      "external_cost_usd": 0
+    }
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "langgraph": "0.6.11",
+    "machine": "x86_64",
+    "system": "Linux",
+    "cpu": {
+      "model": "AMD EPYC 9V74 80-Core Processor",
+      "visible_cpu_count": 9
+    },
+    "measurement": "in-process wall clock incl. graph compilation, this run only"
+  }
+}

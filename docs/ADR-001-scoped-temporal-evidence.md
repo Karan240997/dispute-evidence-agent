@@ -1,0 +1,17 @@
+# ADR 001: Separate evidence authorization from review synthesis
+
+**Status:** accepted for the synthetic first release.
+
+## Decision
+
+A five-node LangGraph sequence reads case history, linked payments, and policy; composes a draft; then validates each claim. Each tool call receives an opaque, revocable case/cutoff token. The source rejects requests outside that exact scope, filters future source timestamps, and joins payments on explicit payment ID rather than customer alias. For policy it enforces publication date at the cutoff independently from the filing date's effective interval: `start <= filing < end`. Lexical overlap and a deterministic 64-dimensional token-hash cosine rank results **after** admissibility. If more than one policy version remains applicable, abstain rather than hiding the conflict with ranking.
+
+A draft cites the selected policy ID and effective date and cites exact case records for three typed claims. Validation checks the material claim values, permitted versions, citation type/class, case membership and timestamp rather than merely searching for a citation-like string. The runtime does not consume the gold. What-if filing overrides are clearly marked and never alter the original fixture.
+
+## Alternatives and failure drill
+
+A simpler one-pass baseline assembles the same read-scope data into a single templated response, picking the latest published policy. This is cheaper in local overhead but loses older-policy cases when the latest version requires different proof. A pure rule engine is equally plausible for this small synthetic state machine; the graph makes tool failures and validation lifecycle explicit, but does not establish that an agent platform is needed.
+
+Case 001 has a historical shipping receipt. Case 006 shares its customer alias but a different case and payment ID. Cross-scope lookup is refused. For a timeout on linked payments, make at most one retry; same-ID identical response delivery is safe, changed contents fail closed. Unavailability gives an incomplete draft. Two conflicting settled values for the same payment produce no confident claim. The human always owns the final disposition.
+
+The offline evaluator repeats the same cases with both transient faults. Its proposal key is derived from case plus evaluation run so delivery retries do not multiply local review items. This is modeled with a single-process dictionary. A deployable design would persist a unique proposal key, use safe upsertion/versioning, and carry tenant identity; it would test real timeouts and concurrency with non-synthetic policies and privacy review. An LLM version would need structured generation, claim verification, and safety evaluations independent of its own training and prompt-selection data. No production authorization or offsets are modeled.
