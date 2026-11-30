@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from evidence import FAULTS, Store, load, run
 from evaluate import evaluate
+from handoff import configured
 
 WEB = Path(__file__).resolve().parent / "web"
 CASES = load("heldout_cases")
@@ -15,6 +16,9 @@ OPTIONS = [{"id":c["id"],"family":c["family"],"filing":c["filing"],"as_of":c["as
             "docs":[{"id":r["id"],"kind":r["kind"]} for r in c["records"] if r["kind"] not in ("filing","captured")
                     and r["available"]<=c["as_of"]]} for c in CASES]
 STORE = Store(CASES)
+HANDOFF = configured(STORE)
+if HANDOFF is not None:
+    OPTIONS = [case for case in OPTIONS if case["id"] in HANDOFF.allowed_cases]
 
 
 @lru_cache(maxsize=1)
@@ -46,6 +50,19 @@ class Desk(BaseHTTPRequestHandler):
             return self.respond(200,ctype+"; charset=utf-8",(WEB / name).read_bytes())
         if parsed.path=="/api/cases":
             return self.as_json(OPTIONS)
+        if parsed.path == "/api/saved":
+            if HANDOFF is None:
+                return self.as_json({"error": "Durable review storage is not configured."}, 404)
+            try:
+                args = parse_qs(parsed.query, max_num_fields=1, keep_blank_values=True)
+                if set(args) != {"case"} or len(args["case"]) != 1:
+                    raise ValueError("A single case is required.")
+                result = HANDOFF.saved(args["case"][0], "desk-v1")
+            except (ValueError, PermissionError):
+                result = None
+            if result is None:
+                return self.as_json({"error": "No saved review for this assignment."}, 404)
+            return self.as_json(result)
         if parsed.path=="/api/scorecard":
             return self.as_json(scorecard())
         if parsed.path=="/api/review":

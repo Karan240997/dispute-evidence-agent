@@ -37,3 +37,22 @@ The 60 [held-out case fixtures](data/heldout_cases.json), separate [gold](data/h
 ## Scope and limits
 
 This project runs **actual LangGraph** with a local deterministic template, hashed token-vector plus lexical retrieval, and no generative LLM, embeddings API, prompt tuning, or spend. The controlled fixture is too small and rules-based to measure open-domain behavior; no claim of real merchant, processor, legal or production data. Policy changes are invented. Timeout faults are injected responses, not measured network round trips. The server is for local demonstrations only; its internal per-run capability is not a replacement for organizational authentication/RBAC, immutable logging, isolation, encrypted retention, or independent policy sign-off. No automated or real final disposition is present.
+
+## Durable analyst handoff
+
+The graph still has only read tools. A separate worker saves its validated synthetic review trace to PostgreSQL. The primary key is the tenant, case and review revision. Concurrent redelivery leaves one row. A callback with different evidence under the same revision fails and preserves the first trace.
+
+Install the locked dependencies and point the following commands at a disposable PostgreSQL 16 database. Set `REVIEW_DATABASE_URL` to its connection URI in your environment. The assignment below is configured by the demo operator. Requests can only select a case within that assignment.
+
+```sh
+export REVIEW_TENANT=demo-bank
+export REVIEW_CASES=case-001,case-052
+.venv/bin/python handoff.py init
+.venv/bin/python handoff.py propose --case case-001
+.venv/bin/python handoff.py propose --case case-001
+.venv/bin/python serve.py
+```
+
+The second proposal returns `created: false`. Select case-001 on the review desk and click **View saved handoff** to inspect the original trace even after restarting the server. The desk reads revision `desk-v1`. Use `handoff.py show --case ... --revision ...` to inspect another revision. Desk replays and what-if controls do not submit proposals. The operator configures tenant assignments and trusted synthetic sources. Anyone who can read or change the database directly is outside this local application-level isolation model.
+
+Run `.venv/bin/python handoff_drill.py` on a disposable database to exercise two independent writer processes, worker death after commit and before acknowledgment, restart, and same-case-ID tenant separation. See the [PostgreSQL drill results](docs/evidence/handoff-postgres.json), [five new challenge cases and separate quality denominators](docs/evidence/handoff-challenge.json), and [CI runs](https://github.com/Karan240997/dispute-evidence-agent/actions/workflows/ci.yml). The separate 60-case benchmark above still measures its original in-memory gate. The handoff stores a review item only. An analyst retains authority over a final dispute decision.

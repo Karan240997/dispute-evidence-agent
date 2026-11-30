@@ -1,0 +1,127 @@
+{
+  "answerable": 2,
+  "fully_supported": 2,
+  "must_abstain": 3,
+  "correct_abstentions": 3,
+  "valid_claim_citations": 6,
+  "emitted_claim_citations": 6,
+  "outcomes": [
+    {
+      "scenario": "anniversary",
+      "case": "challenge-anniversary",
+      "fault": "none",
+      "expected": "draft",
+      "draft": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2024v1",
+            "cite": [
+              "challenge-anniversary:filing"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              7961,
+              "USD"
+            ],
+            "cite": [
+              "challenge-anniversary:capture"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "shipping_receipt",
+            "cite": [
+              "challenge-anniversary:document"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "retry",
+      "case": "challenge-retry",
+      "fault": "delay",
+      "expected": "draft",
+      "draft": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2025v2",
+            "cite": [
+              "challenge-retry:filing"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              7961,
+              "USD"
+            ],
+            "cite": [
+              "challenge-retry:capture"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "delivery_scan",
+            "cite": [
+              "challenge-retry:document"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "alias",
+      "case": "challenge-alias",
+      "fault": "none",
+      "expected": "abstain",
+      "draft": {
+        "status": "abstain",
+        "reason": "missing_document",
+        "claims": []
+      }
+    },
+    {
+      "scenario": "conflict",
+      "case": "challenge-conflict",
+      "fault": "none",
+      "expected": "abstain",
+      "draft": {
+        "status": "abstain",
+        "reason": "conflicting_capture",
+        "claims": []
+      }
+    },
+    {
+      "scenario": "outage",
+      "case": "challenge-outage",
+      "fault": "unavailable",
+      "expected": "abstain",
+      "draft": {
+        "status": "abstain",
+        "reason": "evidence_tool_incomplete",
+        "claims": []
+      }
+    }
+  ]
+}

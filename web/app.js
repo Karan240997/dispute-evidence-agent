@@ -16,6 +16,7 @@ async function request(url) {
 }
 function option(parent,value,label) { add(parent,"option",label).value=value; }
 function setCase() {
+  $("handoff").textContent="";
   const c = cases.find(c=>c.id===$("case").value);
   $("date").value=c.filing;
   $("date").max=c.as_of;
@@ -84,3 +85,15 @@ request("/api/cases").then(value=>{
   cases.forEach(c=>option($("case"),c.id,c.id+" · "+c.family));
   setCase();replay();
 }).catch(err=>$("state").textContent=err.message);
+
+$("saved").addEventListener("click", async () => {
+  const caseId = $("case").value;
+  const target = $("handoff");
+  target.textContent = "Loading saved handoff…";
+  try {
+    const saved = await request("/api/saved?" + new URLSearchParams({case:caseId}));
+    if ($("case").value === caseId) target.textContent = JSON.stringify(saved, null, 2);
+  } catch (err) {
+    if ($("case").value === caseId) target.textContent = err.message;
+  }
+});

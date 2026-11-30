@@ -1,0 +1,13 @@
+{
+  "database": "PostgreSQL",
+  "server_version_num": 160002,
+  "concurrent_workers": 2,
+  "concurrent_insertions": 1,
+  "crash_exit_after_commit": 37,
+  "rows_after_redelivery": 1,
+  "cross_case_calls_denied": 2,
+  "cross_case_calls_attempted": 2,
+  "cross_tenant_read_before_own_save": "empty",
+  "same_case_id_independent_tenants": 2,
+  "changed_replay_first_trace_preserved": true
+}
