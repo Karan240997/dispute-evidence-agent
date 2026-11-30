@@ -73,6 +73,33 @@ class EvidenceTest(unittest.TestCase):
             poison(data)
             self.assertEqual(validate(data)["status"],"abstain")
 
+    def test_strict_citations_are_invariant_to_source_delivery_order(self):
+        cases=load("heldout_cases")
+        # Include equally valid, independently keyed records. Most frozen
+        # cases have only one eligible document, so reversal alone is weak.
+        for case in cases[:40]:
+            document = next(r for r in case["records"] if r["kind"] not in {"filing", "captured"})
+            case["records"].append(document | {"id": document["id"] + ":second"})
+        reversed_cases = [c | {"records": list(reversed(c["records"]))} for c in cases]
+        left, right = Store(cases=cases), Store(cases=reversed_cases)
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                a,b = run(left, case["id"]), run(right, case["id"])
+                self.assertEqual(a["draft"],b["draft"])
+                self.assertEqual(a["review_key"],b["review_key"])
+
+    def test_cross_tool_evidence_identity_collision_fails_closed(self):
+        rows=load("heldout_cases")
+        records=rows[0]["records"]
+        capture=next(row for row in records if row["kind"]=="captured")
+        filing=next(row for row in records if row["kind"]=="filing")
+        # Put the ambiguous identity on an additional row, rather than
+        # replacing the main citation. An uncited collision still blocks.
+        filing["id"]=capture["id"]
+        records.append(filing | {"id": "a-unique-filing"})
+        result=run(Store(cases=rows),"case-001")
+        self.assertEqual(result["draft"], {"status":"abstain","reason":"ambiguous_evidence_identity","claims":[]})
+
     def test_evaluator_rejects_insufficient_cases_and_locked_gates(self):
         result,traces=evaluate()
         self.assertEqual(result["answerable"],40)

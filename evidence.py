@@ -167,7 +167,11 @@ def render(state, strict=True):
         return abstain("conflicting_capture")
     if not filing or not docs:
         return abstain("missing_document")
-    p,d,f = payments[0],docs[0],filing[0]
+    # Strict citations are deterministic even when independent tools return
+    # equivalent rows in a different order. The legacy baseline stays fixed.
+    def choose(rows):
+        return min(rows, key=lambda row: (row["available"], row["id"])) if strict else rows[0]
+    p,d,f = map(choose, (payments, docs, filing))
     return {
         "status":"draft","reason":"analyst_review_only",
         "claims":[
@@ -185,8 +189,15 @@ def validate(state):
     draft=state["draft"]
     if draft["status"]=="abstain":
         return draft
-    valid = {r["id"]:r for tool in TOOLS[:2] for r in state[tool]
-             if r["case_id"] == state["case_id"] and r["available"] <= state["cutoff"]}
+    valid = {}
+    for tool in TOOLS[:2]:
+        for row in state[tool]:
+            if row["case_id"] != state["case_id"] or row["available"] > state["cutoff"]:
+                continue
+            prior = valid.get(row["id"])
+            if prior is not None and prior != row:
+                return abstain("ambiguous_evidence_identity")
+            valid[row["id"]] = row
     policy, = state["policies"]
     if not (policy["effective"] <= state["filing"] and (not policy["end"] or state["filing"]<policy["end"])
             and policy["available"] <= state["cutoff"]):

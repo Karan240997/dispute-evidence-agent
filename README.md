@@ -2,6 +2,11 @@
 
 **Evidence before disposition.** A simulated disputes specialist can ask what policy applied when a case was filed and what evidence is still missing. This read-only project never changes a payment, disposition, processor record, or external review queue.
 
+**Decision:** Keep this a draft-only reviewer tool. Filing-effective lookup and
+exact citation validation recovered 20 drafts that the simpler latest-policy
+baseline withheld. That is useful evidence that the workflow handles version
+changes in this fixture, not evidence that it can decide real disputes.
+
 ## Two-minute walkthrough
 
 With Python 3.12 and Make, run `make demo` and open **http://127.0.0.1:8765**. The first run downloads pinned dependencies; after that the desk and evaluation are local, with no API key. To run without Make: `python3 -m venv .venv`, `.venv/bin/pip install -r requirements.lock`, then `.venv/bin/python serve.py`.
@@ -24,6 +29,57 @@ With Python 3.12 and Make, run `make demo` and open **http://127.0.0.1:8765**. T
 The one-pass baseline has scoped reads but uses the latest published policy, not the filing-effective version. In this fixture that usually produces a conservative false abstention: high apparent citation accuracy alone hides recall loss. The graph fixes temporal selection and requires every material claim to match both its in-scope record and policy. This is an evaluation of the complete decision workflow, **not** an attribution of the gain to LangGraph or a claim about LLM accuracy.
 
 Under delayed/duplicate delivery, all 60 draft and review keys stayed stable. An in-memory unique-key gate collapsed 180 simulated review proposals to 60. It does not simulate durable, distributed exactly-once behavior. A false-conflicting duplicate fails closed. The [raw scorecard](docs/evidence/scorecard.json) preserves local p95, CPU information, fixture hash, tool counts, denominator and zero external inference cost. [Captured disagreement traces](docs/evidence/disagreements.jsonl) include the cases lost by each arm. Each sample includes in-process graph compilation; these are not remote tool or LLM timings.
+
+## Design and ownership
+
+```text
+case + as-of cutoff
+   |-- case-scoped history
+   |-- case-scoped payments (explicit payment ID)
+   |-- policy family, publication cutoff, filing-effective interval
+   v
+compose typed claims -> verify cited identity, value and timeline
+   v
+draft for human review | reasoned abstention
+```
+
+- **Evidence access and drafting are separate.** The store resolves immutable
+  case IDs, not customer aliases; exact opaque scope and cutoff are checked on
+  every tool call. The same cutoff applies to source visibility and policy
+  publication, while the filing date determines which policy was effective.
+  Retrieval ranks only admissible policies. Zero or multiple effective matches
+  are not resolved by ranking.
+- **Stable claims, honest traces.** Eligible equivalent records are cited by
+  earliest availability, then immutable ID. Reordering a delivery can change
+  its recorded tool response hash, but cannot change the resulting draft.
+  Nonidentical rows sharing one evidence ID fail closed, even across tools.
+  A new regression exercised all 60 cases in both source orders, including
+  40 with added equivalent evidence, with 60/60 identical drafts and proposal
+  keys. This is stability across input order, not a claim about concurrent
+  storage.
+- **Review ownership.** The system proposes a draft; only an analyst decides
+  disposition. The demo's in-memory review key deduplicates one case within
+  one evaluation run, not an arbitrary later case revision. The separate
+  PostgreSQL handoff below demonstrates a revisioned, atomic uniqueness
+  boundary for synthetic review items, not a production disposition system.
+
+## Failure and release gates
+
+| Check | Behavior | Evidence |
+| --- | --- | --- |
+| Policy version changes at filing boundary, or is unavailable as of review | Use one version satisfying both timelines; otherwise abstain. | Cases 001/011 and temporal tests |
+| Wrong case or evidence after cutoff | Exclude at the read boundary; also reject any invalid claim at validation. | Scope and citation tests |
+| Tool timeout, unavailable or changed duplicate payload | Retry at most once for the injected timeout; if evidence is still incomplete, emit no claims. | Scorecard delay/unavailable arms and retry tests |
+| Conflicting settlement evidence or reused cross-tool record identity | Abstain with a separate typed reason; never pick the first plausible value. | Case 052 and cross-tool identity regression |
+
+**Before a production pilot:** freeze an independent policy-version/gold set,
+including unfamiliar documents, boundary dates and incomplete case histories;
+report coverage and false-supported rates separately with reviewer disagreement.
+Require tenant isolation, durable review audit, retention controls, and replay
+of real timeout/reordering paths before opening a shadow pilot. Monitor
+abstention by reason, citation disagreements, review age and timeout budget.
+If citation or isolation checks fail, block draft delivery and route the case
+to the manual queue. None of these deployment gates are claimed complete here.
 
 ## Reproduce and inspect
 
