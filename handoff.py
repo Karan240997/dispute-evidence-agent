@@ -6,7 +6,7 @@ import os
 import psycopg
 from psycopg.types.json import Jsonb
 
-from evidence import Store, run
+from evidence import Store, digest, run
 
 
 def initialize(dsn):
@@ -37,6 +37,19 @@ def initialize(dsn):
                     REFERENCES analyst_review_proposals (tenant_id, case_id, run_id)
             )
         ''')
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS analyst_review_acks (
+                tenant_id text NOT NULL,
+                case_id text NOT NULL,
+                run_id text NOT NULL,
+                trace_sha256 text NOT NULL,
+                analyst text NOT NULL,
+                PRIMARY KEY (tenant_id, case_id, run_id),
+                FOREIGN KEY (tenant_id, case_id, run_id)
+                    REFERENCES analyst_review_proposals (tenant_id, case_id, run_id)
+            )
+        """)
 
 
 class RevisionConflict(ValueError):
@@ -130,18 +143,54 @@ class ReviewDesk:
             """, (*scope, parent_id, child_id))
         return True
 
+    def acknowledge(self, case_id, revision, trace_sha256, analyst):
+        """Record receipt of this exact trace while the revision is still current."""
+        self.authorize(case_id)
+        if not analyst or not analyst.strip():
+            raise ValueError("A configured analyst identity is required.")
+        key = (self.tenant_id, case_id, revision)
+        with psycopg.connect(self.dsn) as connection:
+            # Revision appends and ACKs serialize on the same parent row.
+            row = connection.execute("""
+                SELECT trace FROM analyst_review_proposals
+                WHERE tenant_id = %s AND case_id = %s AND run_id = %s FOR UPDATE
+            """, key).fetchone()
+            if not row or digest(row[0]) != trace_sha256:
+                raise RevisionConflict("The revision or trace digest does not match this assignment.")
+            successor = connection.execute("""
+                SELECT 1 FROM analyst_review_revisions
+                WHERE tenant_id = %s AND case_id = %s AND parent_id = %s
+            """, key).fetchone()
+            if successor:
+                raise RevisionConflict("This revision was superseded. Read the current trace first.")
+            created = connection.execute("""
+                INSERT INTO analyst_review_acks (tenant_id, case_id, run_id, trace_sha256, analyst)
+                VALUES (%s, %s, %s, %s, %s) ON CONFLICT DO NOTHING RETURNING 1
+            """, (*key, trace_sha256, analyst)).fetchone()
+            if not created:
+                prior = connection.execute("""
+                    SELECT trace_sha256, analyst FROM analyst_review_acks
+                    WHERE tenant_id = %s AND case_id = %s AND run_id = %s
+                """, key).fetchone()
+                if prior != (trace_sha256, analyst):
+                    raise RevisionConflict("A different analyst already acknowledged this revision.")
+            return bool(created)
+
     def history(self, case_id):
         """List only this assignment, including pre-migration proposals as unlinked roots."""
         self.authorize(case_id)
         with psycopg.connect(self.dsn) as connection:
             rows = connection.execute("""
-                SELECT p.run_id, r.parent_id, p.trace->'draft'
+                SELECT p.run_id, r.parent_id, p.trace, a.analyst
                 FROM analyst_review_proposals AS p LEFT JOIN analyst_review_revisions AS r
                   ON (p.tenant_id, p.case_id, p.run_id) = (r.tenant_id, r.case_id, r.child_id)
+                LEFT JOIN analyst_review_acks AS a
+                  ON (p.tenant_id, p.case_id, p.run_id) = (a.tenant_id, a.case_id, a.run_id)
                 WHERE p.tenant_id = %s AND p.case_id = %s ORDER BY p.run_id
             """, (self.tenant_id, case_id)).fetchall()
-        return [{"revision": name, "parent": parent, "status": draft["status"],
-                 "settlement": settlement(draft)} for name, parent, draft in rows]
+        return [{"revision": name, "parent": parent, "status": trace["draft"]["status"],
+                 "settlement": settlement(trace["draft"]), "trace_sha256": digest(trace),
+                 "acknowledged_by": analyst} for name, parent, trace, analyst in rows]
 
     @staticmethod
     def _read(connection, key):
@@ -169,11 +218,12 @@ def configured(source):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("init", "propose", "show", "revise", "history"))
+    parser.add_argument("action", choices=("init", "propose", "show", "revise", "history", "ack"))
     parser.add_argument("--case", default="case-001")
     parser.add_argument("--revision", default="desk-v1")
     parser.add_argument("--parent", help="expected parent revision for revise")
     parser.add_argument("--case-fixture", help="trusted local JSON array of synthetic case records")
+    parser.add_argument("--trace-sha256", help="digest displayed for the exact saved revision")
     args = parser.parse_args()
     if args.case_fixture:
         with open(args.case_fixture, encoding="utf-8") as source:
@@ -191,6 +241,14 @@ if __name__ == "__main__":
         if not args.parent:
             parser.error("revise requires --parent")
         print(json.dumps({"created": desk.revise(args.case, args.parent, args.revision)}))
+    elif args.action == "ack":
+        if not args.trace_sha256 or not os.getenv("REVIEW_ANALYST"):
+            parser.error("ack requires --trace-sha256 and a configured REVIEW_ANALYST.")
+        try:
+            created = desk.acknowledge(args.case, args.revision, args.trace_sha256, os.environ["REVIEW_ANALYST"])
+        except RevisionConflict as error:
+            parser.exit(2, str(error) + "\n")
+        print(json.dumps({"created": created, "revision": args.revision, "trace_sha256": args.trace_sha256}))
     elif args.action == "history":
         print(json.dumps(desk.history(args.case), indent=2))
     else:

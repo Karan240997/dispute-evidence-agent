@@ -150,3 +150,16 @@ The worker locks the expected parent in PostgreSQL and atomically inserts the ne
 `.venv/bin/python revision_drill.py` exercises two independent database connections presenting different corrections to one parent and verifies tenant isolation. [Measured race and replay results](docs/evidence/revision-race.json) are reproduced in CI. The race uses two local worker threads with independent PostgreSQL connections; the separate crash drill above uses independent operating-system processes.
 
 With Playwright installed and the seeded desk running, `python tests/revision_browser_smoke.py` checks the original and corrected evidence at desktop and mobile widths. Set `CHROMIUM_BINARY` to use a local Chromium executable.
+
+
+### Acknowledge the exact reviewed trace
+
+Select the corrected handoff and copy its displayed SHA-256 into the shell variable `TRACE_SHA256`. To record a synthetic analyst receipt, set `REVIEW_ANALYST=demo-analyst` in the worker environment and run:
+
+```sh
+.venv/bin/python handoff.py ack --case case-001 --revision capture-corrected --trace-sha256 "$TRACE_SHA256"
+```
+
+Reload **View saved handoff** to see the receipt. The trusted demo operator supplies the analyst identity. The browser remains read-only. The receipt only records who reviewed that exact trace. It never changes the dispute disposition. Acknowledging and revising lock the same stored revision. If the correction commits first, the stale callback is rejected. If the receipt commits first, it remains on the old revision; the correction requires a new acknowledgment. An identical retry on a current revision adds no receipt.
+
+`.venv/bin/python ack_drill.py` reproduces both commit orders and a simultaneous two-connection race. [Raw acknowledgment outcomes](docs/evidence/revision-acks.json) include separate counts for stale revisions, wrong trace digests and successful current-revision receipts.

@@ -1,0 +1,13 @@
+{
+  "callback_orderings_checked": [
+    "ack-first",
+    "revision-first",
+    "concurrent"
+  ],
+  "old_ack_inherited_by_successor": 0,
+  "stale_ack_rejections": 3,
+  "wrong_digest_rejections": 3,
+  "successful_current_revision_receipts": 3,
+  "duplicate_receipts_added": 0,
+  "cross_tenant_ack_rejected": true
+}

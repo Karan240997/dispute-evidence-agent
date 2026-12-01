@@ -122,6 +122,11 @@ async function showRevision() {
     if (seq !== savedCall) return;
     const target = $("revision-changes");
     target.replaceChildren();
+    const superseded = revisions.some(r => r.parent === item.revision);
+    const receipt = item.acknowledged_by ? "Acknowledged by " + item.acknowledged_by
+      : (superseded ? "No acknowledgment recorded" : "Awaiting acknowledgment");
+    add(target, "p", (superseded ? "Superseded revision · " : "Current revision · ") + receipt);
+    add(target, "p", "Trace SHA-256 · " + item.trace_sha256, "trace-digest");
     if (previous) {
       add(target, "h3", "Evidence changes from " + item.parent);
       const list = add(target, "ul", "");
