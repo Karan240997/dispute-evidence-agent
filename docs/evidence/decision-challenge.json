@@ -1,0 +1,1269 @@
+{
+  "fixture_sha256": "a3a6a3506047a45ee87fe7abd428c4473ae21686d19d9f0852f4bd1136558e01",
+  "by_category": {
+    "corrected_amounts": {
+      "coverage_drafts_over_cases": [
+        6,
+        8
+      ],
+      "fully_supported_over_answerable": [
+        6,
+        6
+      ],
+      "correct_abstentions_over_required": [
+        2,
+        2
+      ],
+      "valid_over_emitted_claim_citations": [
+        18,
+        18
+      ]
+    },
+    "changed_policies": {
+      "coverage_drafts_over_cases": [
+        5,
+        8
+      ],
+      "fully_supported_over_answerable": [
+        5,
+        5
+      ],
+      "correct_abstentions_over_required": [
+        3,
+        3
+      ],
+      "valid_over_emitted_claim_citations": [
+        15,
+        15
+      ]
+    },
+    "missing_evidence": {
+      "coverage_drafts_over_cases": [
+        2,
+        8
+      ],
+      "fully_supported_over_answerable": [
+        2,
+        2
+      ],
+      "correct_abstentions_over_required": [
+        6,
+        6
+      ],
+      "valid_over_emitted_claim_citations": [
+        6,
+        6
+      ]
+    },
+    "tenant_collisions": {
+      "coverage_drafts_over_cases": [
+        5,
+        8
+      ],
+      "fully_supported_over_answerable": [
+        5,
+        5
+      ],
+      "correct_abstentions_over_required": [
+        3,
+        3
+      ],
+      "valid_over_emitted_claim_citations": [
+        15,
+        15
+      ]
+    }
+  },
+  "total": {
+    "coverage_drafts_over_cases": [
+      18,
+      32
+    ],
+    "fully_supported_over_answerable": [
+      18,
+      18
+    ],
+    "correct_abstentions_over_required": [
+      14,
+      14
+    ],
+    "valid_over_emitted_claim_citations": [
+      54,
+      54
+    ]
+  },
+  "postgresql": {
+    "pairs_passed": 4,
+    "pairs_attempted": 4,
+    "tenant_scoped_saved_drafts_checked": 8
+  },
+  "failed_cases": [],
+  "outcomes": [
+    {
+      "scenario": "a1",
+      "category": "corrected_amounts",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2025v2",
+            "cite": [
+              "a1:filing"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              1000,
+              "USD"
+            ],
+            "cite": [
+              "a1:revised"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "delivery_scan",
+            "cite": [
+              "a1:doc"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      },
+      "prior_snapshot_draft": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2025v2",
+            "cite": [
+              "a1:filing"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              875,
+              "USD"
+            ],
+            "cite": [
+              "a1:capture"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "delivery_scan",
+            "cite": [
+              "a1:doc"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "a2",
+      "category": "corrected_amounts",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2024v1",
+            "cite": [
+              "a2:filing"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              29,
+              "EUR"
+            ],
+            "cite": [
+              "a2:revised"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_notice",
+            "cite": [
+              "a2:doc"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          }
+        ]
+      },
+      "prior_snapshot_draft": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2024v1",
+            "cite": [
+              "a2:filing"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              24,
+              "EUR"
+            ],
+            "cite": [
+              "a2:capture"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_notice",
+            "cite": [
+              "a2:doc"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "a3",
+      "category": "corrected_amounts",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2024v1",
+            "cite": [
+              "a3:filing"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              5350,
+              "USD"
+            ],
+            "cite": [
+              "a3:revised"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "shipping_receipt",
+            "cite": [
+              "a3:doc"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          }
+        ]
+      },
+      "prior_snapshot_draft": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2024v1",
+            "cite": [
+              "a3:filing"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              5400,
+              "USD"
+            ],
+            "cite": [
+              "a3:capture"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "shipping_receipt",
+            "cite": [
+              "a3:doc"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "a4",
+      "category": "corrected_amounts",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2025v2",
+            "cite": [
+              "a4:filing"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              0,
+              "USD"
+            ],
+            "cite": [
+              "a4:revised"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_trace",
+            "cite": [
+              "a4:doc"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      },
+      "prior_snapshot_draft": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2025v2",
+            "cite": [
+              "a4:filing"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              7,
+              "USD"
+            ],
+            "cite": [
+              "a4:capture"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_trace",
+            "cite": [
+              "a4:doc"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "a5",
+      "category": "corrected_amounts",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "conflicting_capture",
+        "claims": []
+      },
+      "prior_snapshot_draft": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2025v2",
+            "cite": [
+              "a5:filing"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              1610,
+              "EUR"
+            ],
+            "cite": [
+              "a5:capture"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "delivery_scan",
+            "cite": [
+              "a5:doc"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "a6",
+      "category": "corrected_amounts",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2025v2",
+            "cite": [
+              "a6:filing"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              7500,
+              "USD"
+            ],
+            "cite": [
+              "a6:capture"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "delivery_scan",
+            "cite": [
+              "a6:doc"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      },
+      "prior_snapshot_draft": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2025v2",
+            "cite": [
+              "a6:filing"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              7500,
+              "USD"
+            ],
+            "cite": [
+              "a6:capture"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "delivery_scan",
+            "cite": [
+              "a6:doc"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "a7",
+      "category": "corrected_amounts",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "missing_capture",
+        "claims": []
+      },
+      "prior_snapshot_draft": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2025v2",
+            "cite": [
+              "a7:filing"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              400,
+              "EUR"
+            ],
+            "cite": [
+              "a7:capture"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_trace",
+            "cite": [
+              "a7:doc"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "a8",
+      "category": "corrected_amounts",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2024v1",
+            "cite": [
+              "a8:filing"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              125,
+              "USD"
+            ],
+            "cite": [
+              "a8:capture"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_notice",
+            "cite": [
+              "a8:doc"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          }
+        ]
+      },
+      "prior_snapshot_draft": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2024v1",
+            "cite": [
+              "a8:filing"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              125,
+              "USD"
+            ],
+            "cite": [
+              "a8:capture"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_notice",
+            "cite": [
+              "a8:doc"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "p1",
+      "category": "changed_policies",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2024v1",
+            "cite": [
+              "p1:filing"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              100,
+              "USD"
+            ],
+            "cite": [
+              "p1:capture"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "shipping_receipt",
+            "cite": [
+              "p1:doc"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "p2",
+      "category": "changed_policies",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2025v2",
+            "cite": [
+              "p2:filing"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              101,
+              "EUR"
+            ],
+            "cite": [
+              "p2:capture"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "delivery_scan",
+            "cite": [
+              "p2:doc"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "p3",
+      "category": "changed_policies",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2024v1",
+            "cite": [
+              "p3:filing"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              102,
+              "USD"
+            ],
+            "cite": [
+              "p3:capture"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_notice",
+            "cite": [
+              "p3:doc"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "p4",
+      "category": "changed_policies",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2025v2",
+            "cite": [
+              "p4:filing"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              103,
+              "EUR"
+            ],
+            "cite": [
+              "p4:capture"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_trace",
+            "cite": [
+              "p4:doc"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "p5",
+      "category": "changed_policies",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "missing_document",
+        "claims": []
+      }
+    },
+    {
+      "scenario": "p6",
+      "category": "changed_policies",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "missing_document",
+        "claims": []
+      }
+    },
+    {
+      "scenario": "p7",
+      "category": "changed_policies",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "missing_document",
+        "claims": []
+      }
+    },
+    {
+      "scenario": "p8",
+      "category": "changed_policies",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2024v1",
+            "cite": [
+              "p8:filing"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              107,
+              "EUR"
+            ],
+            "cite": [
+              "p8:capture"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_notice",
+            "cite": [
+              "p8:doc"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "m1",
+      "category": "missing_evidence",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "missing_document",
+        "claims": []
+      }
+    },
+    {
+      "scenario": "m2",
+      "category": "missing_evidence",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "missing_document",
+        "claims": []
+      }
+    },
+    {
+      "scenario": "m3",
+      "category": "missing_evidence",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "missing_document",
+        "claims": []
+      }
+    },
+    {
+      "scenario": "m4",
+      "category": "missing_evidence",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "missing_document",
+        "claims": []
+      }
+    },
+    {
+      "scenario": "m5",
+      "category": "missing_evidence",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "missing_capture",
+        "claims": []
+      }
+    },
+    {
+      "scenario": "m6",
+      "category": "missing_evidence",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2024v1",
+            "cite": [
+              "m6:filing"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              125,
+              "USD"
+            ],
+            "cite": [
+              "m6:capture"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "shipping_receipt",
+            "cite": [
+              "m6:doc"
+            ],
+            "policy_id": "delivery-2024v1",
+            "policy_effective": "2024-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "m7",
+      "category": "missing_evidence",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2025v2",
+            "cite": [
+              "m7:filing"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              126,
+              "EUR"
+            ],
+            "cite": [
+              "m7:capture"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_trace",
+            "cite": [
+              "m7:doc"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "m8",
+      "category": "missing_evidence",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "evidence_tool_incomplete",
+        "claims": []
+      }
+    },
+    {
+      "scenario": "t1",
+      "category": "tenant_collisions",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2025v2",
+            "cite": [
+              "t1:filing"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              200,
+              "USD"
+            ],
+            "cite": [
+              "t1:capture"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "delivery_scan",
+            "cite": [
+              "t1:doc"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "t2",
+      "category": "tenant_collisions",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "missing_document",
+        "claims": []
+      }
+    },
+    {
+      "scenario": "t3",
+      "category": "tenant_collisions",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2024v1",
+            "cite": [
+              "t3:filing"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              600,
+              "EUR"
+            ],
+            "cite": [
+              "t3:capture"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_notice",
+            "cite": [
+              "t3:doc"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "t4",
+      "category": "tenant_collisions",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2024v1",
+            "cite": [
+              "t4:filing"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              601,
+              "USD"
+            ],
+            "cite": [
+              "t4:capture"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_notice",
+            "cite": [
+              "t4:doc"
+            ],
+            "policy_id": "credit-2024v1",
+            "policy_effective": "2024-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "t5",
+      "category": "tenant_collisions",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "missing_document",
+        "claims": []
+      }
+    },
+    {
+      "scenario": "t6",
+      "category": "tenant_collisions",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "delivery-2025v2",
+            "cite": [
+              "t6:filing"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              300,
+              "USD"
+            ],
+            "cite": [
+              "t6:capture"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "delivery_scan",
+            "cite": [
+              "t6:doc"
+            ],
+            "policy_id": "delivery-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "t7",
+      "category": "tenant_collisions",
+      "passed": true,
+      "observed": {
+        "status": "draft",
+        "reason": "analyst_review_only",
+        "claims": [
+          {
+            "type": "effective_policy",
+            "value": "credit-2025v2",
+            "cite": [
+              "t7:filing"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "settled_capture",
+            "value": [
+              400,
+              "USD"
+            ],
+            "cite": [
+              "t7:capture"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          },
+          {
+            "type": "required_document",
+            "value": "refund_trace",
+            "cite": [
+              "t7:doc"
+            ],
+            "policy_id": "credit-2025v2",
+            "policy_effective": "2025-01-01"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "t8",
+      "category": "tenant_collisions",
+      "passed": true,
+      "observed": {
+        "status": "abstain",
+        "reason": "missing_document",
+        "claims": []
+      }
+    }
+  ]
+}
