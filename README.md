@@ -163,3 +163,19 @@ Select the corrected handoff and copy its displayed SHA-256 into the shell varia
 Reload **View saved handoff** to see the receipt. The trusted demo operator supplies the analyst identity. The browser remains read-only. The receipt only records who reviewed that exact trace. It never changes the dispute disposition. Acknowledging and revising lock the same stored revision. If the correction commits first, the stale callback is rejected. If the receipt commits first, it remains on the old revision; the correction requires a new acknowledgment. An identical retry on a current revision adds no receipt.
 
 `.venv/bin/python ack_drill.py` reproduces both commit orders and a simultaneous two-connection race. [Raw acknowledgment outcomes](docs/evidence/revision-acks.json) include separate counts for stale revisions, wrong trace digests and successful current-revision receipts.
+
+## Frozen challenge for revised evidence
+
+This separate challenge freezes the [32 inputs and gold labels](https://github.com/Karan240997/dispute-evidence-agent/blob/6aa186b9bd0f37bf2624d6f7be47a2a0345da883/data/decision_challenge.json) before the evaluator or scorecard. The graph receives each assigned case and its as-of cutoff. The scorer checks the output against the held-out label, including the exact abstention reason or all three claim values and source IDs.
+
+| Authored category | Drafts / cases | Fully supported / answerable | Correct abstentions / required | Valid / emitted citations |
+| --- | ---: | ---: | ---: | ---: |
+| Corrected amounts | 6 / 8 | 6 / 6 | 2 / 2 | 18 / 18 |
+| Changed policies | 5 / 8 | 5 / 5 | 3 / 3 | 15 / 15 |
+| Missing evidence | 2 / 8 | 2 / 2 | 6 / 6 | 6 / 6 |
+| Tenant collisions | 5 / 8 | 5 / 5 | 3 / 3 | 15 / 15 |
+| Total | 18 / 32 | 18 / 18 | 14 / 14 | 54 / 54 |
+
+The amount scenarios include authoritative replacements, an unresolved amount conflict, a future correction and a sibling payment. The scorecard also records the eight prior snapshot drafts for inspection. The PostgreSQL fixture uses the same case and revision key across two independently scoped desks in each of four pairs. All four isolated the first write, accepted the second tenant’s own review and returned the expected eight owner-specific drafts. These designed cases exercise fixed behaviors. They cannot estimate accuracy or isolation failure rates on new data.
+
+Run `python evaluate_decisions.py` for the LangGraph evaluation. With a disposable PostgreSQL database in `REVIEW_DATABASE_URL`, run `python evaluate_decisions.py --postgres` to include persisted tenant checks and compare its JSON with the [recorded outcomes](docs/evidence/decision-challenge.json). The normal unittest suite repeats the comparison and exercises PostgreSQL whenever the environment provides it.
