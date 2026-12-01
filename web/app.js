@@ -1,6 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
-let cases, latest, call = 0;
+let cases, latest, call = 0, savedCall = 0;
+let revisions = [];
 const add = (parent, name, content, cls) => {
   const e = document.createElement(name);
   e.textContent = content;
@@ -16,6 +17,8 @@ async function request(url) {
 }
 function option(parent,value,label) { add(parent,"option",label).value=value; }
 function setCase() {
+  ++savedCall;
+  $("revision-panel").hidden = true;
   $("handoff").textContent="";
   const c = cases.find(c=>c.id===$("case").value);
   $("date").value=c.filing;
@@ -86,14 +89,67 @@ request("/api/cases").then(value=>{
   setCase();replay();
 }).catch(err=>$("state").textContent=err.message);
 
-$("saved").addEventListener("click", async () => {
-  const caseId = $("case").value;
-  const target = $("handoff");
-  target.textContent = "Loading saved handoff…";
+function changedRecords(before, after) {
+  const changes = [];
+  for (const tool of ["history", "payments", "policies"]) {
+    const previous = new Map((before[tool] || []).map(r => [r.id, r]));
+    const current = new Map((after[tool] || []).map(r => [r.id, r]));
+    for (const id of new Set([...previous.keys(), ...current.keys()])) {
+      if (!previous.has(id)) changes.push(tool + " · added " + id);
+      else if (!current.has(id)) changes.push(tool + " · removed " + id);
+      else {
+        const oldRow = previous.get(id), newRow = current.get(id);
+        for (const field of new Set([...Object.keys(oldRow), ...Object.keys(newRow)])) {
+          if (JSON.stringify(oldRow[field]) !== JSON.stringify(newRow[field]))
+            changes.push(id + " · " + field + " · " + JSON.stringify(oldRow[field]) + " → " + JSON.stringify(newRow[field]));
+        }
+      }
+    }
+  }
+  for (const field of ["filing", "cutoff", "expected_payment_id"])
+    if (before[field] !== after[field]) changes.push(field + " · " + before[field] + " → " + after[field]);
+  return changes;
+}
+async function showRevision() {
+  const seq = ++savedCall, caseId = $("case").value;
+  const item = revisions.find(r => r.revision === $("revision").value);
+  if (!item) return;
+  const fetchSaved = revision => request("/api/saved?" + new URLSearchParams({case:caseId, revision}));
   try {
-    const saved = await request("/api/saved?" + new URLSearchParams({case:caseId}));
-    if ($("case").value === caseId) target.textContent = JSON.stringify(saved, null, 2);
+    const [current, previous] = await Promise.all([
+      fetchSaved(item.revision), item.parent ? fetchSaved(item.parent) : Promise.resolve(null)
+    ]);
+    if (seq !== savedCall) return;
+    const target = $("revision-changes");
+    target.replaceChildren();
+    if (previous) {
+      add(target, "h3", "Evidence changes from " + item.parent);
+      const list = add(target, "ul", "");
+      changedRecords(previous, current).forEach(change => add(list, "li", change));
+    } else add(target, "p", "Original saved handoff");
+    $("handoff").textContent = JSON.stringify(current, null, 2);
   } catch (err) {
-    if ($("case").value === caseId) target.textContent = err.message;
+    if (seq === savedCall) $("handoff").textContent = err.message;
+  }
+}
+$("revision").addEventListener("change", showRevision);
+$("saved").addEventListener("click", async () => {
+  const seq = ++savedCall, caseId = $("case").value;
+  $("revision-panel").hidden = true;
+  $("handoff").textContent = "Loading saved handoff…";
+  try {
+    const list = await request("/api/revisions?" + new URLSearchParams({case:caseId}));
+    if (seq !== savedCall) return;
+    revisions = list;
+    $("revision").replaceChildren();
+    if (!list.length) { $("handoff").textContent = "No saved review for this assignment."; return; }
+    list.forEach(r => option($("revision"), r.revision, r.revision + " · " + r.status));
+    const parents = new Set(list.map(r => r.parent));
+    const tip = list.find(r => r.parent && !parents.has(r.revision));
+    $("revision").value = tip ? tip.revision : list[0].revision;
+    $("revision-panel").hidden = false;
+    await showRevision();
+  } catch (err) {
+    if (seq === savedCall) $("handoff").textContent = err.message;
   }
 });

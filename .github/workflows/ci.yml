@@ -27,5 +27,6 @@ jobs:
       - run: python -m pip install -r requirements.lock
       - run: python -m unittest discover -s tests -v
       - run: python evaluate_challenge.py > local-challenge.json && diff -u docs/evidence/handoff-challenge.json local-challenge.json
+      - run: python revision_drill.py > local-revisions.json && diff -u docs/evidence/revision-race.json local-revisions.json
       - run: python evaluate.py
       - run: python generate_fixtures.py && git diff --exit-code -- data/

@@ -38,6 +38,10 @@
     <h2>Release evidence</h2>
     <p>Export the underlying case trace or score both workflows on 60 frozen synthetic cases. No model API calls or financial actions.</p>
     <button id="saved">View saved handoff</button> <button id="trace" disabled>Export trace</button> <button id="scores">Load scorecard</button>
+    <section id="revision-panel" hidden>
+      <label>Saved revision <select id="revision"></select></label>
+      <div id="revision-changes"></div>
+    </section>
     <pre id="handoff" aria-live="polite"></pre>
     <pre id="score" aria-live="polite"></pre>
   </section>

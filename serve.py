@@ -50,14 +50,19 @@ class Desk(BaseHTTPRequestHandler):
             return self.respond(200,ctype+"; charset=utf-8",(WEB / name).read_bytes())
         if parsed.path=="/api/cases":
             return self.as_json(OPTIONS)
-        if parsed.path == "/api/saved":
+        if parsed.path in {"/api/saved", "/api/revisions"}:
             if HANDOFF is None:
                 return self.as_json({"error": "Durable review storage is not configured."}, 404)
             try:
-                args = parse_qs(parsed.query, max_num_fields=1, keep_blank_values=True)
-                if set(args) != {"case"} or len(args["case"]) != 1:
-                    raise ValueError("A single case is required.")
-                result = HANDOFF.saved(args["case"][0], "desk-v1")
+                args = parse_qs(parsed.query, max_num_fields=2, keep_blank_values=True)
+                fields = {"case"} if parsed.path == "/api/revisions" else {"case", "revision"}
+                if "case" not in args or args.keys() - fields or any(len(v) != 1 or not v[0] for v in args.values()):
+                    raise ValueError("Invalid review selection.")
+                case_id = args["case"][0]
+                if parsed.path == "/api/revisions":
+                    result = HANDOFF.history(case_id)
+                else:
+                    result = HANDOFF.saved(case_id, args.get("revision", ["desk-v1"])[0])
             except (ValueError, PermissionError):
                 result = None
             if result is None:

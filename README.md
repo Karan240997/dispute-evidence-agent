@@ -129,6 +129,24 @@ export REVIEW_CASES=case-001,case-052
 .venv/bin/python serve.py
 ```
 
-The second proposal returns `created: false`. Select case-001 on the review desk and click **View saved handoff** to inspect the original trace even after restarting the server. The desk reads revision `desk-v1`. Use `handoff.py show --case ... --revision ...` to inspect another revision. Desk replays and what-if controls do not submit proposals. The operator configures tenant assignments and trusted synthetic sources. Anyone who can read or change the database directly is outside this local application-level isolation model.
+The second proposal returns `created: false`. Select case-001 on the review desk and click **View saved handoff** to inspect the original trace even after restarting the server. The desk lists saved revisions for the assigned case. Use `handoff.py show --case ... --revision ...` to inspect a specific trace from the CLI. Desk replays and what-if controls do not submit proposals. The operator configures tenant assignments and trusted synthetic sources. Anyone who can read or change the database directly is outside this local application-level isolation model.
 
 Run `.venv/bin/python handoff_drill.py` on a disposable database to exercise two independent writer processes, worker death after commit and before acknowledgment, restart, and same-case-ID tenant separation. See the [PostgreSQL drill results](docs/evidence/handoff-postgres.json), [five new challenge cases and separate quality denominators](docs/evidence/handoff-challenge.json), and [CI runs](https://github.com/Karan240997/dispute-evidence-agent/actions/workflows/ci.yml). The separate 60-case benchmark above still measures its original in-memory gate. The handoff stores a review item only. An analyst retains authority over a final dispute decision.
+
+
+## Compare revised evidence
+
+With the database and demo assignment configured above, run the following commands. The demonstration creates an original capture and a correction of 17 minor units from synthetic fixtures. Both commands can be rerun.
+
+```sh
+.venv/bin/python revision_demo.py
+.venv/bin/python serve.py
+```
+
+Choose **case-001**, then **View saved handoff**. Select **capture-corrected** to see which record and field changed. Select **capture-original** to inspect the first trace. For another trusted fixture and assignment, an operator can run `handoff.py revise --case CASE --parent OLD --revision NEW --case-fixture local-cases.json`. The browser only reads the resulting proposals.
+
+The worker locks the expected parent in PostgreSQL and atomically inserts the new trace and its parent link. One parent can have one successor. An identical retry returns the committed result, changed evidence under the same successor ID conflicts, and an unchanged evidence set cannot create a revision. Independent proposals from earlier versions remain readable as roots. The original trace stays available alongside its correction.
+
+`.venv/bin/python revision_drill.py` exercises two independent database connections presenting different corrections to one parent and verifies tenant isolation. [Measured race and replay results](docs/evidence/revision-race.json) are reproduced in CI. The race uses two local worker threads with independent PostgreSQL connections; the separate crash drill above uses independent operating-system processes.
+
+With Playwright installed and the seeded desk running, `python tests/revision_browser_smoke.py` checks the original and corrected evidence at desktop and mobile widths. Set `CHROMIUM_BINARY` to use a local Chromium executable.

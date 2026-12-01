@@ -1,0 +1,12 @@
+{
+  "concurrent_connections": 2,
+  "accepted_successors": 1,
+  "stale_writers_rejected": 1,
+  "stored_revisions": 2,
+  "unchanged_evidence_rejected": true,
+  "identical_retry_added_rows": 0,
+  "conflicting_retry_rejected": true,
+  "original_trace_preserved": true,
+  "cross_tenant_history_rows": 0,
+  "cross_tenant_parent_rejected": true
+}
