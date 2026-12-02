@@ -179,3 +179,11 @@ This separate challenge freezes the [32 inputs and gold labels](https://github.c
 The amount scenarios include authoritative replacements, an unresolved amount conflict, a future correction and a sibling payment. The scorecard also records the eight prior snapshot drafts for inspection. The PostgreSQL fixture uses the same case and revision key across two independently scoped desks in each of four pairs. All four isolated the first write, accepted the second tenant’s own review and returned the expected eight owner-specific drafts. These designed cases exercise fixed behaviors. They cannot estimate accuracy or isolation failure rates on new data.
 
 Run `python evaluate_decisions.py` for the LangGraph evaluation. With a disposable PostgreSQL database in `REVIEW_DATABASE_URL`, run `python evaluate_decisions.py --postgres` to include persisted tenant checks and compare its JSON with the [recorded outcomes](docs/evidence/decision-challenge.json). The normal unittest suite repeats the comparison and exercises PostgreSQL whenever the environment provides it.
+
+### Replay out-of-order corrections
+
+Run `python correction_replay.py` with `REVIEW_DATABASE_URL` set to a disposable PostgreSQL database. The drill delivers three corrections to a single synthetic capture in all six possible orders. It retries a missing parent in the original delivery order and treats a conflicting successor as a permanent conflict. The caller owns redelivery. PostgreSQL stores committed revisions and receipts.
+
+Across the six runs, eight initially deferred corrections recovered, eighteen duplicate corrections added no revisions and eighteen stale acknowledgment attempts were rejected. The original analyst receipt stayed on the root. The final analyst receipt was attached to the 1,222-minor-unit tip in each run. The API and desk list revisions in parent-to-child order within each independent chain, including when revision names sort differently. See the [per-order results](docs/evidence/correction-replay.json).
+
+This bounded drill reopens the desk with fresh connections. It does not exercise a durable message broker, arbitrary graph fan-out or production payment traffic.
