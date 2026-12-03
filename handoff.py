@@ -113,8 +113,13 @@ class ReviewDesk:
         if not parent_id or not child_id or parent_id == child_id:
             raise ValueError("Use two distinct, nonempty revision IDs.")
         result = run(self.source, case_id, evaluation_run=child_id)
-        scope = (self.tenant_id, case_id)
         with psycopg.connect(self.dsn) as connection:
+            return self._append_revision(connection, case_id, parent_id, child_id, result)
+
+    def _append_revision(self, connection, case_id, parent_id, child_id, result):
+        """Persist an internally generated trace inside the caller's transaction."""
+        scope = (self.tenant_id, case_id)
+        with connection.transaction():
             parent = connection.execute("""
                 SELECT trace FROM analyst_review_proposals
                 WHERE tenant_id = %s AND case_id = %s AND run_id = %s FOR UPDATE

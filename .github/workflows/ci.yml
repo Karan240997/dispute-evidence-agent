@@ -31,3 +31,4 @@ jobs:
       - run: python revision_drill.py > local-revisions.json && diff -u docs/evidence/revision-race.json local-revisions.json
       - run: python evaluate.py
       - run: python generate_fixtures.py && git diff --exit-code -- data/
+      - run: python inbox_drill.py > local-inbox.json && diff -u docs/evidence/durable-inbox.json local-inbox.json
