@@ -1,0 +1,8 @@
+{
+  "initial_missing": 3,
+  "legacy_unknown_age": 1,
+  "overdue_missing_parent": 1,
+  "successors_applied": 2,
+  "per_case_batch_limit": 1,
+  "cross_tenant_successors": 0
+}

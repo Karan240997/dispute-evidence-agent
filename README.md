@@ -186,4 +186,16 @@ Run `python inbox_drill.py` with `REVIEW_DATABASE_URL` pointing to a disposable 
 
 An internal producer sets the existing trusted `REVIEW_TENANT` and `REVIEW_CASES` configuration, initializes with `python correction_inbox.py init`, and submits a changed synthetic case with `python correction_inbox.py enqueue --case case-001 --parent original --revision corrected --case-fixture corrected-cases.json`. A separately started `python correction_inbox.py drain --case case-001` applies currently eligible entries for that assignment. Enqueue freezes the admitted trace. The worker locks one eligible command, links its immutable revision and marks the command applied in the same PostgreSQL transaction. A conflicting sibling remains inspectable as a conflict. Prior analyst receipts retain their exact revision.
 
-A drain pass exits when it finds no unlocked eligible work. Schedule repeat passes to pick up newly visible parents or work left by a dead consumer. This synthetic demo has no external broker, automatic scheduler, expiry policy, or production retention guarantees. Operators must inspect indefinitely waiting commands and retained evidence.
+A drain pass exits when it finds no unlocked eligible work. Schedule repeat passes to pick up newly visible parents or work left by a dead consumer. The worker below automates those passes. The inbox has no external broker or expiry policy. Operators must inspect indefinitely waiting commands and retained evidence.
+
+### Polling for a late parent
+
+Run `python correction_inbox.py init` once for the database upgrade. New receipts receive a database timestamp at admission. Existing receipts keep an unknown admission time. Start a trusted worker with the same `REVIEW_DATABASE_URL`, `REVIEW_TENANT` and comma-separated `REVIEW_CASES` configuration:
+
+```sh
+python inbox_worker.py --interval 5 --batch-size 25 --overdue-seconds 3600
+```
+
+Every pass attempts at most 25 eligible commands per assigned case, then emits one JSON line and waits five seconds before the next pass. Add `--passes 1` for a single bounded pass. The pass reports applied and conflicting corrections, the number waiting on a missing parent, the overdue subset and the subset whose age is unknown. The first case revision to inspect is selected from unknown-age receipts first, then by oldest receipt. This diagnostic contains revision IDs and omits the evidence payload. Counts cover this assignment. Other ready work, locked commands and historical conflicts fall outside the missing-parent count. A parent that arrives while the worker is idle becomes eligible on a later pass. The worker never expires the correction or acknowledges an analyst revision.
+
+Use `python inbox_poll_drill.py` with a disposable PostgreSQL database to watch the same running worker recover two corrections after their parent arrives. The synthetic fixture backdates one receipt to test aging. The bounded batch spreads the two applications across passes. A parent present in a different tenant leaves the queued commands untouched. Keep the worker under external process supervision for restarts; this demo does not implement alert delivery, automatic expiry or retention.
