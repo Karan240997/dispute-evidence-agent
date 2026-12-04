@@ -1,181 +1,78 @@
 # Dispute Evidence Agent
 
-**Evidence before disposition.** A simulated disputes specialist can ask what policy applied when a case was filed and what evidence is still missing. This read-only project never changes a payment, disposition, processor record, or external review queue.
+A deterministic LangGraph evaluation harness for evidence-backed dispute drafts. It uses a local template and makes **no LLM calls**. Given a synthetic case, the graph either drafts three claims with source IDs or returns an abstention reason for an analyst. Only the analyst can decide the dispute.
 
-**Decision:** Keep this a draft-only reviewer tool. Filing-effective lookup and
-exact citation validation recovered 20 drafts that the simpler latest-policy
-baseline withheld. That is useful evidence that the workflow handles version
-changes in this fixture, not evidence that it can decide real disputes.
+On **60 frozen synthetic cases**, the graph produced fully supported drafts for **40 of 40 answerable cases** and correctly abstained on **20 of 20 that required abstention**. A one-pass template supported 20 of the same 40 answerable cases. These counts measure retrieval, temporal policy selection, and validation against authored gold labels. [Recorded scorecard](docs/evidence/scorecard.json) · [Scoring code](evaluate.py)
 
-## Failure case: the right amount on the wrong capture
+[Run a case](#run-a-case) · [Follow the evidence](#follow-the-evidence) · [Read the scorecard](#read-the-scorecard) · [Reproduce the checks](#reproduce-the-checks) · [Inspect the handoff](docs/reviewer-handoff.md)
 
-Separate partial captures on the same order can have the same amount and
-currency. Matching by amount, customer, order, or even case alone can lead a
-reviewer to cite the wrong settlement. A stable-looking draft is not evidence
-that the money movement was correctly identified.
+## Run a case
 
-**Invariant:** The case header supplies the expected payment reference. Both
-the retrieval join and the final validator enforce that reference. A
-settlement citation must come from the payments read, with the exact reference
-and matching minor units and currency. Mismatched payment rows yield an explicit
-abstention even when all other fields agree; a lookalike record from history
-cannot support the claim.
+With Python 3.12 and Make, run `make demo` and open <http://127.0.0.1:8765>. The first run installs the [locked dependencies](requirements.lock). Subsequent replays run locally without API keys. Without Make, create a virtual environment, install the lockfile and run `serve.py`.
 
-**Demo:** `make verify`, then run either focused regression with
-`.venv/bin/python -m unittest discover -s tests -p test_evidence.py -k payment`
-or `-k history_tool`. The in-process fixture checks a mislinked equal-value
-capture and a lookalike history record; it does not model a live processor join,
-multiple captures per dispute, or settlement-effective timestamps.
+| In the review desk | What you can verify |
+| --- | --- |
+| Open **case-001** with its original filing date, July 2, 2024. | The delivery policy effective at filing accepts a shipping receipt. The draft cites the filing, a 1,210-minor-unit USD capture, and the receipt. |
+| Change the filing date to **January 1, 2025** and replay. | Both policy versions were visible at the July 16, 2025 review cutoff. Only the later version applies to this hypothetical filing and requires a delivery scan. The existing receipt cannot support the draft. |
+| Restore the original date and select **Timeout once**, then **Payment tool unavailable**. | The first replay recovers on its second payment read. The second replay exhausts its read budget and emits an abstention with no claims. |
+| Open **case-052** and inspect its payment trace. | Conflicting settlement values prevent a supported draft. The desk leaves disposition to the analyst. |
 
-## Two-minute walkthrough
+Use **Export trace** to inspect the evidence returned for a replay. The **Hide shipping receipt** control exercises missing evidence on case-001 without modifying its source records.
 
-With Python 3.12 and Make, run `make demo` and open **http://127.0.0.1:8765**. The first run downloads pinned dependencies; after that the desk and evaluation are local, with no API key. To run without Make: `python3 -m venv .venv`, `.venv/bin/pip install -r requirements.lock`, then `.venv/bin/python serve.py`.
+## Follow the evidence
 
-1. Start with **case-001**. Its mid-2024 delivery filing uses the 2024 rule although a 2025 rule is already published at its as-of cutoff. Inspect its three source-backed claims.
-2. Change filing to **2025-01-01** and replay. This hypothetical filed-on date selects a different policy, so the original document no longer suffices. Alternatively restore **2024-07-02**, select **Hide shipping receipt**, and replay.
-3. Restore visibility and select **Timeout once**. The second read recovers without changing the supported draft. **Payment tool unavailable** makes the draft abstain.
-4. Export a trace or run **Load scorecard**. Try **case-052** to see unresolved ledger disagreement instead of a fabricated capture.
-
-## What was measured
-
-| Workflow (same 60 frozen cases) | Fully supported / 40 answerable | Correct abstentions / 20 | Correct / emitted claim citations |
-| --- | ---: | ---: | ---: |
-| One-pass local retrieval and template | 20 / 40 | 20 / 20 | 60 / 60 |
-| LangGraph, scoped and validated | 40 / 40 | 20 / 20 | 120 / 120 |
-| LangGraph with one timeout, then recovery | 40 / 40 | 20 / 20 | 120 / 120 |
-| LangGraph with duplicate payment response | 40 / 40 | 20 / 20 | 120 / 120 |
-| LangGraph with payment tool unavailable | 0 / 40 | 20 / 20 | no claims emitted |
-
-The one-pass baseline has scoped reads but uses the latest published policy, not the filing-effective version. In this fixture that usually produces a conservative false abstention: high apparent citation accuracy alone hides recall loss. The graph fixes temporal selection and requires every material claim to match both its in-scope record and policy. This is an evaluation of the complete decision workflow, **not** an attribution of the gain to LangGraph or a claim about LLM accuracy.
-
-Under delayed/duplicate delivery, all 60 draft and review keys stayed stable. An in-memory unique-key gate collapsed 180 simulated review proposals to 60. It does not simulate durable, distributed exactly-once behavior. A false-conflicting duplicate fails closed. The [raw scorecard](docs/evidence/scorecard.json) preserves local p95, CPU information, fixture hash, tool counts, denominator and zero external inference cost. [Captured disagreement traces](docs/evidence/disagreements.jsonl) include the cases lost by each arm. Each sample includes in-process graph compilation; these are not remote tool or LLM timings.
-
-## Design and ownership
-
-```text
-case + as-of cutoff
-   |-- case-scoped history
-   |-- case-scoped payments (explicit payment ID)
-   |-- policy family, publication cutoff, filing-effective interval
-   v
-compose typed claims -> verify cited identity, value and timeline
-   v
-draft for human review | reasoned abstention
+```mermaid
+flowchart TD
+    A["Case ID, filing date and review cutoff"] --> B["Read scoped case history"]
+    B --> C["Read payments by expected capture ID"]
+    C --> D["Read policy available at cutoff and effective at filing"]
+    D --> E["Compose three typed claims or an abstention"]
+    E --> F{"Can the validator support every claim?"}
+    F -->|Yes| G["Draft and exact source IDs for analyst review"]
+    F -->|No| H["Abstention reason and empty claim list"]
 ```
 
-- **Evidence access and drafting are separate.** The store resolves immutable
-  case IDs, not customer aliases; exact opaque scope and cutoff are checked on
-  every tool call. The same cutoff applies to source visibility and policy
-  publication, while the filing date determines which policy was effective.
-  Retrieval ranks only admissible policies. Zero or multiple effective matches
-  are not resolved by ranking.
-- **Stable claims, honest traces.** Eligible equivalent records are cited by
-  earliest availability, then immutable ID. Reordering a delivery can change
-  its recorded tool response hash, but cannot change the resulting draft.
-  Nonidentical rows sharing one evidence ID fail closed, even across tools.
-  A new regression exercised all 60 cases in both source orders, including
-  40 with added equivalent evidence, with 60/60 identical drafts and proposal
-  keys. This is stability across input order, not a claim about concurrent
-  storage.
-- **Review ownership.** The system proposes a draft; only an analyst decides
-  disposition. The demo's in-memory review key deduplicates one case within
-  one evaluation run, not an arbitrary later case revision. The separate
-  PostgreSQL handoff below demonstrates a revisioned, atomic uniqueness
-  boundary for synthetic review items, not a production disposition system.
+The graph uses five sequential nodes for three reads, composition and validation. Each tool checks the same case and cutoff. Policy ranking runs only after filtering by family, publication time, and effective interval. The local retrieval score combines lexical overlap with a deterministic token hash. Gold answers are available only to the evaluator. [Workflow and validator](evidence.py) · [Design decision](docs/ADR-001-scoped-temporal-evidence.md)
 
-## Failure and release gates
+Two partial captures can share an amount and currency. The payments read must join the expected payment ID, and the validator must trace the claimed amount back to that read. A history record with the same value cannot substitute for it. Equivalent admissible records resolve by earliest availability and then immutable ID; conflicting reuse of an ID causes abstention. [Payment, citation and record-order regressions](tests/test_evidence.py)
 
-| Check | Behavior | Evidence |
-| --- | --- | --- |
-| Policy version changes at filing boundary, or is unavailable as of review | Use one version satisfying both timelines; otherwise abstain. | Cases 001/011 and temporal tests |
-| Wrong case or evidence after cutoff | Exclude at the read boundary; also reject any invalid claim at validation. | Scope and citation tests |
-| Tool timeout, unavailable or changed duplicate payload | Retry at most once for the injected timeout; if evidence is still incomplete, emit no claims. | Scorecard delay/unavailable arms and retry tests |
-| Conflicting settlement evidence or reused cross-tool record identity | Abstain with a separate typed reason; never pick the first plausible value. | Case 052 and cross-tool identity regression |
+## Read the scorecard
 
-**Before a production pilot:** freeze an independent policy-version/gold set,
-including unfamiliar documents, boundary dates and incomplete case histories;
-report coverage and false-supported rates separately with reviewer disagreement.
-Require tenant isolation, durable review audit, retention controls, and replay
-of real timeout/reordering paths before opening a shadow pilot. Monitor
-abstention by reason, citation disagreements, review age and timeout budget.
-If citation or isolation checks fail, block draft delivery and route the case
-to the manual queue. None of these deployment gates are claimed complete here.
+A draft is **fully supported** only if all three expected claim types, values, policy references and case evidence IDs match. For the 60-case evaluation, a **correct abstention** is an abstention on a case whose gold label contains no answer. The separate 32-case challenge below also checks the exact reason. Citation counts use the number of claims actually emitted as their denominator.
 
-## Reproduce and inspect
+| Workflow or injected payment fault | Supported drafts / 40 answerable | Correct abstentions / 20 required | Correct citations / emitted | Tool attempts across 60 cases |
+| --- | ---: | ---: | ---: | ---: |
+| One-pass, latest published policy | 20/40 | 20/20 | 60/60 | 180 |
+| LangGraph, filing-effective policy and validator | 40/40 | 20/20 | 120/120 | 180 |
+| One timeout, then successful retry | 40/40 | 20/20 | 120/120 | 240 |
+| Identical payment response delivered twice | 40/40 | 20/20 | 120/120 | 180 |
+| Payment read unavailable | 0/40 | 20/20 | 0 emitted | 240 |
+| Duplicate ID carrying conflicting values | 0/40 | 20/20 | 0 emitted | 180 |
+
+Both normal arms read case-scoped records. The baseline picks the latest published policy and uses a single template without the graph’s per-claim validator. That choice withholds 20 drafts when a later policy asks for a different document. Both arms cite every claim they emit correctly, so citation precision alone hides this loss of coverage. The comparison changes policy selection and validation together. It cannot isolate the effect of LangGraph as a framework. [Recorded disagreements](docs/evidence/disagreements.jsonl)
+
+Across normal, delayed and duplicate runs, all 60 draft contents and review keys stayed stable. A single-process dictionary collapsed 180 simulated proposals to 60 keys. The scorecard includes local p95 wall time, including graph compilation per case. It measures neither hosted inference latency nor network time. The synthetic corpus contains two policy families with authored rules. Results from these cases do not estimate LLM accuracy or outcomes on real disputes.
+
+### Separate revision challenge
+
+The [32-case fixture](https://github.com/Karan240997/dispute-evidence-agent/blob/6aa186b9bd0f37bf2624d6f7be47a2a0345da883/data/decision_challenge.json) was frozen before its evaluator. Four groups of eight cases cover corrected amounts, changed policies, missing evidence and tenant collisions. The graph supported **18/18 answerable drafts**, gave the exact abstention reason on **14/14 required abstentions**, and matched **54/54 emitted citations**. Four paired database checks also verified eight tenant-specific saved drafts. These counts have a different denominator from the original 60 cases. [Per-category counts and case outcomes](docs/evidence/decision-challenge.json) · [Evaluator](evaluate_decisions.py)
+
+## Reproduce the checks
+
+Run both commands from the repository root.
 
 ```sh
 make verify
-.venv/bin/python evaluate.py --out local-output
+.venv/bin/python evaluate_decisions.py
 ```
 
-The 60 [held-out case fixtures](data/heldout_cases.json), separate [gold](data/heldout_gold.json), eight [development cases](data/dev_cases.json) and [dated policies](data/policy_corpus.json) are fully synthetic and reproducibly generated by `python generate_fixtures.py`. The generator is not consumed by the runtime; the evaluator alone reads the gold. Synthetic case IDs are independent of similarly named customers. [ADR](docs/ADR-001-scoped-temporal-evidence.md) documents the tradeoff, failure drill and remaining gaps. [CI workflow](.github/workflows/ci.yml) installs the locked Python dependencies, reruns evaluation gates and checks fixture reproducibility.
+`make verify` runs the unit suite and writes `local-output/scorecard.json` and `local-output/disagreements.jsonl`. The fixture checksum and outcome counts can be compared directly. Measured latency and machine metadata vary. To choose an output directory, run `.venv/bin/python evaluate.py --out PATH`. The second command replays the 32-case challenge without a database.
 
-## Scope and limits
+| Inspect or reproduce | Source |
+| --- | --- |
+| Eight development cases and the frozen 60-case inputs, labels and policies | [Development cases](data/dev_cases.json), [held-out cases](data/heldout_cases.json), [separate gold](data/heldout_gold.json), [policy corpus](data/policy_corpus.json), [fixture generator](generate_fixtures.py) |
+| Minimum release checks | [Evaluator](evaluate.py) requires at least 36/40 supported, 18/20 correct abstentions, stable drafts and keys on all 60 cases, and 60 unique proposals. The scorecard above reports observed counts. |
+| Python 3.12 and PostgreSQL 16 checks on pushes and pull requests | [Workflow](.github/workflows/ci.yml), [Actions runs](https://github.com/Karan240997/dispute-evidence-agent/actions/workflows/ci.yml). CI runs unit and database checks, replays fault drills, reruns the evaluator and regenerates the synthetic fixtures to detect drift. |
+| Persist a synthetic review, compare revisions or acknowledge an exact trace | [PostgreSQL walkthrough and raw drill results](docs/reviewer-handoff.md) |
 
-This project runs **actual LangGraph** with a local deterministic template, hashed token-vector plus lexical retrieval, and no generative LLM, embeddings API, prompt tuning, or spend. The controlled fixture is too small and rules-based to measure open-domain behavior; no claim of real merchant, processor, legal or production data. Policy changes are invented. Timeout faults are injected responses, not measured network round trips. The server is for local demonstrations only; its internal per-run capability is not a replacement for organizational authentication/RBAC, immutable logging, isolation, encrypted retention, or independent policy sign-off. No automated or real final disposition is present.
-
-## Durable analyst handoff
-
-The graph still has only read tools. A separate worker saves its validated synthetic review trace to PostgreSQL. The primary key is the tenant, case and review revision. Concurrent redelivery leaves one row. A callback with different evidence under the same revision fails and preserves the first trace.
-
-Install the locked dependencies and point the following commands at a disposable PostgreSQL 16 database. Set `REVIEW_DATABASE_URL` to its connection URI in your environment. The assignment below is configured by the demo operator. Requests can only select a case within that assignment.
-
-```sh
-export REVIEW_TENANT=demo-bank
-export REVIEW_CASES=case-001,case-052
-.venv/bin/python handoff.py init
-.venv/bin/python handoff.py propose --case case-001
-.venv/bin/python handoff.py propose --case case-001
-.venv/bin/python serve.py
-```
-
-The second proposal returns `created: false`. Select case-001 on the review desk and click **View saved handoff** to inspect the original trace even after restarting the server. The desk lists saved revisions for the assigned case. Use `handoff.py show --case ... --revision ...` to inspect a specific trace from the CLI. Desk replays and what-if controls do not submit proposals. The operator configures tenant assignments and trusted synthetic sources. Anyone who can read or change the database directly is outside this local application-level isolation model.
-
-Run `.venv/bin/python handoff_drill.py` on a disposable database to exercise two independent writer processes, worker death after commit and before acknowledgment, restart, and same-case-ID tenant separation. See the [PostgreSQL drill results](docs/evidence/handoff-postgres.json), [five new challenge cases and separate quality denominators](docs/evidence/handoff-challenge.json), and [CI runs](https://github.com/Karan240997/dispute-evidence-agent/actions/workflows/ci.yml). The separate 60-case benchmark above still measures its original in-memory gate. The handoff stores a review item only. An analyst retains authority over a final dispute decision.
-
-
-## Compare revised evidence
-
-With the database and demo assignment configured above, run the following commands. The demonstration creates an original capture and a correction of 17 minor units from synthetic fixtures. Both commands can be rerun.
-
-```sh
-.venv/bin/python revision_demo.py
-.venv/bin/python serve.py
-```
-
-Choose **case-001**, then **View saved handoff**. Select **capture-corrected** to see which record and field changed. Select **capture-original** to inspect the first trace. For another trusted fixture and assignment, an operator can run `handoff.py revise --case CASE --parent OLD --revision NEW --case-fixture local-cases.json`. The browser only reads the resulting proposals.
-
-The worker locks the expected parent in PostgreSQL and atomically inserts the new trace and its parent link. One parent can have one successor. An identical retry returns the committed result, changed evidence under the same successor ID conflicts, and an unchanged evidence set cannot create a revision. Independent proposals from earlier versions remain readable as roots. The original trace stays available alongside its correction.
-
-`.venv/bin/python revision_drill.py` exercises two independent database connections presenting different corrections to one parent and verifies tenant isolation. [Measured race and replay results](docs/evidence/revision-race.json) are reproduced in CI. The race uses two local worker threads with independent PostgreSQL connections; the separate crash drill above uses independent operating-system processes.
-
-With Playwright installed and the seeded desk running, `python tests/revision_browser_smoke.py` checks the original and corrected evidence at desktop and mobile widths. Set `CHROMIUM_BINARY` to use a local Chromium executable.
-
-
-### Acknowledge the exact reviewed trace
-
-Select the corrected handoff and copy its displayed SHA-256 into the shell variable `TRACE_SHA256`. To record a synthetic analyst receipt, set `REVIEW_ANALYST=demo-analyst` in the worker environment and run:
-
-```sh
-.venv/bin/python handoff.py ack --case case-001 --revision capture-corrected --trace-sha256 "$TRACE_SHA256"
-```
-
-Reload **View saved handoff** to see the receipt. The trusted demo operator supplies the analyst identity. The browser remains read-only. The receipt only records who reviewed that exact trace. It never changes the dispute disposition. Acknowledging and revising lock the same stored revision. If the correction commits first, the stale callback is rejected. If the receipt commits first, it remains on the old revision; the correction requires a new acknowledgment. An identical retry on a current revision adds no receipt.
-
-`.venv/bin/python ack_drill.py` reproduces both commit orders and a simultaneous two-connection race. [Raw acknowledgment outcomes](docs/evidence/revision-acks.json) include separate counts for stale revisions, wrong trace digests and successful current-revision receipts.
-
-## Frozen challenge for revised evidence
-
-This separate challenge freezes the [32 inputs and gold labels](https://github.com/Karan240997/dispute-evidence-agent/blob/6aa186b9bd0f37bf2624d6f7be47a2a0345da883/data/decision_challenge.json) before the evaluator or scorecard. The graph receives each assigned case and its as-of cutoff. The scorer checks the output against the held-out label, including the exact abstention reason or all three claim values and source IDs.
-
-| Authored category | Drafts / cases | Fully supported / answerable | Correct abstentions / required | Valid / emitted citations |
-| --- | ---: | ---: | ---: | ---: |
-| Corrected amounts | 6 / 8 | 6 / 6 | 2 / 2 | 18 / 18 |
-| Changed policies | 5 / 8 | 5 / 5 | 3 / 3 | 15 / 15 |
-| Missing evidence | 2 / 8 | 2 / 2 | 6 / 6 | 6 / 6 |
-| Tenant collisions | 5 / 8 | 5 / 5 | 3 / 3 | 15 / 15 |
-| Total | 18 / 32 | 18 / 18 | 14 / 14 | 54 / 54 |
-
-The amount scenarios include authoritative replacements, an unresolved amount conflict, a future correction and a sibling payment. The scorecard also records the eight prior snapshot drafts for inspection. The PostgreSQL fixture uses the same case and revision key across two independently scoped desks in each of four pairs. All four isolated the first write, accepted the second tenant’s own review and returned the expected eight owner-specific drafts. These designed cases exercise fixed behaviors. They cannot estimate accuracy or isolation failure rates on new data.
-
-Run `python evaluate_decisions.py` for the LangGraph evaluation. With a disposable PostgreSQL database in `REVIEW_DATABASE_URL`, run `python evaluate_decisions.py --postgres` to include persisted tenant checks and compare its JSON with the [recorded outcomes](docs/evidence/decision-challenge.json). The normal unittest suite repeats the comparison and exercises PostgreSQL whenever the environment provides it.
+The browser desk is read-only. A separate worker can persist a review proposal or receipt to a disposable database. A pilot with real cases would require an independent policy and case set, reviewer disagreement measurements, organizational access controls, and production retention and audit policies.
