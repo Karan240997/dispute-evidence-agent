@@ -49,3 +49,37 @@ Reload **View saved handoff** to see the receipt. The trusted demo operator supp
 ## Run the revision challenge with PostgreSQL
 
 With the same disposable database available in `REVIEW_DATABASE_URL`, run `.venv/bin/python evaluate_decisions.py --postgres` to include all four cross-tenant pairs. Compare its output to the [recorded 32-case challenge](evidence/decision-challenge.json). The original 60-case benchmark, this 32-case challenge and the [five-case handoff challenge](evidence/handoff-challenge.json) each have separate fixtures and denominators.
+
+## Replay out-of-order corrections
+
+Run `python correction_replay.py` with `REVIEW_DATABASE_URL` set to a disposable PostgreSQL database. The drill delivers three corrections to a single synthetic capture in all six possible orders. It retries a missing parent in the original delivery order and treats a conflicting successor as a permanent conflict. The caller owns redelivery. PostgreSQL stores committed revisions and receipts.
+
+Across the six runs, eight initially deferred corrections recovered, eighteen duplicate corrections added no revisions and eighteen stale acknowledgment attempts were rejected. The original analyst receipt stayed on the root. The final analyst receipt was attached to the 1,222-minor-unit tip in each run. The API and desk list revisions in parent-to-child order within each independent chain, including when revision names sort differently. See the [per-order results](evidence/correction-replay.json).
+
+This bounded drill reopens the desk with fresh connections. It does not exercise a durable message broker, arbitrary graph fan-out or production payment traffic.
+
+## Who retries a correction after its sender exits?
+
+Run `python inbox_drill.py` with `REVIEW_DATABASE_URL` pointing to a disposable PostgreSQL database. The drill terminates a sender immediately after it commits a correction whose parent is missing. After the parent arrives, a worker exits after writing the successor and queue state but before commit. Two replacement consumers then drain the durable inbox. Check the JSON result against `docs/evidence/durable-inbox.json`.
+
+An internal producer sets the existing trusted `REVIEW_TENANT` and `REVIEW_CASES` configuration, initializes with `python correction_inbox.py init`, and submits a changed synthetic case with `python correction_inbox.py enqueue --case case-001 --parent original --revision corrected --case-fixture corrected-cases.json`. A separately started `python correction_inbox.py drain --case case-001` applies currently eligible entries for that assignment. Enqueue freezes the admitted trace. The worker locks one eligible command, links its immutable revision and marks the command applied in the same PostgreSQL transaction. A conflicting sibling remains inspectable as a conflict. Prior analyst receipts retain their exact revision.
+
+A drain pass exits when it finds no unlocked eligible work. Schedule repeat passes to pick up newly visible parents or work left by a dead consumer. The worker below automates those passes. The inbox has no external broker or expiry policy. Operators must inspect indefinitely waiting commands and retained evidence.
+
+### Polling for a late parent
+
+Run `python correction_inbox.py init` once for the database upgrade. New receipts receive a database timestamp at admission. Existing receipts keep an unknown admission time. Start a trusted worker with the same `REVIEW_DATABASE_URL`, `REVIEW_TENANT` and comma-separated `REVIEW_CASES` configuration:
+
+```sh
+python inbox_worker.py --interval 5 --batch-size 25 --overdue-seconds 3600
+```
+
+Every pass attempts at most 25 eligible commands per assigned case, then emits one JSON line and waits five seconds before the next pass. Add `--passes 1` for a single bounded pass. The pass reports applied and conflicting corrections, the number waiting on a missing parent, the overdue subset and the subset whose age is unknown. The first case revision to inspect is selected from unknown-age receipts first, then by oldest receipt. This diagnostic contains revision IDs and omits the evidence payload. Counts cover this assignment. Other ready work, locked commands and historical conflicts fall outside the missing-parent count. A parent that arrives while the worker is idle becomes eligible on a later pass. The worker never expires the correction or acknowledges an analyst revision.
+
+Use `python inbox_poll_drill.py` with a disposable PostgreSQL database to watch the same running worker recover two corrections after their parent arrives. The synthetic fixture backdates one receipt to test aging. The bounded batch spreads the two applications across passes. A parent present in a different tenant leaves the queued commands untouched. Keep the worker under external process supervision for restarts; this demo does not implement alert delivery, automatic expiry or retention.
+
+### Escalate a missing parent once
+
+Run `python correction_inbox.py init` with the trusted assignment configuration when upgrading. Each polling pass marks up to `--batch-size` overdue missing-parent commands per assigned case. A mark records when a worker first observed that condition. `new_escalations` counts new receipts in the pass; `escalated_open` counts marked commands still missing their parent. An unknown admission time stays available for inspection without triggering an age-based mark. Independent consumers use row locks to avoid duplicate marks, and eventual recovery preserves the timestamp.
+
+Run `python escalation_drill.py` against a disposable PostgreSQL database. Two concurrent sweeps compete for one explicitly backdated eligible command. Inspect the original receipt after its parent arrives. This durable database marker provides an audit point for a future notification integration. The drill makes no external delivery or paging claim.

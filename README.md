@@ -76,3 +76,5 @@ make verify
 | Persist a synthetic review, compare revisions or acknowledge an exact trace | [PostgreSQL walkthrough and raw drill results](docs/reviewer-handoff.md) |
 
 The browser desk is read-only. A separate worker can persist a review proposal or receipt to a disposable database. A pilot with real cases would require an independent policy and case set, reviewer disagreement measurements, organizational access controls, and production retention and audit policies.
+
+The [correction recovery walkthrough](docs/reviewer-handoff.md#replay-out-of-order-corrections) exercises durable redelivery, bounded polling and once-per-correction orphan escalation.
