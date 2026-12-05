@@ -56,6 +56,10 @@ class RevisionConflict(ValueError):
     """A revision conflicts with the committed review chain."""
 
 
+class MissingParent(RevisionConflict):
+    """The caller may redeliver this correction after its parent arrives."""
+
+
 def evidence_inputs(trace):
     # Compare the admitted facts, independent of callback identifiers and model version.
     facts = {key: trace.get(key) for key in ("case_id", "cutoff", "filing")}
@@ -125,7 +129,7 @@ class ReviewDesk:
                 WHERE tenant_id = %s AND case_id = %s AND run_id = %s FOR UPDATE
             """, (*scope, parent_id)).fetchone()
             if not parent:
-                raise RevisionConflict("Parent revision is unavailable for this assignment.")
+                raise MissingParent("Parent revision is unavailable for this assignment.")
             existing = connection.execute("""
                 SELECT child_id FROM analyst_review_revisions
                 WHERE tenant_id = %s AND case_id = %s AND parent_id = %s
@@ -193,9 +197,21 @@ class ReviewDesk:
                   ON (p.tenant_id, p.case_id, p.run_id) = (a.tenant_id, a.case_id, a.run_id)
                 WHERE p.tenant_id = %s AND p.case_id = %s ORDER BY p.run_id
             """, (self.tenant_id, case_id)).fetchall()
-        return [{"revision": name, "parent": parent, "status": trace["draft"]["status"],
-                 "settlement": settlement(trace["draft"]), "trace_sha256": digest(trace),
-                 "acknowledged_by": analyst} for name, parent, trace, analyst in rows]
+        # Legacy independent roots retain lexical order. Follow committed edges
+        # inside each chain even when opaque revision names sort differently.
+        children = {row[1]: row for row in rows if row[1] is not None}
+        history = []
+        for root in rows:
+            if root[1] is not None:
+                continue
+            row = root
+            while row is not None:
+                name, parent, trace, analyst = row
+                history.append({"revision": name, "parent": parent, "status": trace["draft"]["status"],
+                                "settlement": settlement(trace["draft"]), "trace_sha256": digest(trace),
+                                "acknowledged_by": analyst})
+                row = children.get(name)
+        return history
 
     @staticmethod
     def _read(connection, key):

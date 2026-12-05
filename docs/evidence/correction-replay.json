@@ -1,0 +1,86 @@
+{
+  "runs": [
+    {
+      "arrival_order": [
+        1,
+        2,
+        3
+      ],
+      "deferred": [],
+      "duplicate_corrections": 3,
+      "stale_receipts_rejected": 3,
+      "final_settlement_minor": 1222
+    },
+    {
+      "arrival_order": [
+        1,
+        3,
+        2
+      ],
+      "deferred": [
+        3
+      ],
+      "duplicate_corrections": 3,
+      "stale_receipts_rejected": 3,
+      "final_settlement_minor": 1222
+    },
+    {
+      "arrival_order": [
+        2,
+        1,
+        3
+      ],
+      "deferred": [
+        2,
+        3
+      ],
+      "duplicate_corrections": 3,
+      "stale_receipts_rejected": 3,
+      "final_settlement_minor": 1222
+    },
+    {
+      "arrival_order": [
+        2,
+        3,
+        1
+      ],
+      "deferred": [
+        2,
+        3
+      ],
+      "duplicate_corrections": 3,
+      "stale_receipts_rejected": 3,
+      "final_settlement_minor": 1222
+    },
+    {
+      "arrival_order": [
+        3,
+        1,
+        2
+      ],
+      "deferred": [
+        3
+      ],
+      "duplicate_corrections": 3,
+      "stale_receipts_rejected": 3,
+      "final_settlement_minor": 1222
+    },
+    {
+      "arrival_order": [
+        3,
+        2,
+        1
+      ],
+      "deferred": [
+        3,
+        2
+      ],
+      "duplicate_corrections": 3,
+      "stale_receipts_rejected": 3,
+      "final_settlement_minor": 1222
+    }
+  ],
+  "deferred_then_recovered": 8,
+  "duplicate_corrections": 18,
+  "stale_receipts_rejected": 18
+}
