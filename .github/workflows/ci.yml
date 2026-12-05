@@ -33,3 +33,4 @@ jobs:
       - run: python generate_fixtures.py && git diff --exit-code -- data/
       - run: python inbox_drill.py > local-inbox.json && diff -u docs/evidence/durable-inbox.json local-inbox.json
       - run: python inbox_poll_drill.py > local-poll.json && diff -u docs/evidence/inbox-poll.json local-poll.json
+      - run: python escalation_drill.py > local-escalations.json && diff -u docs/evidence/orphan-escalations.json local-escalations.json

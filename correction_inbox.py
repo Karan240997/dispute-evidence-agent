@@ -28,6 +28,7 @@ def initialize_inbox(dsn):
         # An old receipt has no trustworthy admission time. Leave it unknown.
         conn.execute('ALTER TABLE analyst_correction_inbox ADD COLUMN IF NOT EXISTS received_at timestamptz')
         conn.execute('ALTER TABLE analyst_correction_inbox ALTER COLUMN received_at SET DEFAULT CURRENT_TIMESTAMP')
+        conn.execute('ALTER TABLE analyst_correction_inbox ADD COLUMN IF NOT EXISTS escalated_at timestamptz')
 
 
 def enqueue(desk, case_id, parent_id, child_id):
