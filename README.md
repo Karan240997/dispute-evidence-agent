@@ -78,3 +78,21 @@ make verify
 The browser desk is read-only. A separate worker can persist a review proposal or receipt to a disposable database. A pilot with real cases would require an independent policy and case set, reviewer disagreement measurements, organizational access controls, and production retention and audit policies.
 
 The [correction recovery walkthrough](docs/reviewer-handoff.md#replay-out-of-order-corrections) exercises durable redelivery, bounded polling and once-per-correction orphan escalation.
+
+### Recover an escalation notification after a worker exits
+
+With a disposable PostgreSQL 16 database configured through `REVIEW_DATABASE_URL`, run
+`python notification_drill.py`. The worker sends one historical escalation to a local SQLite
+receiver and exits before acknowledging PostgreSQL. Two replacement workers race to finish
+the delivery. The drill checks the receiver and source independently, then delivers the same
+child ID for a second tenant. [Expected output](docs/evidence/notification-replay.json)
+
+To deliver a bounded batch for your configured synthetic desk, initialize the inbox with
+`python correction_inbox.py init`, then run
+`python notification_worker.py --receiver receiver.sqlite --case case-001 --limit 25`.
+All workers for that destination must share and retain the same receiver database.
+The source row stays locked during a send. A failed send leaves the acknowledgment pending.
+The receiver commits the tenant, case and correction key independently, so replay after a
+lost acknowledgment returns the original effect. The event records that an escalation
+occurred, even if its parent has since arrived. This simulator measures local durable
+delivery. External paging requires a provider with a matching idempotency contract.
