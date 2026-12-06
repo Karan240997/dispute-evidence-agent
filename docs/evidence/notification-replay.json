@@ -1,0 +1,9 @@
+{
+  "interrupted_after_receiver_commit": 1,
+  "acknowledgments_at_crash": 0,
+  "replacement_workers": 2,
+  "recovered_acknowledgments": 1,
+  "duplicate_receiver_events": 0,
+  "cross_tenant_deliveries": 0,
+  "same_child_scoped_events": 2
+}
