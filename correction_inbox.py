@@ -30,6 +30,9 @@ def initialize_inbox(dsn):
         conn.execute('ALTER TABLE analyst_correction_inbox ALTER COLUMN received_at SET DEFAULT CURRENT_TIMESTAMP')
         conn.execute('ALTER TABLE analyst_correction_inbox ADD COLUMN IF NOT EXISTS escalated_at timestamptz')
         conn.execute('ALTER TABLE analyst_correction_inbox ADD COLUMN IF NOT EXISTS notification_acked_at timestamptz')
+        conn.execute("""ALTER TABLE analyst_correction_inbox
+            ADD COLUMN IF NOT EXISTS notification_failures integer NOT NULL DEFAULT 0,
+            ADD COLUMN IF NOT EXISTS notification_due_at timestamptz""")
 
 
 def enqueue(desk, case_id, parent_id, child_id):

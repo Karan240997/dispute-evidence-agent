@@ -1,0 +1,11 @@
+{
+  "recorded_failures": 3,
+  "retry_delays_seconds": [
+    30,
+    60
+  ],
+  "suspended": 1,
+  "healthy_same_case_deliveries": 2,
+  "independent_tenant_deliveries": 1,
+  "receiver_events": 3
+}
