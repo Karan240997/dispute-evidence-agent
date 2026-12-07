@@ -96,3 +96,21 @@ The receiver commits the tenant, case and correction key independently, so repla
 lost acknowledgment returns the original effect. The event records that an escalation
 occurred, even if its parent has since arrived. This simulator measures local durable
 delivery. External paging requires a provider with a matching idempotency contract.
+
+### Deliver healthy notifications during a receiver outage
+
+Run `python correction_inbox.py init` to migrate existing receipts. An operating-system
+or SQLite operational error during a send records one failure on the scoped correction.
+After the first two failures, PostgreSQL schedules eligibility in 30 and 60 seconds.
+A third recorded failure suspends automatic delivery for that event. A batch continues
+with other eligible events. A process crash before the failure is committed can still
+lead to another attempt. Successful redeliveries use the receiver's stable event key.
+
+Run `python notification_worker.py --case case-001 --status` to inspect ready, deferred
+and suspended counts and one suspended correction ID. Use the configured synthetic
+tenant and case. Suspended events retain their source record for operator investigation.
+
+Run `python notification_outage_drill.py` to reproduce a per-event outage with two
+healthy neighbors and a second tenant. The fixture advances due times after verifying
+each scheduled delay. It uses a local SQLite receiver and disposable PostgreSQL database.
+[Protocol](docs/notification-retry-protocol.md) · [Expected results](docs/evidence/notification-outage.json)
