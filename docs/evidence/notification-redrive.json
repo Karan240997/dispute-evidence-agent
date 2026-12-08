@@ -1,0 +1,10 @@
+{
+  "concurrent_operator_requests": 2,
+  "audit_receipts": 1,
+  "preserved_failures": 3,
+  "replacement_workers": 2,
+  "receiver_events": 1,
+  "acknowledgments": 1,
+  "peer_redrives": 0,
+  "unauthorized_cases_denied": 1
+}
