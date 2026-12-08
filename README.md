@@ -140,3 +140,21 @@ Run `python notification_redrive_drill.py` with a disposable PostgreSQL 16 datab
 to race the operator requests and delivery workers. The fixture starts with suspended
 rows seeded at three failures. The outage drill exercises how those failures accumulate.
 [Protocol](docs/notification-redrive-protocol.md) · [Expected counts](docs/evidence/notification-redrive.json)
+
+### List suspended notifications in an assigned case
+
+Run `python correction_inbox.py init` to install the lookup index. For a configured desk, start with
+`python suspended_notifications.py --case case-001 --limit 25`. Pass the returned
+`next_cursor` to the same command using `--cursor` to continue. A null cursor ends
+the traversal. Pages contain up to 100 child IDs in bytewise order. Use the existing
+redrive inspection command for the current suspension generation before retrying a child.
+
+Each page reads the current committed state. An item redriven between pages disappears
+from later results, while a newly suspended item ahead of the cursor can appear.
+Restart the scan to discover items first suspended or re-suspended behind the cursor.
+The cursor encodes an assignment and position. It is editable, and every page checks
+the configured tenant and case independently. It contains no evidence or actor data.
+
+Run `python suspension_page_drill.py` against disposable PostgreSQL to replay a
+three-page scan across committed redrives and newly suspended events.
+[Protocol](docs/suspension-pagination-protocol.md) · [Expected results](docs/evidence/suspension-pages.json)

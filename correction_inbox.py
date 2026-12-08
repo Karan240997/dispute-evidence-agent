@@ -33,6 +33,9 @@ def initialize_inbox(dsn):
         conn.execute("""ALTER TABLE analyst_correction_inbox
             ADD COLUMN IF NOT EXISTS notification_failures integer NOT NULL DEFAULT 0,
             ADD COLUMN IF NOT EXISTS notification_due_at timestamptz""")
+        conn.execute("""CREATE INDEX IF NOT EXISTS analyst_notification_page_idx
+            ON analyst_correction_inbox (tenant_id, case_id, child_id COLLATE "C")
+            WHERE escalated_at IS NOT NULL AND notification_acked_at IS NULL""")
         conn.execute("""CREATE TABLE IF NOT EXISTS analyst_notification_redrives (
             tenant_id text NOT NULL, case_id text NOT NULL, child_id text NOT NULL,
             generation integer NOT NULL CHECK (generation >= 0), request_id text NOT NULL,
