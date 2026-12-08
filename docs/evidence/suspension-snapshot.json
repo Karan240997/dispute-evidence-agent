@@ -1,0 +1,12 @@
+{
+  "initial_count": 8,
+  "retained_count": 8,
+  "fresh_count": 8,
+  "retained_only": [
+    "child-4"
+  ],
+  "fresh_only": [
+    "child-9"
+  ],
+  "peer_only_id_leaked": false
+}

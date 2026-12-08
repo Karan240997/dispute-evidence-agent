@@ -158,3 +158,24 @@ the configured tenant and case independently. It contains no evidence or actor d
 Run `python suspension_page_drill.py` against disposable PostgreSQL to replay a
 three-page scan across committed redrives and newly suspended events.
 [Protocol](docs/suspension-pagination-protocol.md) · [Expected results](docs/evidence/suspension-pages.json)
+
+### Retain a consistent suspension list
+
+Use `python suspension_snapshot.py --case case-001 --output suspensions.ndjson`
+with the same assigned review desk. A read-only PostgreSQL repeatable-read transaction
+pins the snapshot before fetching the first batch. Every row contains a child ID
+from that case in bytewise order. The first record identifies the tenant, case,
+transaction start time and PostgreSQL snapshot. The final record gives the row count.
+An empty case produces a header and a zero-count completion record.
+
+The exporter writes to a temporary file alongside the destination and atomically
+replaces the destination on success. A reader opening the destination during an
+export sees the prior complete file if present. Scope comes from the trusted desk
+configuration. Save the resulting file in a location appropriate for that assignment.
+The transaction stays open until the scan finishes, and the database snapshot ID
+is diagnostic metadata. A current live list can differ as operators redrive events.
+
+Reproduce the comparison on disposable PostgreSQL with `python suspension_snapshot_drill.py`.
+A second connection redrives an unread child and inserts a new suspension after the first
+batch. The retained set and later live set contain different children despite equal counts.
+[Protocol](docs/suspension-snapshot-protocol.md) · [Expected result](docs/evidence/suspension-snapshot.json)
