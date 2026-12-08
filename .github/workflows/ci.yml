@@ -38,3 +38,4 @@ jobs:
       - run: python notification_outage_drill.py > local-outage.json && diff -u docs/evidence/notification-outage.json local-outage.json
       - run: python notification_redrive_drill.py > local-redrive.json && diff -u docs/evidence/notification-redrive.json local-redrive.json
       - run: python suspension_page_drill.py > local-pages.json && diff -u docs/evidence/suspension-pages.json local-pages.json
+      - run: python suspension_snapshot_drill.py > local-snapshot.json && diff -u docs/evidence/suspension-snapshot.json local-snapshot.json
