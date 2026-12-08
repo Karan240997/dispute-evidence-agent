@@ -36,3 +36,4 @@ jobs:
       - run: python escalation_drill.py > local-escalations.json && diff -u docs/evidence/orphan-escalations.json local-escalations.json
       - run: python notification_drill.py > local-delivery.json && diff -u docs/evidence/notification-replay.json local-delivery.json
       - run: python notification_outage_drill.py > local-outage.json && diff -u docs/evidence/notification-outage.json local-outage.json
+      - run: python notification_redrive_drill.py > local-redrive.json && diff -u docs/evidence/notification-redrive.json local-redrive.json

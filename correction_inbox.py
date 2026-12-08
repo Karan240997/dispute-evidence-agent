@@ -33,6 +33,16 @@ def initialize_inbox(dsn):
         conn.execute("""ALTER TABLE analyst_correction_inbox
             ADD COLUMN IF NOT EXISTS notification_failures integer NOT NULL DEFAULT 0,
             ADD COLUMN IF NOT EXISTS notification_due_at timestamptz""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS analyst_notification_redrives (
+            tenant_id text NOT NULL, case_id text NOT NULL, child_id text NOT NULL,
+            generation integer NOT NULL CHECK (generation >= 0), request_id text NOT NULL,
+            actor text NOT NULL, reason text NOT NULL, prior_failures integer NOT NULL,
+            recorded_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+            PRIMARY KEY (tenant_id, case_id, child_id, generation),
+            UNIQUE (tenant_id, case_id, child_id, request_id),
+            FOREIGN KEY (tenant_id, case_id, child_id)
+                REFERENCES analyst_correction_inbox (tenant_id, case_id, child_id)
+        )""")
 
 
 def enqueue(desk, case_id, parent_id, child_id):

@@ -114,3 +114,29 @@ Run `python notification_outage_drill.py` to reproduce a per-event outage with t
 healthy neighbors and a second tenant. The fixture advances due times after verifying
 each scheduled delay. It uses a local SQLite receiver and disposable PostgreSQL database.
 [Protocol](docs/notification-retry-protocol.md) · [Expected results](docs/evidence/notification-outage.json)
+
+### Redrive a suspended notification after receiver recovery
+
+Run `python correction_inbox.py init` to install the redrive audit table. For a configured
+synthetic review desk, inspect the child and its suspension generation. A local operator
+can grant one fresh retry budget for that generation after verifying receiver recovery.
+
+```sh
+python notification_redrive.py inspect --case case-001 --child blocked
+REVIEW_OPERATOR=demo-operator python notification_redrive.py redrive \
+  --case case-001 --child blocked --generation 0 --request-id ticket-73 --reason "Receiver recovered"
+python notification_worker.py --case case-001 --receiver receiver.sqlite
+```
+
+The operation locks the tenant, case and child row, records the request, actor, reason,
+generation, previous failure count and timestamp, and resets the active retry budget in
+one PostgreSQL transaction. Redelivery uses the original receiver key. A matching request
+can be replayed after acknowledgment. A different request for an old generation cannot
+reopen a later suspension. Inspect again for the acknowledgment and redrive history.
+A retained receiver database and trusted local operator and desk configuration are
+assumptions. Production identity enforcement and external provider retries are outside this drill.
+
+Run `python notification_redrive_drill.py` with a disposable PostgreSQL 16 database
+to race the operator requests and delivery workers. The fixture starts with suspended
+rows seeded at three failures. The outage drill exercises how those failures accumulate.
+[Protocol](docs/notification-redrive-protocol.md) · [Expected counts](docs/evidence/notification-redrive.json)
