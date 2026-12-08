@@ -1,0 +1,12 @@
+{
+  "page_sizes": [
+    3,
+    3,
+    2
+  ],
+  "unique_children_seen": 8,
+  "committed_redrives": 2,
+  "behind_cursor_seen_on_restart": true,
+  "peer_suspensions": 1,
+  "cross_tenant_cursor_rejected": true
+}
