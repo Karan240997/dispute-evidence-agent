@@ -1,0 +1,29 @@
+[
+  {
+    "ids_per_input": 50000,
+    "changed_per_side": 0,
+    "staged_report_bytes": 118,
+    "removal_spool_bytes": 0,
+    "peak_staging_bytes": 118,
+    "short_budget_preserved": true,
+    "exact_budget_reproduced": true
+  },
+  {
+    "ids_per_input": 50000,
+    "changed_per_side": 25000,
+    "staged_report_bytes": 750124,
+    "removal_spool_bytes": 374999,
+    "peak_staging_bytes": 1125123,
+    "short_budget_preserved": true,
+    "exact_budget_reproduced": true
+  },
+  {
+    "ids_per_input": 50000,
+    "changed_per_side": 50000,
+    "staged_report_bytes": 1500120,
+    "removal_spool_bytes": 749999,
+    "peak_staging_bytes": 2250119,
+    "short_budget_preserved": true,
+    "exact_budget_reproduced": true
+  }
+]
