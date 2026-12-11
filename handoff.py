@@ -6,6 +6,7 @@ import os
 import psycopg
 from psycopg.types.json import Jsonb
 
+from desk_assignment import configured_scope
 from evidence import Store, digest, run
 
 
@@ -232,8 +233,7 @@ def configured(source):
     dsn = os.getenv("REVIEW_DATABASE_URL")
     if not dsn:
         return None
-    tenant = os.getenv("REVIEW_TENANT", "")
-    allowed = [s.strip() for s in os.getenv("REVIEW_CASES", "").split(",") if s.strip()]
+    tenant, allowed = configured_scope()
     return ReviewDesk(dsn, tenant, allowed, source)
 
 

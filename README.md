@@ -179,3 +179,22 @@ Reproduce the comparison on disposable PostgreSQL with `python suspension_snapsh
 A second connection redrives an unread child and inserts a new suspension after the first
 batch. The retained set and later live set contain different children despite equal counts.
 [Protocol](docs/suspension-snapshot-protocol.md) · [Expected result](docs/evidence/suspension-snapshot.json)
+
+### Compare two retained suspension exports offline
+
+Set the same trusted local `REVIEW_TENANT` and `REVIEW_CASES` used by the review desk.
+Pass the earlier file first and the later file second.
+
+```sh
+python suspension_delta.py --case case-001 before.ndjson after.ndjson
+```
+
+The standard-library CLI works without a database connection. It reports the added and
+removed child IDs and the unchanged count only after verifying both files' scope,
+strict ID order, completion and counts. An invalid file exits with an error and empty
+standard output. Memory grows with the number of changed IDs. The files and operator
+assignment are trusted local inputs. The comparison establishes membership changes;
+it cannot determine who retried a child or authenticate an edited file.
+
+Run `python suspension_delta_benchmark.py` to compare two 20,000-ID synthetic exports
+five times and validate every changed ID. [Frozen protocol](docs/suspension-delta-protocol.md)
