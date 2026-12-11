@@ -2,7 +2,10 @@
 import argparse
 from datetime import datetime
 import json
+import os
 from pathlib import Path
+from shutil import copyfileobj
+from tempfile import NamedTemporaryFile, TemporaryFile
 
 from desk_assignment import configured_scope
 
@@ -56,31 +59,75 @@ def child_ids(stream, tenant, case):
     raise ValueError("Missing completion record.")
 
 
-def compare(before, after, tenant, case):
-    """Merge two validated, bytewise sorted inputs, retaining only changed IDs."""
-    added, removed = [], []
+def walk_delta(before, after, tenant, case, add, remove):
+    """Deliver ordered changes to private sinks and validate both inputs through EOF."""
     unchanged = 0
     with before.open(encoding="utf-8", newline="") as old, after.open(encoding="utf-8", newline="") as new:
         left, right = child_ids(old, tenant, case), child_ids(new, tenant, case)
         a, b = next(left, None), next(right, None)
         while a is not None or b is not None:
             if b is None or (a is not None and a < b):
-                removed.append(a)
+                remove(a)
                 a = next(left, None)
             elif a is None or b < a:
-                added.append(b)
+                add(b)
                 b = next(right, None)
             else:
                 unchanged += 1
                 a, b = next(left, None), next(right, None)
+    return unchanged
+
+
+def compare(before, after, tenant, case):
+    added, removed = [], []
+    unchanged = walk_delta(before, after, tenant, case, added.append, removed.append)
     return {"tenant": tenant, "case": case, "added_count": len(added),
             "removed_count": len(removed), "unchanged_count": unchanged,
             "added": added, "removed": removed}
 
 
+class ArrayItems:
+    """Write comma-separated JSON strings without retaining earlier values."""
+
+    def __init__(self, stream):
+        self.stream = stream
+        self.count = 0
+
+    def append(self, child):
+        if self.count:
+            self.stream.write(",")
+        self.stream.write(json.dumps(child))
+        self.count += 1
+
+
+def publish_delta(before, after, tenant, case, destination):
+    """Publish one complete JSON object on a successful same-directory rename."""
+    if destination.exists() and any(destination.samefile(path) for path in (before, after)):
+        raise ValueError("The report destination must differ from both input files.")
+    temporary = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent,
+                                prefix=".delta-", delete=False) as report:
+            temporary = Path(report.name)
+            with TemporaryFile(mode="w+", encoding="utf-8", dir=destination.parent) as spool:
+                report.write('{"tenant":' + json.dumps(tenant) + ',"case":' + json.dumps(case) + ',"added":[')
+                added, removed = ArrayItems(report), ArrayItems(spool)
+                unchanged = walk_delta(before, after, tenant, case, added.append, removed.append)
+                report.write('],"removed":[')
+                spool.seek(0)
+                copyfileobj(spool, report, length=64 * 1024)
+                report.write('],"added_count":%d,"removed_count":%d,"unchanged_count":%d}\n'
+                             % (added.count, removed.count, unchanged))
+        os.replace(temporary, destination)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", required=True)
+    parser.add_argument("--output", type=Path, help="Atomically publish a bounded-memory JSON report.")
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     args = parser.parse_args()
@@ -88,7 +135,9 @@ if __name__ == "__main__":
     if not tenant or args.case not in cases:
         parser.error("Set REVIEW_TENANT and select a case assigned in REVIEW_CASES.")
     try:
-        report = compare(args.before, args.after, tenant, args.case)
+        if args.output is None:
+            print(json.dumps(compare(args.before, args.after, tenant, args.case)))
+        else:
+            publish_delta(args.before, args.after, tenant, args.case, args.output)
     except (ValueError, OSError) as error:
         parser.exit(1, f"Comparison failed: {error}\n")
-    print(json.dumps(report))
