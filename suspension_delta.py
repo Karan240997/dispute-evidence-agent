@@ -100,25 +100,57 @@ class ArrayItems:
         self.count += 1
 
 
-def publish_delta(before, after, tenant, case, destination):
+class StagingBudget:
+    """Both private files grow by appending bytes until the report is complete."""
+
+    def __init__(self, limit):
+        if limit is not None and (type(limit) is not int or limit < 0):
+            raise ValueError("The staging byte limit must be a nonnegative integer.")
+        self.limit = limit
+        self.used = 0
+
+    def reserve(self, size):
+        if self.limit is not None and self.used + size > self.limit:
+            raise ValueError("Combined staging byte limit exceeded.")
+        self.used += size
+
+
+class StagedWriter:
+    def __init__(self, stream, budget):
+        self.stream = stream
+        self.budget = budget
+
+    def write(self, text):
+        self.budget.reserve(len(text.encode("utf-8")))
+        return self.stream.write(text)
+
+
+def publish_delta(before, after, tenant, case, destination, max_staging_bytes=None):
     """Publish one complete JSON object on a successful same-directory rename."""
     if destination.exists() and any(destination.samefile(path) for path in (before, after)):
         raise ValueError("The report destination must differ from both input files.")
+    budget = StagingBudget(max_staging_bytes)
     temporary = None
     try:
         with NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent,
-                                prefix=".delta-", delete=False) as report:
-            temporary = Path(report.name)
-            with TemporaryFile(mode="w+", encoding="utf-8", dir=destination.parent) as spool:
+                                prefix=".delta-", delete=False, newline="\n") as report_file:
+            temporary = Path(report_file.name)
+            report = StagedWriter(report_file, budget)
+            with TemporaryFile(mode="w+", encoding="utf-8", dir=destination.parent, newline="\n") as spool:
                 report.write('{"tenant":' + json.dumps(tenant) + ',"case":' + json.dumps(case) + ',"added":[')
-                added, removed = ArrayItems(report), ArrayItems(spool)
+                added, removed = ArrayItems(report), ArrayItems(StagedWriter(spool, budget))
                 unchanged = walk_delta(before, after, tenant, case, added.append, removed.append)
                 report.write('],"removed":[')
                 spool.seek(0)
                 copyfileobj(spool, report, length=64 * 1024)
                 report.write('],"added_count":%d,"removed_count":%d,"unchanged_count":%d}\n'
                              % (added.count, removed.count, unchanged))
+                report_file.flush()
+                report_size = os.fstat(report_file.fileno()).st_size
+                spool_size = os.fstat(spool.fileno()).st_size
         os.replace(temporary, destination)
+        return {"staged_report_bytes": report_size, "removal_spool_bytes": spool_size,
+                "peak_staging_bytes": report_size + spool_size}
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
@@ -128,9 +160,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", required=True)
     parser.add_argument("--output", type=Path, help="Atomically publish a bounded-memory JSON report.")
+    parser.add_argument("--max-staging-bytes", type=int, help="Combined logical byte limit for --output.")
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     args = parser.parse_args()
+    if args.max_staging_bytes is not None and args.output is None:
+        parser.error("--max-staging-bytes requires --output.")
     tenant, cases = configured_scope()
     if not tenant or args.case not in cases:
         parser.error("Set REVIEW_TENANT and select a case assigned in REVIEW_CASES.")
@@ -138,6 +173,6 @@ if __name__ == "__main__":
         if args.output is None:
             print(json.dumps(compare(args.before, args.after, tenant, args.case)))
         else:
-            publish_delta(args.before, args.after, tenant, args.case, args.output)
+            publish_delta(args.before, args.after, tenant, args.case, args.output, args.max_staging_bytes)
     except (ValueError, OSError) as error:
         parser.exit(1, f"Comparison failed: {error}\n")

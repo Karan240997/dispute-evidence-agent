@@ -221,3 +221,29 @@ With 50,000 disjoint IDs per file, the file mode reported 50,000 additions and
 churn the corresponding RSS medians were 11,216 and 11,272 KiB. The measurements
 include interpreter startup and report I/O, and exclude filesystem cache and temporary
 disk space. [All samples at zero, half and full churn](docs/evidence/atomic-suspension-report.json)
+
+### Limit temporary storage for a comparison
+
+Choose a per-publication budget with `--max-staging-bytes`. The limit covers the
+combined logical UTF-8 bytes of the staged report and the removal spool. A write
+that would exceed it stops the publication. A successful retry can use a larger limit.
+
+```sh
+python suspension_delta.py --case case-001 --output report.json \
+  --max-staging-bytes 2250119 before.ndjson after.ndjson
+```
+
+Across 50,000 fixed-width synthetic IDs per input, measured peak logical staging
+was 118 bytes at zero changes, 1,125,123 bytes at half replacement, and 2,250,119
+bytes at full replacement. At full replacement the final JSON used 1,500,120 bytes
+and the simultaneously open removal spool used 749,999. In each trial the exact
+limit reproduced the report. A limit one byte lower preserved the prior file and inode.
+
+The budget applies independently to each process and does not reserve disk space.
+Allow for file allocation units, metadata, concurrent jobs, inputs and the previous
+destination separately. Filesystems may still reject a write before the logical limit.
+Linux regressions direct selected writes to `/dev/full` to check cleanup and retry
+after ENOSPC in the addition, removal and spool-copy phases.
+
+Run `python staging_budget_drill.py` to replay all nine budget attempts.
+[Protocol](docs/staging-budget-protocol.md) · [Measured byte counts](docs/evidence/staging-budget.json)
