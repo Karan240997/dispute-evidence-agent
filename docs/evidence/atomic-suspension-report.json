@@ -1,0 +1,128 @@
+[
+  {
+    "rows_per_file": 50000,
+    "changed_per_side": 0,
+    "mode": "stdout",
+    "samples": [
+      {
+        "wall_ms": 296.127,
+        "peak_kib": 11216
+      },
+      {
+        "wall_ms": 418.184,
+        "peak_kib": 11216
+      },
+      {
+        "wall_ms": 555.323,
+        "peak_kib": 11216
+      }
+    ],
+    "median_peak_kib": 11216,
+    "median_wall_ms": 418.184
+  },
+  {
+    "rows_per_file": 50000,
+    "changed_per_side": 0,
+    "mode": "atomic",
+    "samples": [
+      {
+        "wall_ms": 564.885,
+        "peak_kib": 11272
+      },
+      {
+        "wall_ms": 319.406,
+        "peak_kib": 11276
+      },
+      {
+        "wall_ms": 539.349,
+        "peak_kib": 11272
+      }
+    ],
+    "median_peak_kib": 11272,
+    "median_wall_ms": 539.349
+  },
+  {
+    "rows_per_file": 50000,
+    "changed_per_side": 25000,
+    "mode": "stdout",
+    "samples": [
+      {
+        "wall_ms": 311.907,
+        "peak_kib": 15476
+      },
+      {
+        "wall_ms": 566.115,
+        "peak_kib": 15480
+      },
+      {
+        "wall_ms": 313.547,
+        "peak_kib": 15480
+      }
+    ],
+    "median_peak_kib": 15480,
+    "median_wall_ms": 313.547
+  },
+  {
+    "rows_per_file": 50000,
+    "changed_per_side": 25000,
+    "mode": "atomic",
+    "samples": [
+      {
+        "wall_ms": 657.274,
+        "peak_kib": 11472
+      },
+      {
+        "wall_ms": 637.901,
+        "peak_kib": 11472
+      },
+      {
+        "wall_ms": 601.296,
+        "peak_kib": 11472
+      }
+    ],
+    "median_peak_kib": 11472,
+    "median_wall_ms": 637.901
+  },
+  {
+    "rows_per_file": 50000,
+    "changed_per_side": 50000,
+    "mode": "stdout",
+    "samples": [
+      {
+        "wall_ms": 567.797,
+        "peak_kib": 19832
+      },
+      {
+        "wall_ms": 463.534,
+        "peak_kib": 19832
+      },
+      {
+        "wall_ms": 558.159,
+        "peak_kib": 19828
+      }
+    ],
+    "median_peak_kib": 19832,
+    "median_wall_ms": 558.159
+  },
+  {
+    "rows_per_file": 50000,
+    "changed_per_side": 50000,
+    "mode": "atomic",
+    "samples": [
+      {
+        "wall_ms": 682.776,
+        "peak_kib": 11452
+      },
+      {
+        "wall_ms": 413.958,
+        "peak_kib": 11452
+      },
+      {
+        "wall_ms": 603.438,
+        "peak_kib": 11448
+      }
+    ],
+    "median_peak_kib": 11452,
+    "median_wall_ms": 603.438
+  }
+]

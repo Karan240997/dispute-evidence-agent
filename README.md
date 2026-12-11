@@ -198,3 +198,26 @@ it cannot determine who retried a child or authenticate an edited file.
 
 Run `python suspension_delta_benchmark.py` to compare two 20,000-ID synthetic exports
 five times and validate every changed ID. [Frozen protocol](docs/suspension-delta-protocol.md)
+
+For a high-churn queue, add `--output report.json` to the same command. The file mode
+writes changed IDs incrementally and produces the same JSON fields and array order.
+It validates both inputs and closes its files before atomically replacing the destination.
+The previous report remains visible to readers until the new one is complete. Input
+paths and aliases are rejected as destinations.
+
+File mode uses memory for the largest input record and fixed I/O buffers. Allow local
+disk space for the staged report and a spool of removed IDs in the destination directory.
+The ordinary stdout mode keeps changed IDs in memory. The atomic rename assumes a local
+filesystem with rename semantics. A hard process kill can leave a private staging file.
+Power-loss durability requires additional filesystem guarantees.
+
+Run `python suspension_publication_benchmark.py` on Linux to reproduce the three paired
+workloads and see every peak RSS and elapsed-time measurement.
+[Frozen protocol](docs/atomic-suspension-report-protocol.md)
+
+With 50,000 disjoint IDs per file, the file mode reported 50,000 additions and
+50,000 removals. Across three local Linux trials, median peak process RSS fell from
+19,832 to 11,452 KiB and median elapsed time increased from 558 to 603 ms. At zero
+churn the corresponding RSS medians were 11,216 and 11,272 KiB. The measurements
+include interpreter startup and report I/O, and exclude filesystem cache and temporary
+disk space. [All samples at zero, half and full churn](docs/evidence/atomic-suspension-report.json)
