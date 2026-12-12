@@ -5,7 +5,9 @@ import json
 import os
 from pathlib import Path
 from shutil import copyfileobj
-from tempfile import NamedTemporaryFile, TemporaryFile
+from tempfile import TemporaryFile
+
+from suspension_stages import leased_stage
 
 from desk_assignment import configured_scope
 
@@ -130,11 +132,8 @@ def publish_delta(before, after, tenant, case, destination, max_staging_bytes=No
     if destination.exists() and any(destination.samefile(path) for path in (before, after)):
         raise ValueError("The report destination must differ from both input files.")
     budget = StagingBudget(max_staging_bytes)
-    temporary = None
-    try:
-        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent,
-                                prefix=".delta-", delete=False, newline="\n") as report_file:
-            temporary = Path(report_file.name)
+    with leased_stage(destination, tenant, case) as (temporary, stream):
+        with stream as report_file:
             report = StagedWriter(report_file, budget)
             with TemporaryFile(mode="w+", encoding="utf-8", dir=destination.parent, newline="\n") as spool:
                 report.write('{"tenant":' + json.dumps(tenant) + ',"case":' + json.dumps(case) + ',"added":[')
@@ -151,9 +150,6 @@ def publish_delta(before, after, tenant, case, destination, max_staging_bytes=No
         os.replace(temporary, destination)
         return {"staged_report_bytes": report_size, "removal_spool_bytes": spool_size,
                 "peak_staging_bytes": report_size + spool_size}
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
