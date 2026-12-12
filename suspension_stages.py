@@ -57,54 +57,84 @@ def leased_stage(destination, tenant, case):
             yield path, stream
 
 
-def recover(destination, tenant, case):
+def recover_entry(path, summary):
+    # Only a matching candidate competes with a writer acquiring its stage lease.
+    with directory_lock(path.parent):
+        try:
+            info = path.lstat()
+        except FileNotFoundError:
+            return
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            return
+        try:
+            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        except FileNotFoundError:
+            return
+        try:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                summary["active"] += 1
+                return
+            current = os.fstat(fd)
+            try:
+                linked = path.lstat()
+            except FileNotFoundError:
+                return
+            if current.st_nlink == 1 and os.path.samestat(current, linked):
+                path.unlink()
+                summary["reclaimed"] += 1
+                summary["logical_bytes"] += current.st_size
+        finally:
+            os.close(fd)
+
+
+def recovery_batches(destination, tenant, case, batch_size=64):
+    """Yield one pass in bounded groups; close the generator when stopping early."""
     if fcntl is None:
         raise ValueError("Stage recovery requires a filesystem supporting POSIX flock.")
+    if type(batch_size) is not int or batch_size <= 0:
+        raise ValueError("Batch size must be a positive integer.")
     prefix = stage_prefix(destination, tenant, case)
-    summary = {"reclaimed": 0, "logical_bytes": 0, "active": 0}
-    with directory_lock(destination.parent):
-        for path in destination.parent.glob(prefix + "*"):
-            if not re.fullmatch("[0-9a-f]{32}", path.name[len(prefix):]):
-                continue
-            try:
-                info = path.lstat()
-            except FileNotFoundError:
-                continue
-            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
-                continue
-            try:
-                fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-            except FileNotFoundError:
-                continue
-            try:
-                try:
-                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                except BlockingIOError:
-                    summary["active"] += 1
-                    continue
-                current = os.fstat(fd)
-                try:
-                    linked = path.lstat()
-                except FileNotFoundError:
-                    continue  # Writer finished its rename or aborted.
-                if current.st_nlink == 1 and os.path.samestat(current, linked):
-                    path.unlink()
-                    summary["reclaimed"] += 1
-                    summary["logical_bytes"] += current.st_size
-            finally:
-                os.close(fd)
-    return summary
+    with os.scandir(destination.parent) as entries:
+        while True:
+            summary = {"examined": 0, "reclaimed": 0, "logical_bytes": 0, "active": 0}
+            for _ in range(batch_size):
+                entry = next(entries, None)
+                if entry is None:
+                    break
+                summary["examined"] += 1
+                if entry.name.startswith(prefix) and re.fullmatch("[0-9a-f]{32}", entry.name[len(prefix):]):
+                    recover_entry(Path(entry.path), summary)
+            if summary["examined"]:
+                yield summary
+            if summary["examined"] < batch_size:
+                return
+
+
+def recover(destination, tenant, case, batch_size=64):
+    total = {"reclaimed": 0, "logical_bytes": 0, "active": 0}
+    for batch in recovery_batches(destination, tenant, case, batch_size):
+        for key in total:
+            total[key] += batch[key]
+    return total
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--batch-size", type=int, default=64, help="Maximum directory entries examined per batch.")
+    parser.add_argument("--show-batches", action="store_true", help="Emit one flushed JSON record per batch.")
     args = parser.parse_args()
     tenant, cases = configured_scope()
     if not tenant or args.case not in cases:
         parser.error("Select an assigned tenant and case.")
     try:
-        print(json.dumps(recover(args.output, tenant, args.case)))
+        if args.show_batches:
+            for batch in recovery_batches(args.output, tenant, args.case, args.batch_size):
+                print(json.dumps(batch), flush=True)
+        else:
+            print(json.dumps(recover(args.output, tenant, args.case, args.batch_size)))
     except (ValueError, OSError) as error:
         parser.exit(1, f"Recovery failed: {error}\n")

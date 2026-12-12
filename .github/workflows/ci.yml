@@ -42,3 +42,4 @@ jobs:
       - run: python suspension_delta_benchmark.py
       - run: python staging_budget_drill.py > local-staging.json && diff -u docs/evidence/staging-budget.json local-staging.json
       - run: python stage_recovery_drill.py > local-recovery.json && diff -u docs/evidence/stage-recovery.json local-recovery.json
+      - run: python recovery_scan_drill.py

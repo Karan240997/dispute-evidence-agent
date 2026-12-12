@@ -273,3 +273,35 @@ process exit on one host. Machine power loss and distributed filesystems are unt
 
 Run `python stage_recovery_drill.py --timing` for three two-process SIGKILL drills.
 [Frozen protocol](docs/stage-recovery-protocol.md) · [Expected results](docs/evidence/stage-recovery.json)
+
+### Recover in bounded scan batches
+
+`python suspension_stages.py --case case-001 --output report.json --batch-size 64 --show-batches`
+streams a JSON line per batch. Each counts **all** directory entries returned by the
+iterator, including unrelated names. Both CLI modes finish the entire pass. Omitting
+`--show-batches` preserves the aggregate output. A new CLI invocation starts at
+the beginning. To process one batch per scheduler tick in the same process, keep
+the generator open and call `next` on that same generator each tick.
+
+```python
+from contextlib import closing
+from pathlib import Path
+from suspension_stages import recovery_batches
+
+with closing(recovery_batches(Path("report.json"), "demo", "case-001", 64)) as batches:
+    first = next(batches, None)
+    # Resume this same iterator on later ticks until next(batches, None) returns None.
+```
+
+No directory lock is held while traversing unrelated names, while yielding, or
+between calls. Recovery locks the directory around one matching stage inspection
+at a time. A stable full pass still visits every entry, uses one open directory
+iterator and has linear total work. The batch size bounds application entries per
+step. The kernel can buffer directory blocks, lock waits can delay a step, and
+the scan has no wall-time deadline. Directory changes can shift which names are
+visible during a pass. Repeat a full pass after writers settle to collect leftovers.
+
+Across three local runs with 12,000 unrelated files, a second publisher acquired
+its stage before each pass ended. All nine orphan stages were reclaimed in 188
+batches per run. Run `python recovery_scan_drill.py` to replay.
+[Protocol](docs/batched-recovery-protocol.md) · [Raw startup and scan times](docs/evidence/batched-recovery-scan.json)
