@@ -247,3 +247,29 @@ after ENOSPC in the addition, removal and spool-copy phases.
 
 Run `python staging_budget_drill.py` to replay all nine budget attempts.
 [Protocol](docs/staging-budget-protocol.md) · [Measured byte counts](docs/evidence/staging-budget.json)
+
+### Recover abandoned comparison stages
+
+On a trusted local Linux filesystem, run the recovery command with the same output
+path and operator assignment as the publisher. It reports the number and logical
+bytes of stages reclaimed and the number held by active writers.
+
+```sh
+python suspension_stages.py --case case-001 --output report.json
+```
+
+Managed names begin with the reserved `.delta-v1-` prefix. Each stage name binds
+the tenant, case and destination basename. The publisher holds an advisory file
+lock from creation through replacement. A short directory lock coordinates setup
+with recovery. After a process dies, the kernel releases its file lock. A sweep
+checks the inode and link count before removing an unlocked stage. Older unscoped
+stages, other assignments and other output names stay outside the sweep.
+
+Use a dedicated operator-controlled directory. The naming convention is cooperative
+and files must be created by trusted publishers. Processes must share filesystem
+flock and rename semantics. Concurrent successful publishers still use last rename
+wins. Platforms without flock can publish with legacy stage names. Recovery covers
+process exit on one host. Machine power loss and distributed filesystems are untested.
+
+Run `python stage_recovery_drill.py --timing` for three two-process SIGKILL drills.
+[Frozen protocol](docs/stage-recovery-protocol.md) · [Expected results](docs/evidence/stage-recovery.json)
