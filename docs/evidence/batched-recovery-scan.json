@@ -1,0 +1,35 @@
+[
+  {
+    "examined": 12011,
+    "batches": 188,
+    "max_entries": 64,
+    "reclaimed": 9,
+    "reclaimed_bytes": 81,
+    "idle_startup_ms": 0.249,
+    "concurrent_startup_ms": 0.106,
+    "acquired_during_pass": true,
+    "pass_ms": 9.007
+  },
+  {
+    "examined": 12011,
+    "batches": 188,
+    "max_entries": 64,
+    "reclaimed": 9,
+    "reclaimed_bytes": 81,
+    "idle_startup_ms": 0.166,
+    "concurrent_startup_ms": 0.209,
+    "acquired_during_pass": true,
+    "pass_ms": 7.5
+  },
+  {
+    "examined": 12011,
+    "batches": 188,
+    "max_entries": 64,
+    "reclaimed": 9,
+    "reclaimed_bytes": 81,
+    "idle_startup_ms": 0.479,
+    "concurrent_startup_ms": 0.219,
+    "acquired_during_pass": true,
+    "pass_ms": 4.627
+  }
+]
