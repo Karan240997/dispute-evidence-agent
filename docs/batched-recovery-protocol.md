@@ -1,0 +1,5 @@
+# Bounded recovery scan and publication startup
+
+Stream one local directory traversal across consecutive batches. Count every entry yielded by the directory iterator, including unrelated names. Limit the number examined in each batch to 64 for this drill. Concurrent publishers must be able to acquire their setup lock while the scan remains open. Preserve the existing recovery result and file safety checks. State iterator lifetime, filesystem buffering, total pass complexity and behavior under directory mutation.
+
+Use 12,000 unrelated regular files and nine scoped abandoned stages of known size. Use a separate warmed publisher process. Measure time from beginning to acquiring a real publication stage, in an idle directory and during an active pass. Run three paired trials. Validate the completed publication and all nine orphan removals, protected file contents, batch bound and idempotent rescan. Report raw startup and scan times and overlap; fixture construction and process spawn are excluded. Timings do not gate CI.
