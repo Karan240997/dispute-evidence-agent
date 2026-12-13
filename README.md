@@ -305,3 +305,34 @@ Across three local runs with 12,000 unrelated files, a second publisher acquired
 its stage before each pass ended. All nine orphan stages were reclaimed in 188
 batches per run. Run `python recovery_scan_drill.py` to replay.
 [Protocol](docs/batched-recovery-protocol.md) · [Raw startup and scan times](docs/evidence/batched-recovery-scan.json)
+
+### Recover by tenant, case and report during migration
+
+For a new publisher, select `--stage-layout scoped` with `--output`. Its named
+stage lives in a private directory beside the destination, identified by a digest
+of the tenant, case and report basename. The lock, byte budget and atomic rename
+still protect the report. Shared staging is the default for existing writers.
+
+```sh
+python suspension_delta.py --case case-001 --output report.json --stage-layout scoped before.ndjson after.ndjson
+python suspension_stages.py --case case-001 --output report.json --layout both
+python suspension_stages.py --case case-001 --output report.json --layout scoped --show-batches
+```
+
+Use the updated recovery command in its default `both` mode while shared writers
+or orphaned shared files may still exist. It inspects the dedicated folder and
+also traverses the parent. Scoped-only recovery bounds the traversal to the selected
+folder. Shared-only recovery and older recovery binaries inspect the parent.
+A mixed fleet therefore needs an updated sweeper to collect scoped stages.
+
+The trusted local directory must be private to its owner and on the destination
+filesystem. Recovery of a missing scoped directory returns zero without creating
+one. A publisher creates it on first use and leaves it in place so concurrent
+writers and scans continue to lock the same directory inode. Empty directory
+retention and a directory per active assignment have a metadata cost.
+
+With 12,000 unrelated files, one live stage and nine abandoned stages per layout,
+three paired local trials examined 12,011 entries in 188 shared batches versus
+10 entries in one scoped batch. Each pass reclaimed all nine orphans and preserved
+the live writer's lease. Run `python scoped_layout_drill.py` to reproduce the
+comparison. [Protocol](docs/scoped-stage-layout-protocol.md) · [All six observations](docs/evidence/scoped-stage-layout.json)

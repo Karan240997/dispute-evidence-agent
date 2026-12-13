@@ -18,9 +18,29 @@ except ImportError:
     fcntl = None
 
 
-def stage_prefix(destination, tenant, case):
+def scope_digest(destination, tenant, case):
     scope = json.dumps([destination.name, tenant, case], ensure_ascii=True).encode()
-    return ".delta-v1-" + sha256(scope).hexdigest() + "-"
+    return sha256(scope).hexdigest()
+
+
+def stage_prefix(destination, tenant, case):
+    return ".delta-v1-" + scope_digest(destination, tenant, case) + "-"
+
+
+def scoped_directory(destination, tenant, case, create=False):
+    folder = destination.parent / (".delta-scope-v2-" + scope_digest(destination, tenant, case))
+    if create:
+        folder.mkdir(mode=0o700, exist_ok=True)
+    try:
+        info = folder.lstat()
+    except FileNotFoundError:
+        if create:
+            raise
+        return None
+    if (not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid()
+            or info.st_mode & 0o077 or info.st_dev != destination.parent.stat().st_dev):
+        raise ValueError("Expected an operator-owned private stage directory on the destination filesystem.")
+    return folder
 
 
 @contextmanager
@@ -34,8 +54,12 @@ def directory_lock(folder):
 
 
 @contextmanager
-def leased_stage(destination, tenant, case):
-    if destination.name.startswith(".delta-v1-"):
+def leased_stage(destination, tenant, case, layout="shared"):
+    if layout not in ("shared", "scoped"):
+        raise ValueError("Unknown writer stage layout.")
+    if layout == "scoped" and fcntl is None:
+        raise ValueError("Scoped stage directories require POSIX flock.")
+    if destination.name.startswith((".delta-v1-", ".delta-scope-v2-")):
         raise ValueError("The report destination is in the reserved stage namespace.")
     with ExitStack() as stack:
         if fcntl is None:
@@ -44,9 +68,11 @@ def leased_stage(destination, tenant, case):
             path = Path(stream.name)
             stack.callback(path.unlink, missing_ok=True)
         else:
-            path = destination.parent / (stage_prefix(destination, tenant, case) + uuid4().hex)
+            folder = (scoped_directory(destination, tenant, case, create=True)
+                      if layout == "scoped" else destination.parent)
+            path = folder / (stage_prefix(destination, tenant, case) + uuid4().hex)
             # Serialize creation and the first flock with a recovery scan.
-            with directory_lock(destination.parent):
+            with directory_lock(folder):
                 fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
                 stack.callback(os.close, fd)
                 stack.callback(path.unlink, missing_ok=True)
@@ -89,14 +115,25 @@ def recover_entry(path, summary):
             os.close(fd)
 
 
-def recovery_batches(destination, tenant, case, batch_size=64):
+def recovery_batches(destination, tenant, case, batch_size=64, layout="both"):
     """Yield one pass in bounded groups; close the generator when stopping early."""
     if fcntl is None:
         raise ValueError("Stage recovery requires a filesystem supporting POSIX flock.")
     if type(batch_size) is not int or batch_size <= 0:
         raise ValueError("Batch size must be a positive integer.")
     prefix = stage_prefix(destination, tenant, case)
-    with os.scandir(destination.parent) as entries:
+    if layout not in ("scoped", "shared", "both"):
+        raise ValueError("Unknown recovery layout.")
+    if layout in ("scoped", "both"):
+        folder = scoped_directory(destination, tenant, case)
+        if folder is not None:
+            yield from scan_folder(folder, prefix, batch_size)
+    if layout in ("shared", "both"):
+        yield from scan_folder(destination.parent, prefix, batch_size)
+
+
+def scan_folder(folder, prefix, batch_size):
+    with os.scandir(folder) as entries:
         while True:
             summary = {"examined": 0, "reclaimed": 0, "logical_bytes": 0, "active": 0}
             for _ in range(batch_size):
@@ -112,9 +149,9 @@ def recovery_batches(destination, tenant, case, batch_size=64):
                 return
 
 
-def recover(destination, tenant, case, batch_size=64):
+def recover(destination, tenant, case, batch_size=64, layout="both"):
     total = {"reclaimed": 0, "logical_bytes": 0, "active": 0}
-    for batch in recovery_batches(destination, tenant, case, batch_size):
+    for batch in recovery_batches(destination, tenant, case, batch_size, layout):
         for key in total:
             total[key] += batch[key]
     return total
@@ -126,15 +163,16 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--batch-size", type=int, default=64, help="Maximum directory entries examined per batch.")
     parser.add_argument("--show-batches", action="store_true", help="Emit one flushed JSON record per batch.")
+    parser.add_argument("--layout", choices=("shared", "scoped", "both"), default="both")
     args = parser.parse_args()
     tenant, cases = configured_scope()
     if not tenant or args.case not in cases:
         parser.error("Select an assigned tenant and case.")
     try:
         if args.show_batches:
-            for batch in recovery_batches(args.output, tenant, args.case, args.batch_size):
+            for batch in recovery_batches(args.output, tenant, args.case, args.batch_size, args.layout):
                 print(json.dumps(batch), flush=True)
         else:
-            print(json.dumps(recover(args.output, tenant, args.case, args.batch_size)))
+            print(json.dumps(recover(args.output, tenant, args.case, args.batch_size, args.layout)))
     except (ValueError, OSError) as error:
         parser.exit(1, f"Recovery failed: {error}\n")

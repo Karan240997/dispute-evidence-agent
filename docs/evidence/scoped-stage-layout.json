@@ -1,0 +1,62 @@
+[
+  {
+    "trial": 1,
+    "layout": "shared",
+    "examined": 12011,
+    "reclaimed": 9,
+    "active": 1,
+    "logical_bytes": 81,
+    "batches": 188,
+    "elapsed_ms": 3.784
+  },
+  {
+    "trial": 1,
+    "layout": "scoped",
+    "examined": 10,
+    "reclaimed": 9,
+    "active": 1,
+    "logical_bytes": 81,
+    "batches": 1,
+    "elapsed_ms": 0.238
+  },
+  {
+    "trial": 2,
+    "layout": "scoped",
+    "examined": 10,
+    "reclaimed": 9,
+    "active": 1,
+    "logical_bytes": 81,
+    "batches": 1,
+    "elapsed_ms": 0.195
+  },
+  {
+    "trial": 2,
+    "layout": "shared",
+    "examined": 12011,
+    "reclaimed": 9,
+    "active": 1,
+    "logical_bytes": 81,
+    "batches": 188,
+    "elapsed_ms": 3.509
+  },
+  {
+    "trial": 3,
+    "layout": "shared",
+    "examined": 12011,
+    "reclaimed": 9,
+    "active": 1,
+    "logical_bytes": 81,
+    "batches": 188,
+    "elapsed_ms": 3.437
+  },
+  {
+    "trial": 3,
+    "layout": "scoped",
+    "examined": 10,
+    "reclaimed": 9,
+    "active": 1,
+    "logical_bytes": 81,
+    "batches": 1,
+    "elapsed_ms": 0.302
+  }
+]

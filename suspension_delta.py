@@ -127,12 +127,12 @@ class StagedWriter:
         return self.stream.write(text)
 
 
-def publish_delta(before, after, tenant, case, destination, max_staging_bytes=None):
+def publish_delta(before, after, tenant, case, destination, max_staging_bytes=None, stage_layout="shared"):
     """Publish one complete JSON object on a successful same-directory rename."""
     if destination.exists() and any(destination.samefile(path) for path in (before, after)):
         raise ValueError("The report destination must differ from both input files.")
     budget = StagingBudget(max_staging_bytes)
-    with leased_stage(destination, tenant, case) as (temporary, stream):
+    with leased_stage(destination, tenant, case, stage_layout) as (temporary, stream):
         with stream as report_file:
             report = StagedWriter(report_file, budget)
             with TemporaryFile(mode="w+", encoding="utf-8", dir=destination.parent, newline="\n") as spool:
@@ -159,7 +159,10 @@ if __name__ == "__main__":
     parser.add_argument("--max-staging-bytes", type=int, help="Combined logical byte limit for --output.")
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
+    parser.add_argument("--stage-layout", choices=("shared", "scoped"), default="shared")
     args = parser.parse_args()
+    if args.stage_layout == "scoped" and args.output is None:
+        parser.error("--stage-layout scoped requires --output.")
     if args.max_staging_bytes is not None and args.output is None:
         parser.error("--max-staging-bytes requires --output.")
     tenant, cases = configured_scope()
@@ -169,6 +172,6 @@ if __name__ == "__main__":
         if args.output is None:
             print(json.dumps(compare(args.before, args.after, tenant, args.case)))
         else:
-            publish_delta(args.before, args.after, tenant, args.case, args.output, args.max_staging_bytes)
+            publish_delta(args.before, args.after, tenant, args.case, args.output, args.max_staging_bytes, args.stage_layout)
     except (ValueError, OSError) as error:
         parser.exit(1, f"Comparison failed: {error}\n")
