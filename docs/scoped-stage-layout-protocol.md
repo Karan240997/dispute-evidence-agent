@@ -1,0 +1,5 @@
+# Compare shared and scoped stage directories
+
+Keep shared-layout writers compatible and expose an opt-in directory derived from tenant, case and destination. Permit recovery of scoped files alone or across both layouts during migration. Preserve atomic publication on the destination filesystem, the original stage lease and startup lock protocol. Fail closed on invalid scope directories.
+
+Freeze three paired synthetic local trials. For each populate 12,000 unrelated regular files, keep one leased stage active in each layout, and seed nine abandoned stages per layout. Compare shared-only and scoped-only traversal on the same directory contents, alternating scan order across trials. Record all entries examined, recovered bytes and elapsed time; check every unrelated file and both active stages. Test a combined sweep for a mixed deployment, independent tenant/case/destination assignments, a missing scope directory, and successful publication through both layouts. File counts and recovery outcomes gate tests. Time is descriptive.
