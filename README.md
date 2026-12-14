@@ -336,3 +336,27 @@ three paired local trials examined 12,011 entries in 188 shared batches versus
 10 entries in one scoped batch. Each pass reclaimed all nine orphans and preserved
 the live writer's lease. Run `python scoped_layout_drill.py` to reproduce the
 comparison. [Protocol](docs/scoped-stage-layout-protocol.md) · [All six observations](docs/evidence/scoped-stage-layout.json)
+
+### Retire an idle scoped staging directory
+
+`python suspension_stages.py --case case-001 --output report.json --retire-empty`
+returns `retired`, `nonempty`, or `absent` for the configured tenant, case and report.
+The operation uses a nonrecursive directory removal. Active stages, abandoned
+stages and unrelated files all prevent removal. Recover abandoned stages first.
+A later publication recreates its directory when needed.
+
+Scoped writers now use v3 names. The parent directory inode provides a stable lock
+for stage setup, candidate recovery and retirement. An open recovery iterator pins
+its directory and checks its identity before touching a candidate after a pause.
+Keep the trusted output parent in place while workers operate. Upgraded recovery
+reads both v2 and v3 in scoped mode. Retirement applies exclusively to v3.
+A pre-upgrade v2 worker can be paused with only its old directory descriptor open.
+Leaving that directory in place preserves its lock. Use upgraded sweepers before
+deploying v3 writers. Concurrent setup for different v3 scopes in the same parent
+briefly shares its lock.
+
+Three local trials held eight active leases across 256 assignments. The first pass
+retired 248 directories and preserved eight. A second retired the remaining eight
+after release. On this filesystem the directory stat block counts were zero, so the
+experiment measures directory-count reduction only. Run `python retire_scope_drill.py`
+to reproduce. [Frozen protocol](docs/retire-scope-protocol.md) · [All measurements](docs/evidence/scope-retirement.json)
