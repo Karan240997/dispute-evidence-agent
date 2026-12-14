@@ -1,0 +1,5 @@
+# Retire idle staging directories
+
+Use a versioned directory namespace for retirement-aware writers, with its creation and retirement serialized against a stable parent inode. Leave directories created by older binaries under their existing lock protocol. Exercise selected-assignment retirement, active and orphan stages, repeated retirement and recreation. A paused scan or writer must not acquire a different lock namespace after retirement. Never recursively delete a directory.
+
+Freeze three local synthetic trials. Create 256 assignments through the scoped staging writer. Retain active writers in eight scopes while attempting retirement across all 256. Require 248 removed directories and eight intact active stages. Release the writers, retire the eight remaining directories, and repeat retirement to verify absence. Record wall time for the first pass, directory counts, and the sum of Linux stat blocks for the 256 directories, explicitly excluding filesystem-wide metadata. Exercise publication restart, previous-layout compatibility and a separate live publisher racing retirement.
