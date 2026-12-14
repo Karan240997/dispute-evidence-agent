@@ -1,0 +1,29 @@
+[
+  {
+    "assignments": 256,
+    "directory_stat_blocks_512B": 0,
+    "retired_first": 248,
+    "active_preserved": 8,
+    "retired_after_close": 8,
+    "remaining": 0,
+    "first_pass_ms": 4.479
+  },
+  {
+    "assignments": 256,
+    "directory_stat_blocks_512B": 0,
+    "retired_first": 248,
+    "active_preserved": 8,
+    "retired_after_close": 8,
+    "remaining": 0,
+    "first_pass_ms": 4.052
+  },
+  {
+    "assignments": 256,
+    "directory_stat_blocks_512B": 0,
+    "retired_first": 248,
+    "active_preserved": 8,
+    "retired_after_close": 8,
+    "remaining": 0,
+    "first_pass_ms": 6.901
+  }
+]
