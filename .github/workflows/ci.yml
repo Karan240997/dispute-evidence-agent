@@ -45,3 +45,4 @@ jobs:
       - run: python recovery_scan_drill.py
       - run: python scoped_layout_drill.py
       - run: python retire_scope_drill.py
+      - run: python parent_contention_drill.py --smoke

@@ -1,0 +1,503 @@
+[
+  {
+    "trial": 1,
+    "workers": 1,
+    "scopes": 1,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 0.761,
+    "parent_wait_p95_us": 1.192,
+    "publisher_span_ms": 22.92
+  },
+  {
+    "trial": 1,
+    "workers": 1,
+    "scopes": 1,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 75,
+      "nonempty": 20,
+      "absent": 1
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 11.787,
+    "parent_wait_p95_us": 64.848,
+    "publisher_span_ms": 44.048
+  },
+  {
+    "trial": 1,
+    "workers": 1,
+    "scopes": 16,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 0.54,
+    "parent_wait_p95_us": 1.442,
+    "publisher_span_ms": 22.633
+  },
+  {
+    "trial": 1,
+    "workers": 1,
+    "scopes": 16,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "nonempty": 5,
+      "retired": 90,
+      "absent": 1
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 25.985,
+    "parent_wait_p95_us": 46.541,
+    "publisher_span_ms": 31.419
+  },
+  {
+    "trial": 1,
+    "workers": 4,
+    "scopes": 1,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 99.371,
+    "parent_wait_p95_us": 876.144,
+    "publisher_span_ms": 25.463
+  },
+  {
+    "trial": 1,
+    "workers": 4,
+    "scopes": 1,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 17,
+      "absent": 23,
+      "nonempty": 56
+    },
+    "retirements_overlapping_publisher_span": 95,
+    "parent_wait_p50_us": 142.74,
+    "parent_wait_p95_us": 424.922,
+    "publisher_span_ms": 23.103
+  },
+  {
+    "trial": 1,
+    "workers": 4,
+    "scopes": 16,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 72.105,
+    "parent_wait_p95_us": 328.557,
+    "publisher_span_ms": 21.785
+  },
+  {
+    "trial": 1,
+    "workers": 4,
+    "scopes": 16,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 69,
+      "nonempty": 14,
+      "absent": 13
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 99.49,
+    "parent_wait_p95_us": 611.484,
+    "publisher_span_ms": 24.448
+  },
+  {
+    "trial": 1,
+    "workers": 8,
+    "scopes": 1,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 302.748,
+    "parent_wait_p95_us": 1581.8,
+    "publisher_span_ms": 20.852
+  },
+  {
+    "trial": 1,
+    "workers": 8,
+    "scopes": 1,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 9,
+      "nonempty": 63,
+      "absent": 24
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 235.796,
+    "parent_wait_p95_us": 2938.199,
+    "publisher_span_ms": 38.094
+  },
+  {
+    "trial": 1,
+    "workers": 8,
+    "scopes": 16,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 306.748,
+    "parent_wait_p95_us": 2304.441,
+    "publisher_span_ms": 41.571
+  },
+  {
+    "trial": 1,
+    "workers": 8,
+    "scopes": 16,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 71,
+      "nonempty": 9,
+      "absent": 16
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 169.231,
+    "parent_wait_p95_us": 1164.99,
+    "publisher_span_ms": 25.461
+  },
+  {
+    "trial": 2,
+    "workers": 1,
+    "scopes": 1,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "nonempty": 9,
+      "retired": 87
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 15.553,
+    "parent_wait_p95_us": 36.305,
+    "publisher_span_ms": 27.702
+  },
+  {
+    "trial": 2,
+    "workers": 1,
+    "scopes": 1,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 0.666,
+    "parent_wait_p95_us": 1.082,
+    "publisher_span_ms": 21.346
+  },
+  {
+    "trial": 2,
+    "workers": 1,
+    "scopes": 16,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 59,
+      "nonempty": 36,
+      "absent": 1
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 19.779,
+    "parent_wait_p95_us": 45.058,
+    "publisher_span_ms": 22.106
+  },
+  {
+    "trial": 2,
+    "workers": 1,
+    "scopes": 16,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 0.41,
+    "parent_wait_p95_us": 0.861,
+    "publisher_span_ms": 18.385
+  },
+  {
+    "trial": 2,
+    "workers": 4,
+    "scopes": 1,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 9,
+      "absent": 6,
+      "nonempty": 81
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 78.193,
+    "parent_wait_p95_us": 425.443,
+    "publisher_span_ms": 21.546
+  },
+  {
+    "trial": 2,
+    "workers": 4,
+    "scopes": 1,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 100.887,
+    "parent_wait_p95_us": 417.511,
+    "publisher_span_ms": 16.059
+  },
+  {
+    "trial": 2,
+    "workers": 4,
+    "scopes": 16,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 76,
+      "nonempty": 11,
+      "absent": 9
+    },
+    "retirements_overlapping_publisher_span": 92,
+    "parent_wait_p50_us": 70.902,
+    "parent_wait_p95_us": 439.364,
+    "publisher_span_ms": 28.056
+  },
+  {
+    "trial": 2,
+    "workers": 4,
+    "scopes": 16,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 105.419,
+    "parent_wait_p95_us": 349.528,
+    "publisher_span_ms": 16.608
+  },
+  {
+    "trial": 2,
+    "workers": 8,
+    "scopes": 1,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 6,
+      "nonempty": 75,
+      "absent": 15
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 328.752,
+    "parent_wait_p95_us": 1996.737,
+    "publisher_span_ms": 22.045
+  },
+  {
+    "trial": 2,
+    "workers": 8,
+    "scopes": 1,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 219.346,
+    "parent_wait_p95_us": 1721.06,
+    "publisher_span_ms": 24.006
+  },
+  {
+    "trial": 2,
+    "workers": 8,
+    "scopes": 16,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 79,
+      "nonempty": 8,
+      "absent": 9
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 273.408,
+    "parent_wait_p95_us": 1262.889,
+    "publisher_span_ms": 22.543
+  },
+  {
+    "trial": 2,
+    "workers": 8,
+    "scopes": 16,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 223.758,
+    "parent_wait_p95_us": 1427.026,
+    "publisher_span_ms": 22.768
+  },
+  {
+    "trial": 3,
+    "workers": 1,
+    "scopes": 1,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 0.45,
+    "parent_wait_p95_us": 0.981,
+    "publisher_span_ms": 17.168
+  },
+  {
+    "trial": 3,
+    "workers": 1,
+    "scopes": 1,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 86,
+      "absent": 9,
+      "nonempty": 1
+    },
+    "retirements_overlapping_publisher_span": 95,
+    "parent_wait_p50_us": 0.381,
+    "parent_wait_p95_us": 0.932,
+    "publisher_span_ms": 23.376
+  },
+  {
+    "trial": 3,
+    "workers": 1,
+    "scopes": 16,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 0.411,
+    "parent_wait_p95_us": 0.851,
+    "publisher_span_ms": 14.192
+  },
+  {
+    "trial": 3,
+    "workers": 1,
+    "scopes": 16,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 96
+    },
+    "retirements_overlapping_publisher_span": 95,
+    "parent_wait_p50_us": 0.37,
+    "parent_wait_p95_us": 0.701,
+    "publisher_span_ms": 24.035
+  },
+  {
+    "trial": 3,
+    "workers": 4,
+    "scopes": 1,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 108.179,
+    "parent_wait_p95_us": 322.458,
+    "publisher_span_ms": 22.921
+  },
+  {
+    "trial": 3,
+    "workers": 4,
+    "scopes": 1,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 10,
+      "absent": 28,
+      "nonempty": 58
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 81.924,
+    "parent_wait_p95_us": 484.332,
+    "publisher_span_ms": 20.584
+  },
+  {
+    "trial": 3,
+    "workers": 4,
+    "scopes": 16,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 37.627,
+    "parent_wait_p95_us": 400.416,
+    "publisher_span_ms": 23.026
+  },
+  {
+    "trial": 3,
+    "workers": 4,
+    "scopes": 16,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 68,
+      "nonempty": 21,
+      "absent": 7
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 73.151,
+    "parent_wait_p95_us": 511.069,
+    "publisher_span_ms": 24.253
+  },
+  {
+    "trial": 3,
+    "workers": 8,
+    "scopes": 1,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 185.481,
+    "parent_wait_p95_us": 1521.472,
+    "publisher_span_ms": 23.846
+  },
+  {
+    "trial": 3,
+    "workers": 8,
+    "scopes": 1,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 6,
+      "absent": 16,
+      "nonempty": 74
+    },
+    "retirements_overlapping_publisher_span": 88,
+    "parent_wait_p50_us": 241.27,
+    "parent_wait_p95_us": 906.001,
+    "publisher_span_ms": 21.583
+  },
+  {
+    "trial": 3,
+    "workers": 8,
+    "scopes": 16,
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 240.064,
+    "parent_wait_p95_us": 1020.565,
+    "publisher_span_ms": 17.573
+  },
+  {
+    "trial": 3,
+    "workers": 8,
+    "scopes": 16,
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 77,
+      "nonempty": 12,
+      "absent": 7
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 362.864,
+    "parent_wait_p95_us": 1614.237,
+    "publisher_span_ms": 26.901
+  }
+]
