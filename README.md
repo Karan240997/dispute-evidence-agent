@@ -360,3 +360,32 @@ retired 248 directories and preserved eight. A second retired the remaining eigh
 after release. On this filesystem the directory stat block counts were zero, so the
 experiment measures directory-count reduction only. Run `python retire_scope_drill.py`
 to reproduce. [Frozen protocol](docs/retire-scope-protocol.md) · [All measurements](docs/evidence/scope-retirement.json)
+
+### Measure parent-lock contention
+
+Run `python parent_contention_drill.py` on Linux to exercise scoped publication
+and retirement in one output parent. The full matrix uses 1, 4 and 8 publisher
+processes, 1 and 16 report scopes, and 96 publications per cell. Each paired
+retirement run adds a separate process making 96 retirement attempts. A barrier
+synchronizes each round. The benchmark verifies each installed report through
+an open descriptor across rename, checks final destinations and checks for
+abandoned stages. Use `--smoke` for one 4-publisher, 16-scope pair.
+
+These are medians of three trial-level p95 publisher waits for the parent flock
+call, in microseconds. Each individual p95 uses 96 observations.
+
+| Publishers | Scopes | Publish alone | With retirement |
+|---:|---:|---:|---:|
+| 1 | 1 | 1.082 | 36.305 |
+| 1 | 16 | 0.861 | 45.058 |
+| 4 | 1 | 417.511 | 425.443 |
+| 4 | 16 | 349.528 | 511.069 |
+| 8 | 1 | 1,581.800 | 1,996.737 |
+| 8 | 16 | 1,427.026 | 1,262.889 |
+
+All 3,456 synthetic publications verified. Increasing the publisher count raised
+tail waits in every matched series. Retirement's effect varied by cell. Scope
+directories under one parent still share the lock. The timer includes syscall
+and scheduling time. Tiny files, synchronized arrivals and local cache behavior
+limit generalization. Full publisher spans include verification and between-round
+waiting. [Frozen protocol](docs/parent-contention-protocol.md) · [All 36 cell results](docs/evidence/parent-contention.json)
