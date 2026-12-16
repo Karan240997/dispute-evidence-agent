@@ -46,3 +46,4 @@ jobs:
       - run: python scoped_layout_drill.py
       - run: python retire_scope_drill.py
       - run: python parent_contention_drill.py --smoke
+      - run: python parent_routing_drill.py --smoke

@@ -1,0 +1,518 @@
+[
+  {
+    "trial": 1,
+    "parents": 1,
+    "traffic": "even",
+    "busiest_parent_publications": 96,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 96
+    },
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 370.291,
+    "parent_wait_p95_us": 974.56,
+    "publisher_span_ms": 19.947
+  },
+  {
+    "trial": 1,
+    "parents": 4,
+    "traffic": "even",
+    "busiest_parent_publications": 36,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 12,
+      "parent-1": 18,
+      "parent-2": 30,
+      "parent-3": 36
+    },
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 1.653,
+    "parent_wait_p95_us": 510.569,
+    "publisher_span_ms": 17.273
+  },
+  {
+    "trial": 1,
+    "parents": 1,
+    "traffic": "even",
+    "busiest_parent_publications": 96,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 96
+    },
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 73,
+      "nonempty": 11,
+      "absent": 12
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 343.851,
+    "parent_wait_p95_us": 1606.04,
+    "publisher_span_ms": 26.626
+  },
+  {
+    "trial": 1,
+    "parents": 4,
+    "traffic": "even",
+    "busiest_parent_publications": 36,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 12,
+      "parent-1": 18,
+      "parent-2": 30,
+      "parent-3": 36
+    },
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 78,
+      "nonempty": 9,
+      "absent": 9
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 1.998,
+    "parent_wait_p95_us": 423.961,
+    "publisher_span_ms": 15.242
+  },
+  {
+    "trial": 1,
+    "parents": 1,
+    "traffic": "hot",
+    "busiest_parent_publications": 96,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 96
+    },
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 393.15,
+    "parent_wait_p95_us": 1780.539,
+    "publisher_span_ms": 23.822
+  },
+  {
+    "trial": 1,
+    "parents": 4,
+    "traffic": "hot",
+    "busiest_parent_publications": 77,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 4,
+      "parent-1": 6,
+      "parent-2": 77,
+      "parent-3": 9
+    },
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 107.685,
+    "parent_wait_p95_us": 797.456,
+    "publisher_span_ms": 16.73
+  },
+  {
+    "trial": 1,
+    "parents": 1,
+    "traffic": "hot",
+    "busiest_parent_publications": 96,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 96
+    },
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "nonempty": 39,
+      "retired": 25,
+      "absent": 32
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 287.638,
+    "parent_wait_p95_us": 1032.015,
+    "publisher_span_ms": 22.313
+  },
+  {
+    "trial": 1,
+    "parents": 4,
+    "traffic": "hot",
+    "busiest_parent_publications": 77,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 4,
+      "parent-1": 6,
+      "parent-2": 77,
+      "parent-3": 9
+    },
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 25,
+      "nonempty": 45,
+      "absent": 26
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 123.719,
+    "parent_wait_p95_us": 1298.633,
+    "publisher_span_ms": 19.078
+  },
+  {
+    "trial": 2,
+    "parents": 4,
+    "traffic": "even",
+    "busiest_parent_publications": 36,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 12,
+      "parent-1": 18,
+      "parent-2": 30,
+      "parent-3": 36
+    },
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 1.677,
+    "parent_wait_p95_us": 372.864,
+    "publisher_span_ms": 24.647
+  },
+  {
+    "trial": 2,
+    "parents": 1,
+    "traffic": "even",
+    "busiest_parent_publications": 96,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 96
+    },
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 350.311,
+    "parent_wait_p95_us": 918.787,
+    "publisher_span_ms": 20.358
+  },
+  {
+    "trial": 2,
+    "parents": 4,
+    "traffic": "even",
+    "busiest_parent_publications": 36,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 12,
+      "parent-1": 18,
+      "parent-2": 30,
+      "parent-3": 36
+    },
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "nonempty": 8,
+      "retired": 85,
+      "absent": 3
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 1.788,
+    "parent_wait_p95_us": 244.864,
+    "publisher_span_ms": 18.477
+  },
+  {
+    "trial": 2,
+    "parents": 1,
+    "traffic": "even",
+    "busiest_parent_publications": 96,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 96
+    },
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "nonempty": 10,
+      "retired": 70,
+      "absent": 16
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 387.952,
+    "parent_wait_p95_us": 1200.325,
+    "publisher_span_ms": 23.655
+  },
+  {
+    "trial": 2,
+    "parents": 4,
+    "traffic": "hot",
+    "busiest_parent_publications": 77,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 4,
+      "parent-1": 6,
+      "parent-2": 77,
+      "parent-3": 9
+    },
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 118.381,
+    "parent_wait_p95_us": 1290.069,
+    "publisher_span_ms": 21.064
+  },
+  {
+    "trial": 2,
+    "parents": 1,
+    "traffic": "hot",
+    "busiest_parent_publications": 96,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 96
+    },
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 278.404,
+    "parent_wait_p95_us": 732.134,
+    "publisher_span_ms": 35.374
+  },
+  {
+    "trial": 2,
+    "parents": 4,
+    "traffic": "hot",
+    "busiest_parent_publications": 77,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 4,
+      "parent-1": 6,
+      "parent-2": 77,
+      "parent-3": 9
+    },
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 31,
+      "nonempty": 40,
+      "absent": 25
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 191.209,
+    "parent_wait_p95_us": 1151.584,
+    "publisher_span_ms": 18.168
+  },
+  {
+    "trial": 2,
+    "parents": 1,
+    "traffic": "hot",
+    "busiest_parent_publications": 96,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 96
+    },
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "nonempty": 35,
+      "retired": 33,
+      "absent": 28
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 353.561,
+    "parent_wait_p95_us": 1681.662,
+    "publisher_span_ms": 26.903
+  },
+  {
+    "trial": 3,
+    "parents": 1,
+    "traffic": "even",
+    "busiest_parent_publications": 96,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 96
+    },
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 285.029,
+    "parent_wait_p95_us": 958.636,
+    "publisher_span_ms": 17.969
+  },
+  {
+    "trial": 3,
+    "parents": 4,
+    "traffic": "even",
+    "busiest_parent_publications": 36,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 12,
+      "parent-1": 18,
+      "parent-2": 30,
+      "parent-3": 36
+    },
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 1.827,
+    "parent_wait_p95_us": 475.287,
+    "publisher_span_ms": 13.625
+  },
+  {
+    "trial": 3,
+    "parents": 1,
+    "traffic": "even",
+    "busiest_parent_publications": 96,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 96
+    },
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 70,
+      "absent": 20,
+      "nonempty": 6
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 436.995,
+    "parent_wait_p95_us": 1582.154,
+    "publisher_span_ms": 21.996
+  },
+  {
+    "trial": 3,
+    "parents": 4,
+    "traffic": "even",
+    "busiest_parent_publications": 36,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 12,
+      "parent-1": 18,
+      "parent-2": 30,
+      "parent-3": 36
+    },
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "nonempty": 14,
+      "retired": 79,
+      "absent": 3
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 1.702,
+    "parent_wait_p95_us": 586.122,
+    "publisher_span_ms": 19.231
+  },
+  {
+    "trial": 3,
+    "parents": 1,
+    "traffic": "hot",
+    "busiest_parent_publications": 96,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 96
+    },
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 389.955,
+    "parent_wait_p95_us": 1465.12,
+    "publisher_span_ms": 24.828
+  },
+  {
+    "trial": 3,
+    "parents": 4,
+    "traffic": "hot",
+    "busiest_parent_publications": 77,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 4,
+      "parent-1": 6,
+      "parent-2": 77,
+      "parent-3": 9
+    },
+    "retirement": false,
+    "verified": 96,
+    "retire_statuses": {},
+    "retirements_overlapping_publisher_span": 0,
+    "parent_wait_p50_us": 145.577,
+    "parent_wait_p95_us": 1749.072,
+    "publisher_span_ms": 38.07
+  },
+  {
+    "trial": 3,
+    "parents": 1,
+    "traffic": "hot",
+    "busiest_parent_publications": 96,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 96
+    },
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "retired": 32,
+      "absent": 29,
+      "nonempty": 35
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 359.825,
+    "parent_wait_p95_us": 1835.812,
+    "publisher_span_ms": 23.128
+  },
+  {
+    "trial": 3,
+    "parents": 4,
+    "traffic": "hot",
+    "busiest_parent_publications": 77,
+    "workers": 8,
+    "scopes": 16,
+    "parent_acquisitions": {
+      "parent-0": 4,
+      "parent-1": 6,
+      "parent-2": 77,
+      "parent-3": 9
+    },
+    "retirement": true,
+    "verified": 96,
+    "retire_statuses": {
+      "nonempty": 56,
+      "retired": 24,
+      "absent": 16
+    },
+    "retirements_overlapping_publisher_span": 96,
+    "parent_wait_p50_us": 95.457,
+    "parent_wait_p95_us": 1275.539,
+    "publisher_span_ms": 26.9
+  }
+]
