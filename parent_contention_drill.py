@@ -24,23 +24,30 @@ def expected(worker):
             "removed": [f"old-{worker}"], "added_count": 1, "removed_count": 1, "unchanged_count": 1}
 
 
-def publish(root, worker, workers, scopes, barrier):
+def publish(root, worker, workers, reports, barrier):
     before, after = root / f"before-{worker}", root / f"after-{worker}"
     fixture(before, [f"old-{worker}", "shared"])
     fixture(after, [f"new-{worker}", "shared"])
     wanted = expected(worker)
-    parent = root.stat()
+    parent_ids = {}
+    for directory in {report.parent for report in reports}:
+        info = directory.stat()
+        parent_ids[(info.st_dev, info.st_ino)] = directory.name
+    acquisitions = Counter()
     real_flock = stages.fcntl.flock
     real_replace = os.replace
     waits = []
     installed = 0
 
     def timed_flock(fd, operation):
-        if not os.path.samestat(parent, os.fstat(fd)):
+        info = os.fstat(fd)
+        parent = parent_ids.get((info.st_dev, info.st_ino))
+        if parent is None:
             return real_flock(fd, operation)
         start = perf_counter_ns()
         real_flock(fd, operation)
         waits.append(perf_counter_ns() - start)
+        acquisitions[parent] += 1
 
     def checked_replace(source, target):
         nonlocal installed
@@ -52,7 +59,7 @@ def publish(root, worker, workers, scopes, barrier):
 
     with patch.object(stages.fcntl, "flock", timed_flock), patch.object(os, "replace", checked_replace):
         for turn in range(TOTAL // workers):
-            report = root / f"report-{(turn * workers + worker) % scopes}"
+            report = reports[turn * workers + worker]
             barrier.wait(timeout=30)
             if turn == 0:
                 first = perf_counter_ns()
@@ -60,16 +67,16 @@ def publish(root, worker, workers, scopes, barrier):
         last = perf_counter_ns()
     if len(waits) != installed or installed != TOTAL // workers:
         raise AssertionError("Expected one parent acquisition and one verified inode per call.")
-    (root / f"result-{worker}").write_text(json.dumps([first, last, waits, installed]))
+    (root / f"result-{worker}").write_text(json.dumps([first, last, waits, installed, acquisitions]))
 
 
-def retire(root, workers, scopes, barrier):
+def retire(root, workers, reports, barrier):
     statuses = Counter()
     intervals = []
     for turn in range(TOTAL // workers):
         barrier.wait(timeout=30)
         for worker in range(workers):
-            report = root / f"report-{(turn * workers + worker) % scopes}"
+            report = reports[turn * workers + worker]
             start = perf_counter_ns()
             statuses[stages.retire_empty(report, *SCOPE)] += 1
             intervals.append((start, perf_counter_ns()))
@@ -77,50 +84,61 @@ def retire(root, workers, scopes, barrier):
 
 
 def cell(workers, scopes, with_retirement):
-    ctx = multiprocessing.get_context("fork")
     with TemporaryDirectory() as folder:
         root = Path(folder)
-        for scope_id in range(scopes):
-            stages.scoped_directory(root / f"report-{scope_id}", *SCOPE, create=True)
-        barrier = ctx.Barrier(workers + int(with_retirement))
-        processes = [ctx.Process(target=publish, args=(root, i, workers, scopes, barrier)) for i in range(workers)]
-        if with_retirement:
-            processes.append(ctx.Process(target=retire, args=(root, workers, scopes, barrier)))
-        try:
-            for process in processes:
-                process.start()
-            for process in processes:
-                process.join(60)
-                if process.exitcode != 0:
-                    raise RuntimeError(f"Child {process.pid} failed or timed out: {process.exitcode}")
-        finally:
-            for process in processes:
-                if process.is_alive():
-                    process.kill()
-                if process.pid is not None:
-                    process.join()
-        samples = [json.loads((root / f"result-{i}").read_text()) for i in range(workers)]
-        first, last = min(s[0] for s in samples), max(s[1] for s in samples)
-        waits = sorted(w for s in samples for w in s[2])
-        verified = sum(s[3] for s in samples)
-        if len(waits) != TOTAL or verified != TOTAL:
-            raise AssertionError("Lost publications or lock timings.")
-        for scope_id in range(scopes):
-            report = root / f"report-{scope_id}"
-            possible = {index % workers for index in range(scope_id, TOTAL, scopes)}
-            if json.loads(report.read_text()) not in [expected(i) for i in possible]:
-                raise AssertionError("Unexpected final report for scope.")
-        if list(root.rglob(".delta-v1-*")):
-            raise AssertionError("Residual stage after publication.")
-        statuses, intervals = json.loads((root / "retirement").read_text()) if with_retirement else ({}, [])
-        if sum(statuses.values()) != TOTAL * int(with_retirement):
-            raise AssertionError("Retirement attempt count differs.")
-        return {"workers": workers, "scopes": scopes, "retirement": with_retirement,
-                "verified": verified, "retire_statuses": statuses,
-                "retirements_overlapping_publisher_span": sum(a <= last and b >= first for a, b in intervals),
-                "parent_wait_p50_us": round(median(waits)/1000, 3),
-                "parent_wait_p95_us": round(waits[math.ceil(.95*len(waits))-1]/1000, 3),
-                "publisher_span_ms": round((last-first)/1e6, 3)}
+        reports = [root / f"report-{index % scopes}" for index in range(TOTAL)]
+        result = run_workload(root, workers, reports, with_retirement)
+        del result["parent_acquisitions"]
+        return result
+
+
+def run_workload(root, workers, reports, with_retirement):
+    ctx = multiprocessing.get_context("fork")
+    for report in set(reports):
+        stages.scoped_directory(report, *SCOPE, create=True)
+    barrier = ctx.Barrier(workers + int(with_retirement))
+    processes = [ctx.Process(target=publish, args=(root, i, workers, reports, barrier)) for i in range(workers)]
+    if with_retirement:
+        processes.append(ctx.Process(target=retire, args=(root, workers, reports, barrier)))
+    try:
+        for process in processes:
+            process.start()
+        for process in processes:
+            process.join(60)
+            if process.exitcode != 0:
+                raise RuntimeError(f"Child {process.pid} failed or timed out: {process.exitcode}")
+    finally:
+        for process in processes:
+            if process.is_alive():
+                process.kill()
+            if process.pid is not None:
+                process.join()
+    samples = [json.loads((root / f"result-{i}").read_text()) for i in range(workers)]
+    first, last = min(s[0] for s in samples), max(s[1] for s in samples)
+    waits = sorted(w for s in samples for w in s[2])
+    verified = sum(s[3] for s in samples)
+    if len(waits) != TOTAL or verified != TOTAL:
+        raise AssertionError("Lost publications or lock timings.")
+    acquisitions = Counter()
+    for sample in samples:
+        acquisitions.update(sample[4])
+    if acquisitions != Counter(report.parent.name for report in reports):
+        raise AssertionError("Timed parent acquisitions differ from scheduled publications.")
+    for report in set(reports):
+        possible = {index % workers for index, scheduled in enumerate(reports) if scheduled == report}
+        if json.loads(report.read_text()) not in [expected(i) for i in possible]:
+            raise AssertionError("Unexpected final report for scope.")
+    if list(root.rglob(".delta-v1-*")):
+        raise AssertionError("Residual stage after publication.")
+    statuses, intervals = json.loads((root / "retirement").read_text()) if with_retirement else ({}, [])
+    if sum(statuses.values()) != TOTAL * int(with_retirement):
+        raise AssertionError("Retirement attempt count differs.")
+    return {"workers": workers, "scopes": len(set(reports)), "parent_acquisitions": dict(sorted(acquisitions.items())), "retirement": with_retirement,
+            "verified": verified, "retire_statuses": statuses,
+            "retirements_overlapping_publisher_span": sum(a <= last and b >= first for a, b in intervals),
+            "parent_wait_p50_us": round(median(waits)/1000, 3),
+            "parent_wait_p95_us": round(waits[math.ceil(.95*len(waits))-1]/1000, 3),
+            "publisher_span_ms": round((last-first)/1e6, 3)}
 
 
 if __name__ == "__main__":

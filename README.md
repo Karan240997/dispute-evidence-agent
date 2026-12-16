@@ -389,3 +389,28 @@ directories under one parent still share the lock. The timer includes syscall
 and scheduling time. Tiny files, synchronized arrivals and local cache behavior
 limit generalization. Full publisher spans include verification and between-round
 waiting. [Frozen protocol](docs/parent-contention-protocol.md) · [All 36 cell results](docs/evidence/parent-contention.json)
+
+### Compare fixed output parents with a hot report
+
+Run `python parent_routing_drill.py` on Linux for three paired trials of a fixed
+SHA-256 assignment route. The benchmark maps each tenant, case and report basename
+to one of four stable output parents and compares it with a single parent. Eight
+writers publish 96 reports per run. The even workload sends six publications to
+each of 16 report names. The concentrated workload sends 72 to a single name.
+In the retirement arm one additional process makes 96 attempts on the same schedule.
+
+| Workload | Retirement | One parent p95 µs | Four parents p95 µs | Busiest of four |
+|---|---|---:|---:|---:|
+| Even | Off | 958.636 | 475.287 | 36/96 |
+| Even | On | 1,582.154 | 423.961 | 36/96 |
+| Concentrated | Off | 1,465.120 | 1,290.069 | 77/96 |
+| Concentrated | On | 1,681.662 | 1,275.539 | 77/96 |
+
+All 2,304 installed reports verified. Each displayed wait is the median of three
+trial-level p95s for the publisher's parent flock call. The hot report must
+stay on one parent to preserve its write and recovery path. Its bucket also
+received five cold publications. These local synchronized rounds exclude route
+construction and process startup. Changing the parent count can move report
+paths and would require a migration for existing workers and recovery tools.
+Routing in this experiment is confined to the benchmark.
+[Protocol](docs/parent-routing-protocol.md) · [All 24 observations](docs/evidence/parent-routing.json)
