@@ -1,0 +1,68 @@
+[
+  {
+    "report": "report-3",
+    "v2_bucket": "parent-0",
+    "activation_ms": 0.068,
+    "verified_late_completion": true,
+    "selected": "v2",
+    "reclaimed_per_version": [
+      1,
+      1
+    ]
+  },
+  {
+    "report": "report-0",
+    "v2_bucket": "parent-2",
+    "activation_ms": 0.076,
+    "verified_late_completion": true,
+    "selected": "v2",
+    "reclaimed_per_version": [
+      1,
+      1
+    ]
+  },
+  {
+    "report": "report-3",
+    "v2_bucket": "parent-0",
+    "activation_ms": 0.057,
+    "verified_late_completion": true,
+    "selected": "v2",
+    "reclaimed_per_version": [
+      1,
+      1
+    ]
+  },
+  {
+    "report": "report-0",
+    "v2_bucket": "parent-2",
+    "activation_ms": 0.056,
+    "verified_late_completion": true,
+    "selected": "v2",
+    "reclaimed_per_version": [
+      1,
+      1
+    ]
+  },
+  {
+    "report": "report-3",
+    "v2_bucket": "parent-0",
+    "activation_ms": 0.056,
+    "verified_late_completion": true,
+    "selected": "v2",
+    "reclaimed_per_version": [
+      1,
+      1
+    ]
+  },
+  {
+    "report": "report-0",
+    "v2_bucket": "parent-2",
+    "activation_ms": 0.079,
+    "verified_late_completion": true,
+    "selected": "v2",
+    "reclaimed_per_version": [
+      1,
+      1
+    ]
+  }
+]
