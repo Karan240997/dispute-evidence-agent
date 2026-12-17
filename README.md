@@ -414,3 +414,34 @@ construction and process startup. Changing the parent count can move report
 paths and would require a migration for existing workers and recovery tools.
 Routing in this experiment is confined to the benchmark.
 [Protocol](docs/parent-routing-protocol.md) · [All 24 observations](docs/evidence/parent-routing.json)
+
+### Migrate a report route with an older publisher still active
+
+Run `python route_migration_drill.py` to replay six local migrations. Each starts
+with an installed version 1 report and a real CLI writer paused after acquiring
+its stage. A second writer installs a different report on version 2. Readers switch
+after activation. When the earlier writer finishes, its late report remains
+available by explicit version. All six trials kept the version 2 report selected.
+
+The experiment uses a trusted, private root for one tenant and case and a single
+basename per report. Version 1 uses `parent-0/NAME`. Version 2 uses
+`routes-v2/parent-N/NAME`, with N derived from the assignment digest modulo four.
+Even an assignment still landing in bucket zero gets a distinct destination.
+The demo API is `ReportRoute(root, tenant, case, name)` in `route_migration.py`.
+
+1. Publish to the explicit destination returned by `path("v2")` while readers
+   continue to use `lookup()`. Provision each destination parent before publishing.
+2. Call `activate()` to read and validate the prepared v2 report and atomically
+   install a one-way marker. Each lookup selects a version once. A read that
+   started before activation can still return v1. Missing or invalid selected
+   reports surface as errors. Repeated activation is idempotent with a valid v2 report.
+3. Use `lookup("v1")` for late completions. Call `recover(version)` and
+   `retire(version)` for each provisioned version. Retirement applies to empty
+   stage directories. Installed reports remain available.
+
+This is a local migration demonstration. A late v1 publication can carry data
+absent from v2 and requires reconciliation before discarding historical output.
+Lookup loads a complete report in memory. Activation assumes cooperative writers
+and a stable local filesystem. Distributed cutover, power-loss durability and
+automatic merging of late results remain unmeasured.
+[Protocol](docs/route-migration-protocol.md) · [Six migration outcomes and timings](docs/evidence/route-migration.json)
