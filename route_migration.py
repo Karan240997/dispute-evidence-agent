@@ -60,8 +60,10 @@ class ReportRoute:
 
     def lookup(self, version=None):
         selected = self.selected() if version is None else version
-        with self.path(selected).open(encoding="utf-8") as stream:
-            report = json.load(stream, object_pairs_hook=unique_fields)
+        return self.parse(self.path(selected).read_bytes())
+
+    def parse(self, content):
+        report = json.loads(content.decode("utf-8"), object_pairs_hook=unique_fields)
         if not isinstance(report, dict) or report.get("tenant") != self.tenant or report.get("case") != self.case:
             raise ValueError("Report is outside the selected assignment.")
         for key in ("added", "removed"):

@@ -1,0 +1,20 @@
+[
+  {
+    "ids_per_version": 16,
+    "archived_bytes": 331,
+    "acknowledgments": 1,
+    "acknowledgment_replays": 7,
+    "copies": 1,
+    "copy_replays": 7,
+    "elapsed_ms": 48.553
+  },
+  {
+    "ids_per_version": 4096,
+    "archived_bytes": 53373,
+    "acknowledgments": 1,
+    "acknowledgment_replays": 7,
+    "copies": 1,
+    "copy_replays": 7,
+    "elapsed_ms": 247.934
+  }
+]

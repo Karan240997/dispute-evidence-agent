@@ -445,3 +445,23 @@ Lookup loads a complete report in memory. Activation assumes cooperative writers
 and a stable local filesystem. Distributed cutover, power-loss durability and
 automatic merging of late results remain unmeasured.
 [Protocol](docs/route-migration-protocol.md) · [Six migration outcomes and timings](docs/evidence/route-migration.json)
+
+### Reconcile an earlier publisher's late report
+
+After activating v2, use `preview(route)` from `late_review.py` to obtain the
+SHA-256 digests of the exact late and active report bytes. Both documents must
+pass the existing case, tenant and report validation. After examining that pair,
+call `acknowledge(route, pair, analyst, "retain")` to preserve the disagreement,
+or choose `"archive-copy"` to authorize an exact copy of the late bytes.
+Call `archive_copy(route, pair, analyst)` for the latter decision. The API checks
+both digests again. An SQLite transaction binds the first decision and analyst
+to the route and digest pair. An identical acknowledgment or copy can be retried.
+Competing decisions fail. The original route files stay available for readers.
+
+Run `python late_review_drill.py` to race eight acknowledgments, followed by
+eight archival attempts, at two report sizes. The [local measurements](docs/evidence/late-review.json)
+include both batches and worker startup. The archive preserves the observed
+pair's late bytes even if another publisher later replaces the file. The two
+versions are read independently. The experiment assumes a trusted analyst
+identity, a private local root per assignment and atomic report publication.
+It measures process-local threaded callers using independent database connections.
