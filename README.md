@@ -465,3 +465,30 @@ pair's late bytes even if another publisher later replaces the file. The two
 versions are read independently. The experiment assumes a trusted analyst
 identity, a private local root per assignment and atomic report publication.
 It measures process-local threaded callers using independent database connections.
+
+### Restore a reviewed late report offline
+
+Keep the tenant, case, report name, and both approved report digests from the
+review. Given that evidence and the SQLite archive, restore the late version to
+a fresh file in a trusted directory outside the review root. Both live report
+paths may be gone. The restorer opens the database read-only, selects the exact
+approved pair, checks the late checksum and validates the report's tenant, case,
+and changed IDs before publishing the complete file with a no-overwrite link.
+
+```sh
+python archive_restore.py restore "$OUT" --root "$ROOT" --tenant "$TENANT" --case "$CASE" --name "$REPORT" --late "$LATE" --active "$ACTIVE"
+python archive_restore.py verify "$OUT" --tenant "$TENANT" --case "$CASE" --name "$REPORT" --late "$LATE"
+python archive_restore_drill.py
+```
+
+Offline verification needs only the restored report and separately retained
+expected digest and assignment. The report encodes tenant and case. Its logical
+name and active counterpart select the archive record during restore.
+Concurrent restorers accept an existing matching file, and a conflicting output
+is preserved. The [local drill](docs/evidence/archive-restore.json) removes both
+live report versions before restoration and removes the database before the
+final file check. Each timing covers a batch of eight threaded restores on one
+host. The drill assumes trusted paths, a trusted archive and trusted reference
+digests, a local filesystem supporting hard links, and enough memory for one
+complete report per reader. Power loss and interrupted temporary-file cleanup
+are outside the measurement.
