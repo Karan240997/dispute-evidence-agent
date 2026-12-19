@@ -49,3 +49,4 @@ jobs:
       - run: python parent_routing_drill.py --smoke
       - run: python route_migration_drill.py
       - run: python late_review_drill.py
+      - run: python archive_restore_drill.py
