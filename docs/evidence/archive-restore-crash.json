@@ -1,0 +1,38 @@
+[
+  {
+    "ids": 16,
+    "phase": "before",
+    "archive_bytes": 331,
+    "protected": 1,
+    "reclaimed": 1,
+    "retry": "restored",
+    "cleanup_ms": 0.184
+  },
+  {
+    "ids": 16,
+    "phase": "after",
+    "archive_bytes": 331,
+    "protected": 1,
+    "reclaimed": 1,
+    "retry": "already-restored",
+    "cleanup_ms": 0.189
+  },
+  {
+    "ids": 4096,
+    "phase": "before",
+    "archive_bytes": 53373,
+    "protected": 1,
+    "reclaimed": 1,
+    "retry": "restored",
+    "cleanup_ms": 0.174
+  },
+  {
+    "ids": 4096,
+    "phase": "after",
+    "archive_bytes": 53373,
+    "protected": 1,
+    "reclaimed": 1,
+    "retry": "already-restored",
+    "cleanup_ms": 0.216
+  }
+]
