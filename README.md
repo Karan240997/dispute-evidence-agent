@@ -490,5 +490,30 @@ live report versions before restoration and removes the database before the
 final file check. Each timing covers a batch of eight threaded restores on one
 host. The drill assumes trusted paths, a trusted archive and trusted reference
 digests, a local filesystem supporting hard links, and enough memory for one
-complete report per reader. Power loss and interrupted temporary-file cleanup
-are outside the measurement.
+complete report per reader. Power loss and crash recovery
+are outside this concurrent restore measurement.
+
+### Recover an interrupted offline restore
+
+On Linux the restorer leases a private staging file scoped to the destination,
+tenant, case and report. The no-overwrite publication link installs the complete
+file before the staging name is removed. An operator can recover abandoned
+stages without reading the archive or either live report:
+
+```sh
+python archive_restore.py recover "$OUT" --root "$ROOT" --tenant "$TENANT" --case "$CASE" --name "$REPORT"
+python archive_restore_crash_drill.py
+```
+
+Recovery skips a writer holding its lease. An abandoned stage linked to the
+published output can be unlinked through its staging name while the output
+remains readable. A second link to an unrelated file prevents reclamation.
+The returned byte count measures logical stage size. The published hard link
+retains its storage. Recovery applies to new leased stages. Earlier unscoped
+temporary files cannot be attributed to an assignment and require
+operator inspection. The protocols assume trusted directories and cooperative
+local POSIX writers. The portable temporary-file fallback lacks lease recovery.
+The [experiment protocol](docs/archive-restore-recovery.md) and
+[four timed process kills](docs/evidence/archive-restore-crash.json) cover
+process failure on one host. Machine power failure and distributed storage
+remain unmeasured.

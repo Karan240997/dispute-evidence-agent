@@ -85,7 +85,7 @@ def leased_stage(destination, tenant, case, layout="shared"):
             yield path, stream
 
 
-def recover_entry(path, summary, lock_folder, directory_identity=None):
+def recover_entry(path, summary, lock_folder, directory_identity=None, published_path=None):
     # Only a matching candidate competes with a writer acquiring its stage lease.
     with directory_lock(lock_folder):
         try:
@@ -94,7 +94,7 @@ def recover_entry(path, summary, lock_folder, directory_identity=None):
             info = path.lstat()
         except FileNotFoundError:
             return
-        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        if not stat.S_ISREG(info.st_mode) or (info.st_nlink != 1 and published_path is None):
             return
         try:
             fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
@@ -111,7 +111,13 @@ def recover_entry(path, summary, lock_folder, directory_identity=None):
                 linked = path.lstat()
             except FileNotFoundError:
                 return
-            if current.st_nlink == 1 and os.path.samestat(current, linked):
+            safe_links = current.st_nlink == 1
+            if current.st_nlink == 2 and published_path is not None:
+                try:
+                    safe_links = os.path.samestat(current, published_path.lstat())
+                except FileNotFoundError:
+                    pass
+            if safe_links and os.path.samestat(current, linked):
                 path.unlink()
                 summary["reclaimed"] += 1
                 summary["logical_bytes"] += current.st_size
