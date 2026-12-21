@@ -10,7 +10,7 @@ from tempfile import NamedTemporaryFile
 
 from late_review import ReportPair
 from route_migration import ReportRoute
-from suspension_stages import fcntl, leased_stage, recover_entry, scoped_directory, stage_prefix
+from suspension_stages import directory_lock, fcntl, leased_stage, recover_entry, scoped_directory, stage_prefix
 
 RESTORE_SCOPE = "offline-archive-restore"
 
@@ -32,14 +32,17 @@ def recover_restore(route, destination):
     if destination.resolve().is_relative_to(route.root.resolve()):
         raise ValueError("Select an offline destination outside the review root.")
     result = {"active": 0, "reclaimed": 0, "logical_bytes": 0}
-    folder = scoped_directory(destination, RESTORE_SCOPE, route.digest)
-    if folder is None:
-        return result
-    identity = folder.stat()
+    with directory_lock(destination.parent):
+        folder = scoped_directory(destination, RESTORE_SCOPE, route.digest)
+        if folder is None:
+            return result
+        identity = folder.stat()
+        entries = os.scandir(folder)
     prefix = stage_prefix(destination, RESTORE_SCOPE, route.digest)
-    for path in folder.iterdir():
-        if path.name.startswith(prefix) and re.fullmatch("[0-9a-f]{32}", path.name[len(prefix):]):
-            recover_entry(path, result, destination.parent, identity, published_path=destination)
+    with entries:
+        for entry in entries:
+            if entry.name.startswith(prefix) and re.fullmatch("[0-9a-f]{32}", entry.name[len(prefix):]):
+                recover_entry(Path(entry.path), result, destination.parent, identity, published_path=destination)
     return result
 
 
