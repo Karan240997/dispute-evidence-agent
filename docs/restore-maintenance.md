@@ -1,0 +1,5 @@
+# Offline restore directory maintenance experiment
+
+Start from 8d1e424. Use a trusted ordered inventory of offline assignments and expected late-report digests. Process at most a caller-specified number of assignments per batch. Verify the published output's bytes and tenant/case before attempting to retire its private empty stage directory under the parent lock used by writer initialization. A missing, changed or cross-case output must leave its directory intact. Never remove a nonempty stage directory.
+
+Run a local synthetic four-assignment fixture and a 64-assignment fixture, stopping after batches of three and seven entries respectively. Include one missing output, one invalid output and one active writer. Record counts, largest batch and elapsed maintenance time, including report reads; check the eligible reports' contents afterwards. Resume the paused writer, retry its scope and confirm that a new writer can initialize after retirement. Race maintenance and restore initialization in focused regression tests. Count assignments per batch, not bytes or wall time. Keep all filesystem operations in disposable local directories.
