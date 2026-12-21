@@ -51,3 +51,4 @@ jobs:
       - run: python late_review_drill.py
       - run: python archive_restore_drill.py
       - run: python archive_restore_crash_drill.py
+      - run: python restore_maintenance_drill.py

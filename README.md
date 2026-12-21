@@ -517,3 +517,28 @@ The [experiment protocol](docs/archive-restore-recovery.md) and
 [four timed process kills](docs/evidence/archive-restore-crash.json) cover
 process failure on one host. Machine power failure and distributed storage
 remain unmeasured.
+
+### Retire verified offline restore directories
+
+Feed one trusted JSON assignment per line to the maintenance command. Each
+assignment identifies an expected published file, review root, tenant, case,
+report name, and the separately retained digest of the late report.
+
+```sh
+python restore_maintenance.py --batch-size 7 < offline-assignments.jsonl
+python restore_maintenance_drill.py
+```
+
+For example, an inventory entry has the form
+`{"destination":"/offline/report.json","root":"/reviews/a","tenant":"demo","case":"case-1","name":"report","late":"<expected SHA-256>"}`.
+Each batch counts verified empty directories retired, verified directories
+already absent, nonempty directories retained, and missing or invalid outputs.
+The scanner checks only the listed assignments. The parent lock serializes
+retirement with initialization of a new stage. The installed evidence file is
+never removed. Call `retire_batch(iterator, limit)` to process one bounded
+group and resume the same iterator later. The command streams successive
+groups until EOF. Each verification reads a whole output; batch size limits
+assignment count only. Unreadable paths and malformed inventory abort the pass.
+Revisiting prior assignments is safe under the cooperative single-host writer
+and trusted path assumptions. An omitted assignment needs a later inventory.
+[Experiment protocol](docs/restore-maintenance.md) · [Local results](docs/evidence/restore-maintenance.json)

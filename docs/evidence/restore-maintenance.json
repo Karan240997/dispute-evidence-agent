@@ -1,0 +1,42 @@
+[
+  {
+    "assignments": 4,
+    "budget": 3,
+    "batch_sizes": [
+      3,
+      1
+    ],
+    "outcomes": {
+      "examined": 4,
+      "retired": 1,
+      "invalid": 1,
+      "missing": 1,
+      "nonempty": 1
+    },
+    "maintenance_ms": 0.602
+  },
+  {
+    "assignments": 64,
+    "budget": 7,
+    "batch_sizes": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      1
+    ],
+    "outcomes": {
+      "examined": 64,
+      "retired": 61,
+      "invalid": 1,
+      "missing": 1,
+      "nonempty": 1
+    },
+    "maintenance_ms": 11.005
+  }
+]
