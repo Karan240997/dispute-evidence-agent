@@ -1,0 +1,3 @@
+# Restarting bounded maintenance
+
+Use a trusted immutable JSONL inventory, absolute assignment paths and an independently retained SHA-256 pin. Race maintenance against process termination on both sides of the SQLite batch commit. At 8 and 64 synthetic assignments and a budget of 4, kill a child after its filesystem work and before the receipt, then repeat the run with a kill just after commit. Restart from the stored position. Check final progression, idempotent cleanup, preserved output bytes and rejection of a changed inventory. Time recovery through the last batch, excluding fixture creation and the killed process. Record all four trials. Test competing callers on the same cursor. These trials cover local process failure with trusted inputs on one host.
