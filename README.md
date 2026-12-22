@@ -566,3 +566,21 @@ and memory use scale with the full file size. The limit bounds the number of
 assignments visited, and each verification reads the full report. Process
 termination is covered; host power loss and network filesystems are untested.
 [Protocol](docs/maintenance-cursor.md) · [Recovery measurements](docs/evidence/maintenance-cursor.json)
+
+### Compare inventory restart costs
+
+Add `--snapshot` to the maintenance cursor command to verify the JSONL pin
+once and store the rows in the cursor database. The initial import and first
+cursor update commit together. Later calls use the byte-offset index and
+check the source file's device, inode, size and change timestamps. A replaced
+file, even one with identical contents, requires a full-verification call or
+a fresh snapshot database. Both modes use the same cursor and batch receipts.
+Keep the SQLite database on trusted local storage and the source inventory
+immutable. Metadata checks detect ordinary file replacement or modification.
+They do not authenticate database contents.
+
+Run `python inventory_snapshot_drill.py` to compare the first call, eight
+resumed calls and local database sizes for two inventories of missing outputs.
+A fresh temporary path gives each generated inventory its own pin. Separate
+regressions exercise real restored outputs and forced termination.
+[Protocol](docs/inventory-snapshot-protocol.md) · [Raw timings](docs/evidence/inventory-snapshot.json)

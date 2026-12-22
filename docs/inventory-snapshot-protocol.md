@@ -1,0 +1,5 @@
+# Comparing full rereads with a verified local inventory snapshot
+
+Use the same generated inventory and separate disposable SQLite cursors. Compare the default full-file verification with an opt-in transactional copy of pinned JSONL rows. Hold the batch at 16. Generate 1,024 and 16,384 distinct absolute-path assignments with missing outputs so that the trial isolates inventory handling. Record the first call and eight resumed calls, all raw wall times, database bytes, source bytes and the inventory pin. Alternate which mode runs first by fixture size. Require identical receipts after each batch. Timing includes page handling, with uncontrolled local caches. The fixture measures a prefix, not a full sweep over existing evidence.
+
+Independently test valid archived outputs, shared cursor progress, transaction rollback on pin mismatch and source replacement. Reuse one cursor across both modes and simulate process death before cursor commit. Record storage and initialization costs alongside any reduction in rereads. Assume trusted local SQLite storage and ordinary single-host file metadata. No cross-host, disk-corruption, or power-loss claim.
