@@ -542,3 +542,27 @@ assignment count only. Unreadable paths and malformed inventory abort the pass.
 Revisiting prior assignments is safe under the cooperative single-host writer
 and trusted path assumptions. An omitted assignment needs a later inventory.
 [Experiment protocol](docs/restore-maintenance.md) · [Local results](docs/evidence/restore-maintenance.json)
+
+### Resume an interrupted maintenance pass
+
+Save the absolute-path assignment inventory as JSONL and retain its SHA-256
+digest separately. Run one bounded batch per call:
+
+```sh
+python maintenance_cursor.py assignments.jsonl "$INVENTORY_PIN" cursor.sqlite --limit 4
+python maintenance_cursor_drill.py
+```
+
+Reuse the cursor until the command returns `complete: true`. Each invocation
+loads and verifies the full inventory before seeking to the committed byte
+offset. A SQLite write transaction serializes callers sharing the cursor.
+After process failure, a batch whose cursor update did not commit runs again;
+a previously retired directory is then counted as absent. The cumulative
+examined count records committed assignment positions. Batch outcome counts
+describe the current call. Use a separate cursor file for a new pass.
+
+The drill uses trusted local files and cooperative writers. Inventory hashing
+and memory use scale with the full file size. The limit bounds the number of
+assignments visited, and each verification reads the full report. Process
+termination is covered; host power loss and network filesystems are untested.
+[Protocol](docs/maintenance-cursor.md) · [Recovery measurements](docs/evidence/maintenance-cursor.json)
