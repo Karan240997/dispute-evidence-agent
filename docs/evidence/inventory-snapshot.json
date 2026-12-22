@@ -1,0 +1,76 @@
+[
+  {
+    "assignments": 1024,
+    "bytes": 166740,
+    "pin": "793c475208b632ff5327029ad17e86e36d10b7d0cb743dea085b0fd6996d27a9",
+    "first_mode": "full",
+    "matching_pages": 9,
+    "results": {
+      "full": {
+        "first_ms": 3.218,
+        "resumed_ms": [
+          2.683,
+          2.514,
+          2.494,
+          2.168,
+          2.35,
+          2.405,
+          13.892,
+          2.393
+        ],
+        "state_bytes": 8192
+      },
+      "snapshot": {
+        "first_ms": 2.861,
+        "resumed_ms": [
+          2.495,
+          1.587,
+          1.536,
+          1.35,
+          1.17,
+          1.38,
+          1.018,
+          1.106
+        ],
+        "state_bytes": 200704
+      }
+    }
+  },
+  {
+    "assignments": 16384,
+    "bytes": 2713908,
+    "pin": "925eee4ad9b0b246ae78c1d126a1396649a15e7e04898adcee3b276258860d1e",
+    "first_mode": "snapshot",
+    "matching_pages": 9,
+    "results": {
+      "snapshot": {
+        "first_ms": 25.16,
+        "resumed_ms": [
+          1.249,
+          1.164,
+          1.215,
+          1.14,
+          1.174,
+          1.287,
+          1.334,
+          1.409
+        ],
+        "state_bytes": 2994176
+      },
+      "full": {
+        "first_ms": 3.449,
+        "resumed_ms": [
+          3.275,
+          3.623,
+          3.246,
+          3.152,
+          3.263,
+          3.115,
+          3.084,
+          3.436
+        ],
+        "state_bytes": 8192
+      }
+    }
+  }
+]
