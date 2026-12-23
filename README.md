@@ -584,3 +584,16 @@ resumed calls and local database sizes for two inventories of missing outputs.
 A fresh temporary path gives each generated inventory its own pin. Separate
 regressions exercise real restored outputs and forced termination.
 [Protocol](docs/inventory-snapshot-protocol.md) · [Raw timings](docs/evidence/inventory-snapshot.json)
+
+### Does indexing pay back over a complete verified sweep?
+
+Run `python full_sweep_drill.py` to compare complete passes after actual
+archive restoration, including the initial index build. Each arm starts with
+a fresh cursor and a restored staging directory per case. After processing,
+the drill rechecks every output against its approved digest and case.
+
+Across two local pairs with 512 assignments and 32 per batch, cumulative
+snapshot time stayed ahead from page 10 or page 9 of 16. With eight per batch
+it never caught up in either complete sweep. The indexed database used
+147,456 bytes versus 8,192 bytes. The crossover is specific to these runs.
+[Protocol](docs/full-sweep-protocol.md) · [Per-page measurements](docs/evidence/full-sweep.json)

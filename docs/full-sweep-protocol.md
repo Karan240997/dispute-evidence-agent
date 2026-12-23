@@ -1,0 +1,5 @@
+# Full-sweep inventory comparison
+
+Freeze two inventory sizes (64 and 512 approved synthetic reports), two batch sizes (8 and 32) and two paired repetitions per combination. Run full verification first in repetition one and the SQLite snapshot first in repetition two. Restore every output and recreate the empty staging directories before each arm, using the same pinned inventory, a new cursor database, and unchanged report bytes. Time each complete cursor call including the first import. Keep every page time and cursor database size. Compare all page receipts, require every assignment retired exactly once, and independently reverify every output after each arm.
+
+Report total elapsed cursor-call time and the earliest page at which cumulative snapshot time stays at or below cumulative full-read time for the remainder of the sweep. Report null if the condition never holds. Timing excludes fixture setup and the independent verification. Results describe these local runs, batch sizes, report sizes and warm filesystem caches. No production break-even estimate.

@@ -20,7 +20,7 @@ def prepare(root, size):
     rows = []
     reports = []
     for i in range(size):
-        route = fixture(root / "reviews", f"case-{i}", 8)
+        route = fixture(root / "reviews" / f"case-{i}", f"case-{i}", 8)
         pair = preview(route)
         acknowledge(route, pair, "analyst", "archive-copy")
         archive_copy(route, pair, "analyst")
