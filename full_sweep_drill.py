@@ -42,10 +42,10 @@ def sweep(source, pin, state, reports, snapshot, batch):
                           state_bytes=state.stat().st_size, verified=len(reports))
 
 
-def experiment(size, batches=(8, 32)):
+def experiment(size, batches=(8, 32), *, changed_ids=8):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        source, pin, reports = prepare(root, size)
+        source, pin, reports = prepare(root, size, changed_ids=changed_ids)
         trials = []
         for batch in batches:
             for order in (("full", "snapshot"), ("snapshot", "full")):

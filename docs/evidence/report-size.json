@@ -1,0 +1,582 @@
+{
+  "summary": [
+    {
+      "changed_ids": 8,
+      "report_bytes": 29074,
+      "median_ms": {
+        "full": 32.3194155,
+        "snapshot": 25.9388305
+      },
+      "snapshot_over_full": [
+        0.9299791150318647,
+        0.6124203051858884,
+        0.6303593535348524,
+        1.1332853606788742
+      ]
+    },
+    {
+      "changed_ids": 256,
+      "report_bytes": 442002,
+      "median_ms": {
+        "full": 37.3001365,
+        "snapshot": 43.7601585
+      },
+      "snapshot_over_full": [
+        1.520509184839239,
+        1.0329663199427774,
+        1.0639806723282355,
+        1.069669411974473
+      ]
+    },
+    {
+      "changed_ids": 2048,
+      "report_bytes": 3424018,
+      "median_ms": {
+        "full": 141.5042655,
+        "snapshot": 157.580423
+      },
+      "snapshot_over_full": [
+        1.5848882945389409,
+        0.9852244625164946,
+        0.7151199230098448,
+        1.4245141051563712
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "changed_ids": 8,
+      "assignments": 128,
+      "pin": "540d19c86894cfb670a10965e37e3b6130dfb9a077ad3bf49c7c646878d86fc9",
+      "inventory_bytes": 29110,
+      "report_bytes": 29074,
+      "trials": [
+        {
+          "batch": 16,
+          "order": [
+            "full",
+            "snapshot"
+          ],
+          "arms": {
+            "full": {
+              "page_ns": [
+                3651630,
+                3357204,
+                2857470,
+                2685990,
+                4818481,
+                5830505,
+                4228666,
+                2556693
+              ],
+              "total_ns": 29986639,
+              "state_bytes": 8192,
+              "verified": 128
+            },
+            "snapshot": {
+              "page_ns": [
+                5103250,
+                3642175,
+                5335378,
+                2792957,
+                2560087,
+                3002960,
+                2867811,
+                2582330
+              ],
+              "total_ns": 27886948,
+              "state_bytes": 49152,
+              "verified": 128
+            }
+          },
+          "stable_crossover_page": 6
+        },
+        {
+          "batch": 16,
+          "order": [
+            "snapshot",
+            "full"
+          ],
+          "arms": {
+            "snapshot": {
+              "page_ns": [
+                3205390,
+                2659858,
+                2736933,
+                2425576,
+                3057690,
+                2409882,
+                2375985,
+                2350392
+              ],
+              "total_ns": 21221706,
+              "state_bytes": 49152,
+              "verified": 128
+            },
+            "full": {
+              "page_ns": [
+                3102279,
+                4557728,
+                4246163,
+                3619047,
+                3441152,
+                2918940,
+                2594245,
+                10172638
+              ],
+              "total_ns": 34652192,
+              "state_bytes": 8192,
+              "verified": 128
+            }
+          },
+          "stable_crossover_page": 2
+        }
+      ]
+    },
+    {
+      "changed_ids": 256,
+      "assignments": 128,
+      "pin": "2e104c8f625a653a9ce8fb4c6c738db6d6ef958c81d51d7059d591a2876873a3",
+      "inventory_bytes": 29110,
+      "report_bytes": 442002,
+      "trials": [
+        {
+          "batch": 16,
+          "order": [
+            "full",
+            "snapshot"
+          ],
+          "arms": {
+            "full": {
+              "page_ns": [
+                4075618,
+                3484622,
+                3334535,
+                7980547,
+                4385211,
+                3914894,
+                3743809,
+                3423499
+              ],
+              "total_ns": 34342735,
+              "state_bytes": 8192,
+              "verified": 128
+            },
+            "snapshot": {
+              "page_ns": [
+                19256923,
+                3726806,
+                4532496,
+                4535625,
+                5163475,
+                5298930,
+                5237371,
+                4466818
+              ],
+              "total_ns": 52218444,
+              "state_bytes": 49152,
+              "verified": 128
+            }
+          },
+          "stable_crossover_page": null
+        },
+        {
+          "batch": 16,
+          "order": [
+            "snapshot",
+            "full"
+          ],
+          "arms": {
+            "snapshot": {
+              "page_ns": [
+                4280774,
+                4038689,
+                3584857,
+                4111603,
+                3748370,
+                3675399,
+                4030782,
+                3955418
+              ],
+              "total_ns": 31425892,
+              "state_bytes": 49152,
+              "verified": 128
+            },
+            "full": {
+              "page_ns": [
+                4456261,
+                3858198,
+                3459998,
+                3417882,
+                3416919,
+                3652798,
+                4818164,
+                3342739
+              ],
+              "total_ns": 30422959,
+              "state_bytes": 8192,
+              "verified": 128
+            }
+          },
+          "stable_crossover_page": null
+        }
+      ]
+    },
+    {
+      "changed_ids": 2048,
+      "assignments": 128,
+      "pin": "d0a8e0403ac78788184d9b444154907f1adf29ffc0426eb0f16a4d952cafd9c4",
+      "inventory_bytes": 29110,
+      "report_bytes": 3424018,
+      "trials": [
+        {
+          "batch": 16,
+          "order": [
+            "full",
+            "snapshot"
+          ],
+          "arms": {
+            "full": {
+              "page_ns": [
+                12164179,
+                11807216,
+                11145316,
+                11251446,
+                13146849,
+                12623379,
+                11600635,
+                12342048
+              ],
+              "total_ns": 96081068,
+              "state_bytes": 8192,
+              "verified": 128
+            },
+            "snapshot": {
+              "page_ns": [
+                25535097,
+                22388936,
+                13105142,
+                13390682,
+                15777490,
+                17625046,
+                23704294,
+                20751073
+              ],
+              "total_ns": 152277760,
+              "state_bytes": 49152,
+              "verified": 128
+            }
+          },
+          "stable_crossover_page": null
+        },
+        {
+          "batch": 16,
+          "order": [
+            "snapshot",
+            "full"
+          ],
+          "arms": {
+            "snapshot": {
+              "page_ns": [
+                27077414,
+                20007024,
+                21082282,
+                19578164,
+                17270889,
+                22330188,
+                15228213,
+                13986601
+              ],
+              "total_ns": 156560775,
+              "state_bytes": 49152,
+              "verified": 128
+            },
+            "full": {
+              "page_ns": [
+                18132959,
+                16963942,
+                18855944,
+                19976680,
+                20216924,
+                19869705,
+                25388478,
+                19504105
+              ],
+              "total_ns": 158908737,
+              "state_bytes": 8192,
+              "verified": 128
+            }
+          },
+          "stable_crossover_page": 8
+        }
+      ]
+    },
+    {
+      "changed_ids": 2048,
+      "assignments": 128,
+      "pin": "a34af0368b95a71d09f889efb0b49d79dd0337cb51e1eded9b8dc3f161b2acd5",
+      "inventory_bytes": 29110,
+      "report_bytes": 3424018,
+      "trials": [
+        {
+          "batch": 16,
+          "order": [
+            "full",
+            "snapshot"
+          ],
+          "arms": {
+            "full": {
+              "page_ns": [
+                18790014,
+                12315169,
+                13095264,
+                26440781,
+                14766238,
+                38113874,
+                44795577,
+                53464166
+              ],
+              "total_ns": 221781083,
+              "state_bytes": 8192,
+              "verified": 128
+            },
+            "snapshot": {
+              "page_ns": [
+                13140035,
+                22571358,
+                16959881,
+                21105934,
+                19633847,
+                21365294,
+                18716750,
+                25106972
+              ],
+              "total_ns": 158600071,
+              "state_bytes": 49152,
+              "verified": 128
+            }
+          },
+          "stable_crossover_page": 6
+        },
+        {
+          "batch": 16,
+          "order": [
+            "snapshot",
+            "full"
+          ],
+          "arms": {
+            "snapshot": {
+              "page_ns": [
+                34283108,
+                16808040,
+                18155698,
+                25253692,
+                14580960,
+                17453288,
+                32958083,
+                17289038
+              ],
+              "total_ns": 176781907,
+              "state_bytes": 49152,
+              "verified": 128
+            },
+            "full": {
+              "page_ns": [
+                14127171,
+                14093377,
+                16351268,
+                15533770,
+                15278826,
+                17160681,
+                14816520,
+                16738181
+              ],
+              "total_ns": 124099794,
+              "state_bytes": 8192,
+              "verified": 128
+            }
+          },
+          "stable_crossover_page": null
+        }
+      ]
+    },
+    {
+      "changed_ids": 256,
+      "assignments": 128,
+      "pin": "7d1b04024871c3a8b0b0ff3af35de470809fbbdeb3eb2169dde4a316cdc7ba66",
+      "inventory_bytes": 29110,
+      "report_bytes": 442002,
+      "trials": [
+        {
+          "batch": 16,
+          "order": [
+            "full",
+            "snapshot"
+          ],
+          "arms": {
+            "full": {
+              "page_ns": [
+                3912224,
+                6348896,
+                4580374,
+                4433493,
+                4127458,
+                6144822,
+                5448203,
+                6789180
+              ],
+              "total_ns": 41784650,
+              "state_bytes": 8192,
+              "verified": 128
+            },
+            "snapshot": {
+              "page_ns": [
+                4776977,
+                4869102,
+                6239869,
+                6754564,
+                6098324,
+                5631889,
+                6109670,
+                3977665
+              ],
+              "total_ns": 44458060,
+              "state_bytes": 49152,
+              "verified": 128
+            }
+          },
+          "stable_crossover_page": null
+        },
+        {
+          "batch": 16,
+          "order": [
+            "snapshot",
+            "full"
+          ],
+          "arms": {
+            "snapshot": {
+              "page_ns": [
+                5857985,
+                6127420,
+                4911677,
+                5489793,
+                5328223,
+                5050105,
+                5121006,
+                5176048
+              ],
+              "total_ns": 43062257,
+              "state_bytes": 49152,
+              "verified": 128
+            },
+            "full": {
+              "page_ns": [
+                4705495,
+                4106197,
+                6793501,
+                5011800,
+                5173158,
+                5785811,
+                4187973,
+                4493603
+              ],
+              "total_ns": 40257538,
+              "state_bytes": 8192,
+              "verified": 128
+            }
+          },
+          "stable_crossover_page": null
+        }
+      ]
+    },
+    {
+      "changed_ids": 8,
+      "assignments": 128,
+      "pin": "9bf464928e9fb9a2cdad1e3f31eb5a399bdad8ab9c182cd79c52b271310ed796",
+      "inventory_bytes": 29110,
+      "report_bytes": 29074,
+      "trials": [
+        {
+          "batch": 16,
+          "order": [
+            "full",
+            "snapshot"
+          ],
+          "arms": {
+            "full": {
+              "page_ns": [
+                3655440,
+                5224971,
+                4323846,
+                4090102,
+                3826704,
+                7299693,
+                4807175,
+                4830857
+              ],
+              "total_ns": 38058788,
+              "state_bytes": 8192,
+              "verified": 128
+            },
+            "snapshot": {
+              "page_ns": [
+                2882891,
+                3243568,
+                3095481,
+                2911472,
+                2842218,
+                2947340,
+                3288505,
+                2779238
+              ],
+              "total_ns": 23990713,
+              "state_bytes": 49152,
+              "verified": 128
+            }
+          },
+          "stable_crossover_page": 1
+        },
+        {
+          "batch": 16,
+          "order": [
+            "snapshot",
+            "full"
+          ],
+          "arms": {
+            "snapshot": {
+              "page_ns": [
+                4029485,
+                4536238,
+                3419287,
+                3556505,
+                4207243,
+                3158778,
+                2950502,
+                5629031
+              ],
+              "total_ns": 31487069,
+              "state_bytes": 49152,
+              "verified": 128
+            },
+            "full": {
+              "page_ns": [
+                3694408,
+                2604663,
+                3683302,
+                2727376,
+                3778804,
+                4140667,
+                3635271,
+                3519393
+              ],
+              "total_ns": 27783884,
+              "state_bytes": 8192,
+              "verified": 128
+            }
+          },
+          "stable_crossover_page": null
+        }
+      ]
+    }
+  ]
+}

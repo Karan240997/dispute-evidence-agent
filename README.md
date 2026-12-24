@@ -597,3 +597,22 @@ snapshot time stayed ahead from page 10 or page 9 of 16. With eight per batch
 it never caught up in either complete sweep. The indexed database used
 147,456 bytes versus 8,192 bytes. The crossover is specific to these runs.
 [Protocol](docs/full-sweep-protocol.md) · [Per-page measurements](docs/evidence/full-sweep.json)
+
+### How much does the size of each verified report matter?
+
+Run `python report_size_drill.py`. Each sweep verifies 128 approved synthetic
+reports, 16 per page. Only the number of changed IDs in each report varies.
+The complete inventory stays at 29,110 bytes on the measured host. Each pair
+uses a fresh cursor, and both modes return identical receipts. The verifier
+checks every report again outside the timed section.
+
+| Changed IDs per report | Report bytes across 128 cases | Median full-read sweep | Median indexed sweep |
+| ---: | ---: | ---: | ---: |
+| 8 | 29,074 | 32.32 ms | 25.94 ms |
+| 256 | 442,002 | 37.30 ms | 43.76 ms |
+| 2,048 | 3,424,018 | 141.50 ms | 157.58 ms |
+
+Each median summarizes four sweeps per mode. In the largest case the indexed
+mode finished faster in two pairs and slower in two. Cache state and concurrent
+host load were uncontrolled. Both modes read and validate every output.
+[Protocol](docs/report-size-protocol.md) · [Paired timings and fixture pins](docs/evidence/report-size.json)
