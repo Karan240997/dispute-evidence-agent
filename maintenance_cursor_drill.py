@@ -16,11 +16,11 @@ from maintenance_cursor import resume
 from restore_maintenance import retire_batch
 
 
-def prepare(root, size):
+def prepare(root, size, *, changed_ids=8):
     rows = []
     reports = []
     for i in range(size):
-        route = fixture(root / "reviews" / f"case-{i}", f"case-{i}", 8)
+        route = fixture(root / "reviews" / f"case-{i}", f"case-{i}", changed_ids)
         pair = preview(route)
         acknowledge(route, pair, "analyst", "archive-copy")
         archive_copy(route, pair, "analyst")

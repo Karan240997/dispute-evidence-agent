@@ -1,0 +1,5 @@
+# Restored report size and verification time
+
+Generate 128 synthetic, separately approved reports at each of 8, 256 and 2,048 changed IDs per report. Use 16 assignments per page and restore directories before every arm. Keep inventory byte length, assignment count and review count fixed across sizes. Run full-read then indexed, followed by indexed then full-read, each with an empty cursor. Reverse the order of the three report sizes in a second round to expose timing order effects. Retain all page times, actual report bytes, inventory pins, full sweep totals and cursor sizes. Require exact page receipt equality within each pair and independently reverify each restored report at the end of each sweep.
+
+For each payload size publish all four indexed/full elapsed-time ratios and the median complete-sweep time for each mode. Compare largest and smallest report sizes within each mode. The decision is descriptive: no universal crossover or likelihood claim. Timers include file verification, index creation when requested, and directory retirement. Setup and independent post-pass checks are excluded. Run on one local host with uncontrolled caches.
