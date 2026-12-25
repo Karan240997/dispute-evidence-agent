@@ -1,0 +1,398 @@
+[
+  {
+    "changed_ids": 8,
+    "assignments": 128,
+    "batch": 16,
+    "pin": "7847507b4f497cb1e7f3d7a158c69e11180e6ce15d2d99c8c428097e207d8725",
+    "inventory_bytes": 29110,
+    "output_bytes": 29074,
+    "pairs": [
+      {
+        "mode": "full",
+        "order": [
+          "plain",
+          "profile"
+        ],
+        "arms": {
+          "plain": {
+            "page_ns": [
+              1971434,
+              1651801,
+              1633443,
+              1608867,
+              1915799,
+              1632311,
+              1796108,
+              1671160
+            ],
+            "total_ns": 13880923,
+            "state_bytes": 8192,
+            "verified": 128
+          },
+          "profile": {
+            "page_ns": [
+              4816064,
+              4384082,
+              4385123,
+              4195718,
+              4278012,
+              4299985,
+              4153464,
+              4374187
+            ],
+            "total_ns": 34886635,
+            "state_bytes": 8192,
+            "verified": 128,
+            "stages_ms": {
+              "read": 1.06903,
+              "validate": 3.75831,
+              "retire_directory": 6.95078,
+              "other_assignment": 17.36885,
+              "cursor_and_inventory": 5.4354
+            }
+          }
+        },
+        "profile_over_plain": 2.513279196203307
+      },
+      {
+        "mode": "full",
+        "order": [
+          "profile",
+          "plain"
+        ],
+        "arms": {
+          "profile": {
+            "page_ns": [
+              5257730,
+              4367557,
+              5350860,
+              6247873,
+              4504183,
+              4687610,
+              4389410,
+              4231522
+            ],
+            "total_ns": 39036745,
+            "state_bytes": 8192,
+            "verified": 128,
+            "stages_ms": {
+              "read": 1.43732,
+              "validate": 4.24183,
+              "retire_directory": 7.50601,
+              "other_assignment": 19.43208,
+              "cursor_and_inventory": 6.15661
+            }
+          },
+          "plain": {
+            "page_ns": [
+              2297696,
+              1881477,
+              1692313,
+              1648787,
+              1681526,
+              1608776,
+              1625412,
+              1752493
+            ],
+            "total_ns": 14188480,
+            "state_bytes": 8192,
+            "verified": 128
+          }
+        },
+        "profile_over_plain": 2.7512985887142243
+      },
+      {
+        "mode": "snapshot",
+        "order": [
+          "plain",
+          "profile"
+        ],
+        "arms": {
+          "plain": {
+            "page_ns": [
+              2509715,
+              1748397,
+              1733865,
+              1648897,
+              2376544,
+              2105616,
+              2343123,
+              2558648
+            ],
+            "total_ns": 17024805,
+            "state_bytes": 49152,
+            "verified": 128
+          },
+          "profile": {
+            "page_ns": [
+              5050417,
+              4473226,
+              4639878,
+              4862373,
+              4781681,
+              4794861,
+              4209609,
+              4201646
+            ],
+            "total_ns": 37013691,
+            "state_bytes": 49152,
+            "verified": 128,
+            "stages_ms": {
+              "read": 1.1122,
+              "validate": 3.83475,
+              "retire_directory": 7.35648,
+              "other_assignment": 17.90908,
+              "cursor_and_inventory": 6.59186
+            }
+          }
+        },
+        "profile_over_plain": 2.174103668147741
+      },
+      {
+        "mode": "snapshot",
+        "order": [
+          "profile",
+          "plain"
+        ],
+        "arms": {
+          "profile": {
+            "page_ns": [
+              4995694,
+              4327567,
+              4307496,
+              4349329,
+              4603033,
+              5011859,
+              5079832,
+              4407848
+            ],
+            "total_ns": 37082658,
+            "state_bytes": 49152,
+            "verified": 128,
+            "stages_ms": {
+              "read": 1.09286,
+              "validate": 3.95531,
+              "retire_directory": 7.24405,
+              "other_assignment": 18.44848,
+              "cursor_and_inventory": 6.12808
+            }
+          },
+          "plain": {
+            "page_ns": [
+              2212337,
+              1700124,
+              1656699,
+              1636208,
+              1667014,
+              1596678,
+              1629107,
+              1638571
+            ],
+            "total_ns": 13736738,
+            "state_bytes": 49152,
+            "verified": 128
+          }
+        },
+        "profile_over_plain": 2.6995242975442935
+      }
+    ]
+  },
+  {
+    "changed_ids": 2048,
+    "assignments": 128,
+    "batch": 16,
+    "pin": "0520f8ba0f7e9d2c5c21312da920aa322f88d2a21e74f657b61486ce68cf7a41",
+    "inventory_bytes": 29110,
+    "output_bytes": 3424018,
+    "pairs": [
+      {
+        "mode": "full",
+        "order": [
+          "plain",
+          "profile"
+        ],
+        "arms": {
+          "plain": {
+            "page_ns": [
+              12187170,
+              13719346,
+              12890130,
+              14265153,
+              13758220,
+              13456886,
+              10715580,
+              13397366
+            ],
+            "total_ns": 104389851,
+            "state_bytes": 8192,
+            "verified": 128
+          },
+          "profile": {
+            "page_ns": [
+              30142910,
+              28228612,
+              28161852,
+              27908140,
+              28601785,
+              27456729,
+              27386233,
+              28390186
+            ],
+            "total_ns": 226276447,
+            "state_bytes": 8192,
+            "verified": 128,
+            "stages_ms": {
+              "read": 2.28675,
+              "validate": 184.71747,
+              "retire_directory": 9.82774,
+              "other_assignment": 21.56375,
+              "cursor_and_inventory": 7.56045
+            }
+          }
+        },
+        "profile_over_plain": 2.1676096366877657
+      },
+      {
+        "mode": "full",
+        "order": [
+          "profile",
+          "plain"
+        ],
+        "arms": {
+          "profile": {
+            "page_ns": [
+              28777670,
+              29843938,
+              28551129,
+              28315454,
+              28829128,
+              29341150,
+              27801729,
+              28450246
+            ],
+            "total_ns": 229910444,
+            "state_bytes": 8192,
+            "verified": 128,
+            "stages_ms": {
+              "read": 2.24443,
+              "validate": 188.07684,
+              "retire_directory": 10.43988,
+              "other_assignment": 21.28085,
+              "cursor_and_inventory": 7.47923
+            }
+          },
+          "plain": {
+            "page_ns": [
+              10117788,
+              10515148,
+              11938013,
+              10597392,
+              16128473,
+              14103090,
+              11566723,
+              10385212
+            ],
+            "total_ns": 95351839,
+            "state_bytes": 8192,
+            "verified": 128
+          }
+        },
+        "profile_over_plain": 2.41117996685937
+      },
+      {
+        "mode": "snapshot",
+        "order": [
+          "plain",
+          "profile"
+        ],
+        "arms": {
+          "plain": {
+            "page_ns": [
+              11753896,
+              11191189,
+              10952988,
+              10323530,
+              10317710,
+              11072889,
+              10022466,
+              10170157
+            ],
+            "total_ns": 85804825,
+            "state_bytes": 49152,
+            "verified": 128
+          },
+          "profile": {
+            "page_ns": [
+              28119037,
+              26781700,
+              27167442,
+              27320543,
+              26952608,
+              26894430,
+              26935652,
+              27462197
+            ],
+            "total_ns": 217633609,
+            "state_bytes": 49152,
+            "verified": 128,
+            "stages_ms": {
+              "read": 2.11115,
+              "validate": 178.31836,
+              "retire_directory": 9.09968,
+              "other_assignment": 19.84745,
+              "cursor_and_inventory": 7.91168
+            }
+          }
+        },
+        "profile_over_plain": 2.5363796150158224
+      },
+      {
+        "mode": "snapshot",
+        "order": [
+          "profile",
+          "plain"
+        ],
+        "arms": {
+          "profile": {
+            "page_ns": [
+              30331374,
+              31064945,
+              27187361,
+              27749830,
+              26853719,
+              27683610,
+              27006560,
+              28813755
+            ],
+            "total_ns": 226691154,
+            "state_bytes": 49152,
+            "verified": 128,
+            "stages_ms": {
+              "read": 2.2659,
+              "validate": 185.57451,
+              "retire_directory": 9.63912,
+              "other_assignment": 21.05435,
+              "cursor_and_inventory": 7.86655
+            }
+          },
+          "plain": {
+            "page_ns": [
+              10425893,
+              9972350,
+              10300994,
+              10116247,
+              9997928,
+              9860911,
+              9699208,
+              10119811
+            ],
+            "total_ns": 80493342,
+            "state_bytes": 49152,
+            "verified": 128
+          }
+        },
+        "profile_over_plain": 2.8162721085676874
+      }
+    ]
+  }
+]

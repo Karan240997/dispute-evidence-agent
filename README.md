@@ -616,3 +616,19 @@ Each median summarizes four sweeps per mode. In the largest case the indexed
 mode finished faster in two pairs and slower in two. Cache state and concurrent
 host load were uncontrolled. Both modes read and validate every output.
 [Protocol](docs/report-size-protocol.md) · [Paired timings and fixture pins](docs/evidence/report-size.json)
+
+### Where does verification spend time as reports grow?
+
+Run `python sweep_profile_drill.py` to compare plain and profiled sweeps on the
+same restored files. Each sweep processes 128 assignments in eight pages. The
+profile attributes reads, digest and case validation, and directory retirement
+to their direct calls from the assignment verifier. The remaining two categories
+cover other assignment work and time outside that verifier, including cursor
+and inventory handling.
+
+Across four instrumented sweeps per fixture, validation took 10.4–10.9% of
+profiled cursor-call time at eight changed IDs per report and 81.7–82.1% at
+2,048 IDs. Instrumentation stretched elapsed sweep time to 2.17–2.82 times the
+paired plain run on this host. Use the plain durations for elapsed time and
+the profiles to choose what to investigate. Cache state was uncontrolled.
+[Protocol](docs/sweep-profile-protocol.md) · [Raw profiles and paired timings](docs/evidence/sweep-profile.json)
