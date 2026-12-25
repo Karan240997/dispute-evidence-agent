@@ -1,0 +1,5 @@
+# Separating verified-sweep costs
+
+Run 128 independent approved synthetic cases, 16 per page, at 8 and 2,048 changed IDs per report. For each fixture compare full-read and snapshot cursor modes. In each mode run one plain and one cProfile sweep in both orders, each with an empty cursor and restored staging directories. Require identical per-page receipts on the same inventory and independently reverify every output. Keep inventory pin, payload bytes, page times, state bytes and instrumented/plain wall-time ratios.
+
+Profile only the production resume call. Attribute cumulative time for report reads, combined digest and case validation, and staging-directory retirement by their direct caller, retire_verified. Retain the remaining assignment work and the time outside retire_verified separately. The latter includes SQLite, inventory handling and iteration. Require one successful read, verification and retirement per assignment. Report measurements for profiled calls plus paired plain sweep totals. Treat profiler overhead and warm caches as limitations. No isolated SQLite or disk throughput inference.
