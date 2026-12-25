@@ -20,7 +20,7 @@ def stable_crossover(full, indexed):
     return last_slower + 1 if last_slower < len(full) else None
 
 
-def sweep(source, pin, state, reports, snapshot, batch):
+def sweep(source, pin, state, reports, snapshot, batch, *, run_page=resume):
     # Re-establish the scoped stage directory even for already-restored files.
     for dest, route, digest in reports:
         pair = preview(route)
@@ -29,7 +29,7 @@ def sweep(source, pin, state, reports, snapshot, batch):
     times, receipts = [], []
     while True:
         start = perf_counter_ns()
-        receipt = resume(source, pin, state, batch, snapshot=snapshot)
+        receipt = run_page(source, pin, state, batch, snapshot=snapshot)
         times.append(perf_counter_ns() - start)
         receipts.append(receipt)
         assert receipt["batch"]["retired"] == receipt["batch"]["examined"] > 0

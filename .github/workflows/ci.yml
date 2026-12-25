@@ -56,3 +56,4 @@ jobs:
       - run: python inventory_snapshot_drill.py
       - run: python full_sweep_drill.py
       - run: python report_size_drill.py
+      - run: python sweep_profile_drill.py
