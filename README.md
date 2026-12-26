@@ -632,3 +632,19 @@ profiled cursor-call time at eight changed IDs per report and 81.7–82.1% at
 paired plain run on this host. Use the plain durations for elapsed time and
 the profiles to choose what to investigate. Cache state was uncontrolled.
 [Protocol](docs/sweep-profile-protocol.md) · [Raw profiles and paired timings](docs/evidence/sweep-profile.json)
+
+### Which checks take time once a report is in memory?
+
+Run `python validation_phases_drill.py`. The drill compares ordinary and
+separately timed verification using the same bytes and independently retained
+pins for 128 approved reports per fixture. It excludes file I/O, cursor work
+and staging cleanup. Both paths reject a wrong digest, duplicate JSON field,
+wrong case and invalid count for the same reasons.
+
+At 2,048 changed IDs per report, semantic checks accounted for 76.7–78.9%
+of the three measured phases across four passes. Median phase times per
+128 reports were 3.61 ms for the digest, 13.37 ms for UTF-8/JSON decoding
+and 58.40 ms for semantic validation. The median ordinary pass was 73.13 ms.
+These are separate medians from a local shared host. The measurements point
+to ID validation as a candidate for a controlled optimization experiment.
+[Protocol](docs/validation-phases-protocol.md) · [Raw measurements](docs/evidence/validation-phases.json)

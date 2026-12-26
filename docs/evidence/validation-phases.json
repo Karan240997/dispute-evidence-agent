@@ -1,0 +1,222 @@
+[
+  {
+    "changed_ids": 8,
+    "reports": 128,
+    "output_bytes": 29074,
+    "inventory_pin": "8ad471b33d086a03b641d9c3301dd45931b2dbaa45f630795cb4922cb7cd3d19",
+    "controls": {
+      "pin": [
+        "ValueError",
+        "Late report checksum differs from the reviewed digest."
+      ],
+      "duplicate": [
+        "ValueError",
+        "Duplicate JSON field."
+      ],
+      "case": [
+        "ValueError",
+        "Report is outside the selected assignment."
+      ],
+      "count": [
+        "ValueError",
+        "Invalid changed ID list or count."
+      ]
+    },
+    "pairs": [
+      {
+        "order": [
+          "plain",
+          "staged"
+        ],
+        "arms": {
+          "plain": {
+            "elapsed_ns": 2039872,
+            "visits": 128
+          },
+          "staged": {
+            "elapsed_ns": 1762266,
+            "visits": 128,
+            "stage_ns": {
+              "digest": 133806,
+              "decode": 792949,
+              "validate": 752712
+            }
+          }
+        }
+      },
+      {
+        "order": [
+          "staged",
+          "plain"
+        ],
+        "arms": {
+          "staged": {
+            "elapsed_ns": 1941414,
+            "visits": 128,
+            "stage_ns": {
+              "digest": 140988,
+              "decode": 782386,
+              "validate": 931548
+            }
+          },
+          "plain": {
+            "elapsed_ns": 1551981,
+            "visits": 128
+          }
+        }
+      },
+      {
+        "order": [
+          "plain",
+          "staged"
+        ],
+        "arms": {
+          "plain": {
+            "elapsed_ns": 1273040,
+            "visits": 128
+          },
+          "staged": {
+            "elapsed_ns": 1620417,
+            "visits": 128,
+            "stage_ns": {
+              "digest": 120656,
+              "decode": 717041,
+              "validate": 708880
+            }
+          }
+        }
+      },
+      {
+        "order": [
+          "staged",
+          "plain"
+        ],
+        "arms": {
+          "staged": {
+            "elapsed_ns": 2129533,
+            "visits": 128,
+            "stage_ns": {
+              "digest": 125233,
+              "decode": 748988,
+              "validate": 1178839
+            }
+          },
+          "plain": {
+            "elapsed_ns": 1931667,
+            "visits": 128
+          }
+        }
+      }
+    ]
+  },
+  {
+    "changed_ids": 2048,
+    "reports": 128,
+    "output_bytes": 3424018,
+    "inventory_pin": "1c5c317ab31e62d40b82aa6d7468ed84a24115d6dd4e19d98faa4d5c8e1de016",
+    "controls": {
+      "pin": [
+        "ValueError",
+        "Late report checksum differs from the reviewed digest."
+      ],
+      "duplicate": [
+        "ValueError",
+        "Duplicate JSON field."
+      ],
+      "case": [
+        "ValueError",
+        "Report is outside the selected assignment."
+      ],
+      "count": [
+        "ValueError",
+        "Invalid changed ID list or count."
+      ]
+    },
+    "pairs": [
+      {
+        "order": [
+          "plain",
+          "staged"
+        ],
+        "arms": {
+          "plain": {
+            "elapsed_ns": 68893323,
+            "visits": 128
+          },
+          "staged": {
+            "elapsed_ns": 62619709,
+            "visits": 128,
+            "stage_ns": {
+              "digest": 3206883,
+              "decode": 9801372,
+              "validate": 48063419
+            }
+          }
+        }
+      },
+      {
+        "order": [
+          "staged",
+          "plain"
+        ],
+        "arms": {
+          "staged": {
+            "elapsed_ns": 71238972,
+            "visits": 128,
+            "stage_ns": {
+              "digest": 2881556,
+              "decode": 12190536,
+              "validate": 54173331
+            }
+          },
+          "plain": {
+            "elapsed_ns": 71795979,
+            "visits": 128
+          }
+        }
+      },
+      {
+        "order": [
+          "plain",
+          "staged"
+        ],
+        "arms": {
+          "plain": {
+            "elapsed_ns": 74467732,
+            "visits": 128
+          },
+          "staged": {
+            "elapsed_ns": 83313199,
+            "visits": 128,
+            "stage_ns": {
+              "digest": 4484264,
+              "decode": 14538526,
+              "validate": 62621264
+            }
+          }
+        }
+      },
+      {
+        "order": [
+          "staged",
+          "plain"
+        ],
+        "arms": {
+          "staged": {
+            "elapsed_ns": 142437025,
+            "visits": 128,
+            "stage_ns": {
+              "digest": 4012264,
+              "decode": 25450423,
+              "validate": 110234293
+            }
+          },
+          "plain": {
+            "elapsed_ns": 107518944,
+            "visits": 128
+          }
+        }
+      }
+    ]
+  }
+]

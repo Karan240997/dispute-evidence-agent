@@ -46,9 +46,13 @@ def recover_restore(route, destination):
     return result
 
 
-def verify(content, route, late_digest):
+def verify_digest(content, late_digest):
     if sha256(content).hexdigest() != late_digest:
         raise ValueError("Late report checksum differs from the reviewed digest.")
+
+
+def verify(content, route, late_digest):
+    verify_digest(content, late_digest)
     route.parse(content)
 
 
