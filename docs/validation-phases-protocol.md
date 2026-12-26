@@ -1,0 +1,5 @@
+# In-memory report verification phase comparison
+
+Use 128 approved and restored synthetic reports per fixture, with 8 and 2,048 changed IDs per report. Load immutable bytes into memory and verify each against its retained pin and assignment before timing. In four paired passes per size, alternate which arm runs first. In one arm time the ordinary verify call across all reports. In the other, time the same digest comparison, strict UTF-8/JSON decoding with duplicate-field rejection, and assignment/content validation separately. Preserve all production checks and verify that the staged path returns the same records as the ordinary parser. Report component nanoseconds, elapsed arm times, fixture pin, bytes and number of successful validations. Exclude fixture setup, file I/O and correctness comparisons from the timers.
+
+Run controls for a mismatched pin, duplicate JSON field, wrong case and invalid change count, comparing rejection type and message along both paths. Report timings only for the positive fixtures. No host-to-host extrapolation or end-to-end maintenance speedup claim. The first optimization decision will be based on measured stage shares.

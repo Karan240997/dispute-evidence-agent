@@ -63,7 +63,13 @@ class ReportRoute:
         return self.parse(self.path(selected).read_bytes())
 
     def parse(self, content):
-        report = json.loads(content.decode("utf-8"), object_pairs_hook=unique_fields)
+        return self.validate(self.decode(content))
+
+    @staticmethod
+    def decode(content):
+        return json.loads(content.decode("utf-8"), object_pairs_hook=unique_fields)
+
+    def validate(self, report):
         if not isinstance(report, dict) or report.get("tenant") != self.tenant or report.get("case") != self.case:
             raise ValueError("Report is outside the selected assignment.")
         for key in ("added", "removed"):

@@ -57,3 +57,4 @@ jobs:
       - run: python full_sweep_drill.py
       - run: python report_size_drill.py
       - run: python sweep_profile_drill.py
+      - run: python validation_phases_drill.py
