@@ -648,3 +648,17 @@ and 58.40 ms for semantic validation. The median ordinary pass was 73.13 ms.
 These are separate medians from a local shared host. The measurements point
 to ID validation as a candidate for a controlled optimization experiment.
 [Protocol](docs/validation-phases-protocol.md) · [Raw measurements](docs/evidence/validation-phases.json)
+
+### Validate changed IDs in one pass
+
+The ordinary report reader now checks ID type, strict ordering and UTF-8 validity
+in one traversal of each changed-ID list. The regression compares results and
+exception arguments with the previous reader on 4,760 synthetic list inputs,
+including duplicate IDs, invalid Unicode, mixed types and cross-list overlap.
+
+Run `python changed_id_drill.py` to time semantic validation of 128 already
+decoded reports. Across eight paired passes on one local Python 3.12 host, the
+median at 2,048 changed IDs per report fell from 69.10 ms to 29.57 ms. At eight
+IDs it fell from 0.348 ms to 0.154 ms. Database access, file reads and JSON
+decoding are outside this measurement.
+[Protocol](docs/changed-id-protocol.md) · [Raw timings](docs/evidence/changed-id.json)

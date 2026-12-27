@@ -1,0 +1,3 @@
+# Changed-ID validation experiment
+
+Use the December 25 validator as the reference. Check the result or exception type and arguments on accepted and invalid decoded JSON, including combined ordering and Unicode errors. Measure the complete semantic validator on the same decoded 128 synthetic reports at 8 and 2,048 changed IDs each. Warm both paths and alternate their order across eight pairs. Publish raw nanoseconds and median per-128-report times for each path. Exclude JSON decoding, file access and database work. Only switch ordinary reads if parity holds and the larger fixture improves on the local benchmark.
