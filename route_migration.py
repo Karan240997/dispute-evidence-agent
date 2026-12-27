@@ -75,12 +75,22 @@ class ReportRoute:
         for key in ("added", "removed"):
             ids = report.get(key)
             count = report.get(key + "_count")
-            if (not isinstance(ids, list) or type(count) is not int or count != len(ids)
-                    or any(not isinstance(child, str) or not child or "\x00" in child for child in ids)
-                    or any(a >= b for a, b in zip(ids, ids[1:]))):
+            if not isinstance(ids, list) or type(count) is not int or count != len(ids):
                 raise ValueError("Invalid changed ID list or count.")
+            previous = ""
+            encoding_error = None
             for child in ids:
-                child.encode("utf-8")
+                if not isinstance(child, str) or child <= previous or "\x00" in child:
+                    raise ValueError("Invalid changed ID list or count.")
+                previous = child
+                if not child.isascii() and encoding_error is None:
+                    try:
+                        child.encode("utf-8")
+                    except UnicodeEncodeError as error:
+                        # Structural errors in this list take precedence.
+                        encoding_error = error
+            if encoding_error is not None:
+                raise encoding_error
         if set(report["added"]).intersection(report["removed"]):
             raise ValueError("A child cannot be both added and removed.")
         if type(report.get("unchanged_count")) is not int or report["unchanged_count"] < 0:

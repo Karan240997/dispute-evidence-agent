@@ -1,0 +1,86 @@
+[
+  {
+    "changed_ids": 8,
+    "reports": 128,
+    "pairs_ns": [
+      {
+        "reference": 502783,
+        "single": 151637
+      },
+      {
+        "single": 172167,
+        "reference": 347761
+      },
+      {
+        "reference": 348252,
+        "single": 147501
+      },
+      {
+        "single": 158818,
+        "reference": 347731
+      },
+      {
+        "reference": 341381,
+        "single": 143565
+      },
+      {
+        "single": 159469,
+        "reference": 345367
+      },
+      {
+        "reference": 345618,
+        "single": 146229
+      },
+      {
+        "single": 157075,
+        "reference": 347450
+      }
+    ],
+    "median_ms": {
+      "single": 0.154356,
+      "reference": 0.3475905
+    }
+  },
+  {
+    "changed_ids": 2048,
+    "reports": 128,
+    "pairs_ns": [
+      {
+        "reference": 80160185,
+        "single": 29271358
+      },
+      {
+        "single": 28278092,
+        "reference": 68109391
+      },
+      {
+        "reference": 68270111,
+        "single": 30516173
+      },
+      {
+        "single": 29777436,
+        "reference": 69528235
+      },
+      {
+        "reference": 70965828,
+        "single": 29666390
+      },
+      {
+        "single": 29704546,
+        "reference": 68675068
+      },
+      {
+        "reference": 68437026,
+        "single": 29483587
+      },
+      {
+        "single": 28473373,
+        "reference": 70377757
+      }
+    ],
+    "median_ms": {
+      "single": 29.5749885,
+      "reference": 69.1016515
+    }
+  }
+]
