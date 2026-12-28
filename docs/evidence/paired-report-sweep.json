@@ -1,0 +1,1188 @@
+[
+  {
+    "changed_ids": 8,
+    "reports": 128,
+    "batch": 16,
+    "inventory_pin": "e74ff81e7ce8f4b5e566e082f8105aa98fa355748e7e93b0978731da507dd8ff",
+    "report_bytes": 29074,
+    "trials": [
+      {
+        "order": [
+          "reference",
+          "single"
+        ],
+        "arms": {
+          "reference": {
+            "page_ns": [
+              4130463,
+              5456874,
+              6642655,
+              4173532,
+              4636602,
+              4027335,
+              4845841,
+              3857463
+            ],
+            "total_ns": 37770765,
+            "state_bytes": 8192,
+            "verified": 128
+          },
+          "single": {
+            "page_ns": [
+              7331131,
+              5087395,
+              5401053,
+              4897934,
+              4382607,
+              4447518,
+              4322337,
+              4220541
+            ],
+            "total_ns": 40090516,
+            "state_bytes": 8192,
+            "verified": 128
+          }
+        },
+        "receipts": [
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 16,
+            "next_byte": 3602,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 32,
+            "next_byte": 7234,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 48,
+            "next_byte": 10866,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 64,
+            "next_byte": 14498,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 80,
+            "next_byte": 18130,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 96,
+            "next_byte": 21762,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 112,
+            "next_byte": 25430,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 128,
+            "next_byte": 29110,
+            "complete": true
+          }
+        ],
+        "single_over_reference": 1.0614165744326334
+      },
+      {
+        "order": [
+          "single",
+          "reference"
+        ],
+        "arms": {
+          "single": {
+            "page_ns": [
+              7618294,
+              7586076,
+              9940833,
+              6731400,
+              6775830,
+              5344797,
+              5299639,
+              4990272
+            ],
+            "total_ns": 54287141,
+            "state_bytes": 8192,
+            "verified": 128
+          },
+          "reference": {
+            "page_ns": [
+              5598935,
+              4607564,
+              5292163,
+              5222490,
+              4935264,
+              4356780,
+              2933986,
+              3337891
+            ],
+            "total_ns": 36285073,
+            "state_bytes": 8192,
+            "verified": 128
+          }
+        },
+        "receipts": [
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 16,
+            "next_byte": 3602,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 32,
+            "next_byte": 7234,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 48,
+            "next_byte": 10866,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 64,
+            "next_byte": 14498,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 80,
+            "next_byte": 18130,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 96,
+            "next_byte": 21762,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 112,
+            "next_byte": 25430,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 128,
+            "next_byte": 29110,
+            "complete": true
+          }
+        ],
+        "single_over_reference": 1.4961287524486997
+      },
+      {
+        "order": [
+          "reference",
+          "single"
+        ],
+        "arms": {
+          "reference": {
+            "page_ns": [
+              7971067,
+              3926333,
+              8314724,
+              6287022,
+              6403517,
+              5218825,
+              6665617,
+              11039534
+            ],
+            "total_ns": 55826639,
+            "state_bytes": 8192,
+            "verified": 128
+          },
+          "single": {
+            "page_ns": [
+              5388141,
+              4640411,
+              5544119,
+              6640336,
+              4205874,
+              6224241,
+              5551267,
+              4503086
+            ],
+            "total_ns": 42697475,
+            "state_bytes": 8192,
+            "verified": 128
+          }
+        },
+        "receipts": [
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 16,
+            "next_byte": 3602,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 32,
+            "next_byte": 7234,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 48,
+            "next_byte": 10866,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 64,
+            "next_byte": 14498,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 80,
+            "next_byte": 18130,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 96,
+            "next_byte": 21762,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 112,
+            "next_byte": 25430,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 128,
+            "next_byte": 29110,
+            "complete": true
+          }
+        ],
+        "single_over_reference": 0.7648225966101954
+      },
+      {
+        "order": [
+          "single",
+          "reference"
+        ],
+        "arms": {
+          "single": {
+            "page_ns": [
+              5423023,
+              4790611,
+              3528399,
+              3055049,
+              2955537,
+              3774045,
+              2663505,
+              2657936
+            ],
+            "total_ns": 28848105,
+            "state_bytes": 8192,
+            "verified": 128
+          },
+          "reference": {
+            "page_ns": [
+              6832508,
+              2978111,
+              3698177,
+              2509777,
+              3285850,
+              3379520,
+              2981977,
+              2462556
+            ],
+            "total_ns": 28128476,
+            "state_bytes": 8192,
+            "verified": 128
+          }
+        },
+        "receipts": [
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 16,
+            "next_byte": 3602,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 32,
+            "next_byte": 7234,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 48,
+            "next_byte": 10866,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 64,
+            "next_byte": 14498,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 80,
+            "next_byte": 18130,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 96,
+            "next_byte": 21762,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 112,
+            "next_byte": 25430,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 128,
+            "next_byte": 29110,
+            "complete": true
+          }
+        ],
+        "single_over_reference": 1.0255836469775326
+      }
+    ],
+    "median_ms": {
+      "reference": 37.027919,
+      "single": 41.3939955
+    }
+  },
+  {
+    "changed_ids": 2048,
+    "reports": 128,
+    "batch": 16,
+    "inventory_pin": "d21622c7e31cf21ba1948f2269d176e95f32ba3dbe10cc6b4696982bdb66ff98",
+    "report_bytes": 3424018,
+    "trials": [
+      {
+        "order": [
+          "reference",
+          "single"
+        ],
+        "arms": {
+          "reference": {
+            "page_ns": [
+              15776909,
+              17576822,
+              17071346,
+              14994054,
+              32667257,
+              25444346,
+              19326457,
+              15994525
+            ],
+            "total_ns": 158851716,
+            "state_bytes": 8192,
+            "verified": 128
+          },
+          "single": {
+            "page_ns": [
+              8936649,
+              10412696,
+              11039136,
+              10692547,
+              11168255,
+              9383735,
+              13134410,
+              10031031
+            ],
+            "total_ns": 84798459,
+            "state_bytes": 8192,
+            "verified": 128
+          }
+        },
+        "receipts": [
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 16,
+            "next_byte": 3602,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 32,
+            "next_byte": 7234,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 48,
+            "next_byte": 10866,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 64,
+            "next_byte": 14498,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 80,
+            "next_byte": 18130,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 96,
+            "next_byte": 21762,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 112,
+            "next_byte": 25430,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 128,
+            "next_byte": 29110,
+            "complete": true
+          }
+        ],
+        "single_over_reference": 0.5338214854411771
+      },
+      {
+        "order": [
+          "single",
+          "reference"
+        ],
+        "arms": {
+          "single": {
+            "page_ns": [
+              10166379,
+              12080870,
+              13113865,
+              14525928,
+              10486660,
+              9650775,
+              10927648,
+              10307761
+            ],
+            "total_ns": 91259886,
+            "state_bytes": 8192,
+            "verified": 128
+          },
+          "reference": {
+            "page_ns": [
+              25302986,
+              20452339,
+              13834609,
+              17828419,
+              14998093,
+              16590397,
+              14422517,
+              14752905
+            ],
+            "total_ns": 138182265,
+            "state_bytes": 8192,
+            "verified": 128
+          }
+        },
+        "receipts": [
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 16,
+            "next_byte": 3602,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 32,
+            "next_byte": 7234,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 48,
+            "next_byte": 10866,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 64,
+            "next_byte": 14498,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 80,
+            "next_byte": 18130,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 96,
+            "next_byte": 21762,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 112,
+            "next_byte": 25430,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 128,
+            "next_byte": 29110,
+            "complete": true
+          }
+        ],
+        "single_over_reference": 0.6604312499871094
+      },
+      {
+        "order": [
+          "reference",
+          "single"
+        ],
+        "arms": {
+          "reference": {
+            "page_ns": [
+              22656646,
+              47735557,
+              21704316,
+              14269396,
+              15411897,
+              15861950,
+              15793658,
+              15594564
+            ],
+            "total_ns": 169027984,
+            "state_bytes": 8192,
+            "verified": 128
+          },
+          "single": {
+            "page_ns": [
+              16471438,
+              11867095,
+              11662823,
+              10194615,
+              10339301,
+              9628474,
+              8832550,
+              10608268
+            ],
+            "total_ns": 89604564,
+            "state_bytes": 8192,
+            "verified": 128
+          }
+        },
+        "receipts": [
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 16,
+            "next_byte": 3602,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 32,
+            "next_byte": 7234,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 48,
+            "next_byte": 10866,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 64,
+            "next_byte": 14498,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 80,
+            "next_byte": 18130,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 96,
+            "next_byte": 21762,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 112,
+            "next_byte": 25430,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 128,
+            "next_byte": 29110,
+            "complete": true
+          }
+        ],
+        "single_over_reference": 0.5301167409060502
+      },
+      {
+        "order": [
+          "single",
+          "reference"
+        ],
+        "arms": {
+          "single": {
+            "page_ns": [
+              21926537,
+              14736921,
+              17416354,
+              10425796,
+              12201219,
+              16416898,
+              9457930,
+              14120954
+            ],
+            "total_ns": 116702609,
+            "state_bytes": 8192,
+            "verified": 128
+          },
+          "reference": {
+            "page_ns": [
+              52970515,
+              21295978,
+              27628790,
+              28161596,
+              31579897,
+              24936522,
+              28478676,
+              21689949
+            ],
+            "total_ns": 236741923,
+            "state_bytes": 8192,
+            "verified": 128
+          }
+        },
+        "receipts": [
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 16,
+            "next_byte": 3602,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 32,
+            "next_byte": 7234,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 48,
+            "next_byte": 10866,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 64,
+            "next_byte": 14498,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 80,
+            "next_byte": 18130,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 96,
+            "next_byte": 21762,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 112,
+            "next_byte": 25430,
+            "complete": false
+          },
+          {
+            "batch": {
+              "examined": 16,
+              "retired": 16,
+              "nonempty": 0,
+              "absent": 0,
+              "invalid": 0,
+              "missing": 0
+            },
+            "examined": 128,
+            "next_byte": 29110,
+            "complete": true
+          }
+        ],
+        "single_over_reference": 0.49295286411946565
+      }
+    ],
+    "median_ms": {
+      "reference": 163.93985,
+      "single": 90.432225
+    }
+  }
+]
