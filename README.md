@@ -662,3 +662,21 @@ median at 2,048 changed IDs per report fell from 69.10 ms to 29.57 ms. At eight
 IDs it fell from 0.348 ms to 0.154 ms. Database access, file reads and JSON
 decoding are outside this measurement.
 [Protocol](docs/changed-id-protocol.md) · [Raw timings](docs/evidence/changed-id.json)
+
+### How much validation time is saved in a complete cursor sweep?
+
+Run `python paired_report_sweep.py` to compare the previous and current validators
+through ordinary file reads, per-page SQLite transactions and directory retirement.
+Each arm of four alternating pairs processes 128 identical synthetic reports in
+pages of 16, starting with a fresh cursor. Every pair produced matching page
+receipts and verified every restored output.
+
+| Changed IDs per report | Previous median | Single-pass median | Pairs faster with single pass |
+| ---: | ---: | ---: | ---: |
+| 8 | 37.03 ms | 41.39 ms | 1/4 |
+| 2,048 | 163.94 ms | 90.43 ms | 4/4 |
+
+Times sum the eight cursor calls. Setup and independent output verification
+are outside timing. Both arms use the same per-page validator-selection wrapper.
+The smaller reports showed mixed results on this shared local host.
+[Experiment protocol](docs/paired-report-sweep.md) · [Page timings and receipts](docs/evidence/paired-report-sweep.json)
