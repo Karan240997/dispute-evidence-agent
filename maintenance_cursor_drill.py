@@ -17,9 +17,14 @@ from restore_maintenance import retire_batch
 
 
 def prepare(root, size, *, changed_ids=8):
+    return prepare_counts(root, (changed_ids for _ in range(size)))
+
+
+def prepare_counts(root, counts):
+    """Restore one synthetic case for each requested changed-ID count."""
     rows = []
     reports = []
-    for i in range(size):
+    for i, changed_ids in enumerate(counts):
         route = fixture(root / "reviews" / f"case-{i}", f"case-{i}", changed_ids)
         pair = preview(route)
         acknowledge(route, pair, "analyst", "archive-copy")
