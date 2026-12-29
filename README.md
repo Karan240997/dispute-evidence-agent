@@ -680,3 +680,21 @@ Times sum the eight cursor calls. Setup and independent output verification
 are outside timing. Both arms use the same per-page validator-selection wrapper.
 The smaller reports showed mixed results on this shared local host.
 [Experiment protocol](docs/paired-report-sweep.md) · [Page timings and receipts](docs/evidence/paired-report-sweep.json)
+
+### Sweep the same mixed inventory in two page orders
+
+Run `python mixed_report_sweep.py`. The fixture has 64 reports with eight
+changed IDs and 64 with 2,048. Interleaving puts eight large reports on each
+16-report page. Clustering puts all large reports on the last four pages.
+Each validator reads the same restored files and starts with a fresh SQLite
+cursor. The two validators returned identical receipts in all eight pairs.
+
+| Inventory order | Previous median sweep | Single-pass median sweep | Faster pairs for single pass |
+| --- | ---: | ---: | ---: |
+| Interleaved | 98.32 ms | 65.95 ms | 3/4 |
+| Clustered | 112.56 ms | 73.18 ms | 3/4 |
+
+Each sweep includes inventory and report reads, cursor transactions and stage
+retirement. File restoration and independent verification are outside timing.
+This four-block local run used a shared host and uncontrolled filesystem caches.
+[Protocol](docs/mixed-report-pages.md) · [Per-page times and inventory pins](docs/evidence/mixed-report-sweep.json)
