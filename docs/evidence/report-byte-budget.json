@@ -1,0 +1,761 @@
+{
+  "byte_budget": 65536,
+  "inventory_pin": "c2ee7f2038913c0521578d6d75cf11ed13cfc6d427fb2d79fadac059d1920d41",
+  "report_sizes": [
+    226,
+    226,
+    226,
+    226,
+    226,
+    226,
+    226,
+    226,
+    226,
+    226,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    227,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    26750,
+    213119
+  ],
+  "trials": [
+    {
+      "snapshot": false,
+      "pair": 0,
+      "arm": "count",
+      "pages": [
+        {
+          "count": 16,
+          "report_bytes": 3622,
+          "next_byte": 3602
+        },
+        {
+          "count": 16,
+          "report_bytes": 3632,
+          "next_byte": 7234
+        },
+        {
+          "count": 16,
+          "report_bytes": 428000,
+          "next_byte": 10866
+        },
+        {
+          "count": 16,
+          "report_bytes": 428000,
+          "next_byte": 14498
+        },
+        {
+          "count": 1,
+          "report_bytes": 213119,
+          "next_byte": 14725
+        }
+      ],
+      "timing": {
+        "page_ns": [
+          5135880,
+          5618425,
+          13362306,
+          17774772,
+          7423788
+        ],
+        "total_ns": 49315171,
+        "state_bytes": 8192,
+        "verified": 65
+      }
+    },
+    {
+      "snapshot": false,
+      "pair": 0,
+      "arm": "bytes",
+      "pages": [
+        {
+          "count": 16,
+          "report_bytes": 3622,
+          "next_byte": 3602
+        },
+        {
+          "count": 16,
+          "report_bytes": 3632,
+          "next_byte": 7234
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 7688
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 8142
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 8596
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 9050
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 9504
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 9958
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 10412
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 10866
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 11320
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 11774
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 12228
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 12682
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 13136
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 13590
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 14044
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 14498
+        },
+        {
+          "count": 1,
+          "report_bytes": 213119,
+          "next_byte": 14725
+        }
+      ],
+      "timing": {
+        "page_ns": [
+          4499788,
+          5016317,
+          3001296,
+          2483257,
+          2637469,
+          2558598,
+          2091168,
+          2218381,
+          2442224,
+          2502000,
+          2424077,
+          1903647,
+          2002095,
+          2342143,
+          2271711,
+          2104057,
+          1799328,
+          2230769,
+          5945158
+        ],
+        "total_ns": 52473483,
+        "state_bytes": 8192,
+        "verified": 65
+      }
+    },
+    {
+      "snapshot": false,
+      "pair": 1,
+      "arm": "bytes",
+      "pages": [
+        {
+          "count": 16,
+          "report_bytes": 3622,
+          "next_byte": 3602
+        },
+        {
+          "count": 16,
+          "report_bytes": 3632,
+          "next_byte": 7234
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 7688
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 8142
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 8596
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 9050
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 9504
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 9958
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 10412
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 10866
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 11320
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 11774
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 12228
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 12682
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 13136
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 13590
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 14044
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 14498
+        },
+        {
+          "count": 1,
+          "report_bytes": 213119,
+          "next_byte": 14725
+        }
+      ],
+      "timing": {
+        "page_ns": [
+          4046736,
+          3802080,
+          2823967,
+          2107007,
+          2366724,
+          2636065,
+          2225658,
+          2177370,
+          2166033,
+          2337029,
+          2073785,
+          2448575,
+          2072297,
+          3153468,
+          3447945,
+          2401534,
+          2233872,
+          1780234,
+          4142545
+        ],
+        "total_ns": 50442924,
+        "state_bytes": 8192,
+        "verified": 65
+      }
+    },
+    {
+      "snapshot": false,
+      "pair": 1,
+      "arm": "count",
+      "pages": [
+        {
+          "count": 16,
+          "report_bytes": 3622,
+          "next_byte": 3602
+        },
+        {
+          "count": 16,
+          "report_bytes": 3632,
+          "next_byte": 7234
+        },
+        {
+          "count": 16,
+          "report_bytes": 428000,
+          "next_byte": 10866
+        },
+        {
+          "count": 16,
+          "report_bytes": 428000,
+          "next_byte": 14498
+        },
+        {
+          "count": 1,
+          "report_bytes": 213119,
+          "next_byte": 14725
+        }
+      ],
+      "timing": {
+        "page_ns": [
+          5573032,
+          4916807,
+          19669732,
+          15771247,
+          5416931
+        ],
+        "total_ns": 51347749,
+        "state_bytes": 8192,
+        "verified": 65
+      }
+    },
+    {
+      "snapshot": true,
+      "pair": 0,
+      "arm": "count",
+      "pages": [
+        {
+          "count": 16,
+          "report_bytes": 3622,
+          "next_byte": 3602
+        },
+        {
+          "count": 16,
+          "report_bytes": 3632,
+          "next_byte": 7234
+        },
+        {
+          "count": 16,
+          "report_bytes": 428000,
+          "next_byte": 10866
+        },
+        {
+          "count": 16,
+          "report_bytes": 428000,
+          "next_byte": 14498
+        },
+        {
+          "count": 1,
+          "report_bytes": 213119,
+          "next_byte": 14725
+        }
+      ],
+      "timing": {
+        "page_ns": [
+          5522025,
+          5310047,
+          12723517,
+          20455553,
+          6649199
+        ],
+        "total_ns": 50660341,
+        "state_bytes": 32768,
+        "verified": 65
+      }
+    },
+    {
+      "snapshot": true,
+      "pair": 0,
+      "arm": "bytes",
+      "pages": [
+        {
+          "count": 16,
+          "report_bytes": 3622,
+          "next_byte": 3602
+        },
+        {
+          "count": 16,
+          "report_bytes": 3632,
+          "next_byte": 7234
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 7688
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 8142
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 8596
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 9050
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 9504
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 9958
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 10412
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 10866
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 11320
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 11774
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 12228
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 12682
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 13136
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 13590
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 14044
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 14498
+        },
+        {
+          "count": 1,
+          "report_bytes": 213119,
+          "next_byte": 14725
+        }
+      ],
+      "timing": {
+        "page_ns": [
+          5982157,
+          6793507,
+          2354703,
+          2371924,
+          2149453,
+          2896890,
+          2548053,
+          2237176,
+          2678338,
+          2842655,
+          2414356,
+          2582629,
+          2401202,
+          2799228,
+          2311657,
+          2500306,
+          2484897,
+          2240021,
+          6247624
+        ],
+        "total_ns": 58836776,
+        "state_bytes": 32768,
+        "verified": 65
+      }
+    },
+    {
+      "snapshot": true,
+      "pair": 1,
+      "arm": "bytes",
+      "pages": [
+        {
+          "count": 16,
+          "report_bytes": 3622,
+          "next_byte": 3602
+        },
+        {
+          "count": 16,
+          "report_bytes": 3632,
+          "next_byte": 7234
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 7688
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 8142
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 8596
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 9050
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 9504
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 9958
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 10412
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 10866
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 11320
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 11774
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 12228
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 12682
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 13136
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 13590
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 14044
+        },
+        {
+          "count": 2,
+          "report_bytes": 53500,
+          "next_byte": 14498
+        },
+        {
+          "count": 1,
+          "report_bytes": 213119,
+          "next_byte": 14725
+        }
+      ],
+      "timing": {
+        "page_ns": [
+          6977285,
+          6688546,
+          2590092,
+          2272813,
+          2933524,
+          3095007,
+          2328231,
+          2158304,
+          2044087,
+          2075473,
+          2186208,
+          2642506,
+          1908261,
+          3576119,
+          7548648,
+          15159170,
+          7217234,
+          7558324,
+          10993947
+        ],
+        "total_ns": 91953779,
+        "state_bytes": 32768,
+        "verified": 65
+      }
+    },
+    {
+      "snapshot": true,
+      "pair": 1,
+      "arm": "count",
+      "pages": [
+        {
+          "count": 16,
+          "report_bytes": 3622,
+          "next_byte": 3602
+        },
+        {
+          "count": 16,
+          "report_bytes": 3632,
+          "next_byte": 7234
+        },
+        {
+          "count": 16,
+          "report_bytes": 428000,
+          "next_byte": 10866
+        },
+        {
+          "count": 16,
+          "report_bytes": 428000,
+          "next_byte": 14498
+        },
+        {
+          "count": 1,
+          "report_bytes": 213119,
+          "next_byte": 14725
+        }
+      ],
+      "timing": {
+        "page_ns": [
+          11687911,
+          8907060,
+          29814634,
+          17164714,
+          5020632
+        ],
+        "total_ns": 72594951,
+        "state_bytes": 32768,
+        "verified": 65
+      }
+    }
+  ]
+}
