@@ -698,3 +698,20 @@ Each sweep includes inventory and report reads, cursor transactions and stage
 retirement. File restoration and independent verification are outside timing.
 This four-block local run used a shared host and uncontrolled filesystem caches.
 [Protocol](docs/mixed-report-pages.md) · [Per-page times and inventory pins](docs/evidence/mixed-report-sweep.json)
+
+### Limit report bytes per cursor call
+
+Pass `--report-byte-budget 65536` to `maintenance_cursor.py` in either
+ordinary or snapshot mode. The reader applies the assignment-count limit as
+well. If adding a report would exceed the byte budget, the cursor leaves
+that assignment for the next call. An oversized first report proceeds alone.
+The receipt includes the admitted regular-file sizes in `admitted_report_bytes`.
+The budget assumes stable restored files and excludes inventory and SQLite I/O.
+
+Run `python report_byte_drill.py` to compare both readers on the same clustered
+65-report fixture. With a 16-assignment limit, count-only pagination needed
+five calls and admitted up to 428,000 bytes on a multi-report page. Adding
+a 64 KiB budget took 19 calls and reduced that maximum to 53,500 bytes.
+The 213,119-byte report completed alone. All eight sweeps retired and
+independently verified all 65 reports.
+[Protocol](docs/report-byte-budget.md) · [Sizes, offsets and timings](docs/evidence/report-byte-budget.json)
