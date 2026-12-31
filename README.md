@@ -715,3 +715,18 @@ a 64 KiB budget took 19 calls and reduced that maximum to 53,500 bytes.
 The 213,119-byte report completed alone. All eight sweeps retired and
 independently verified all 65 reports.
 [Protocol](docs/report-byte-budget.md) · [Sizes, offsets and timings](docs/evidence/report-byte-budget.json)
+
+### Recover a deferred cursor page with competing callers
+
+Run `python deferred_cursor_drill.py` on a POSIX host. A first worker
+retires two reports and defers a larger third report. Two independent
+workers enter the same SQLite cursor's write path with 1 KiB and 64 KiB
+budgets. The drill kills the first worker on either side of commit, before
+it can return its receipt, and records how each surviving page advances.
+
+In 12 trials across ordinary and snapshot cursors, every pre-commit kill
+led to two repeated retirement checks that found the directories already
+absent. Every post-commit kill led to zero repeats. Both callers reached the
+inventory boundary in every trial. All 144 restored report outputs verified.
+These are process-death tests on a trusted local filesystem.
+[Protocol](docs/deferred-cursor-crash.md) · [Per-worker receipts and timings](docs/evidence/deferred-cursor.json)
