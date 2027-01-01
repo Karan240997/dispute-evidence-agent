@@ -730,3 +730,19 @@ absent. Every post-commit kill led to zero repeats. Both callers reached the
 inventory boundary in every trial. All 144 restored report outputs verified.
 These are process-death tests on a trusted local filesystem.
 [Protocol](docs/deferred-cursor-crash.md) · [Per-worker receipts and timings](docs/evidence/deferred-cursor.json)
+
+### Retry a busy maintenance cursor
+
+Use `--lock-timeout-ms 50` to limit SQLite's lock wait or `0` to return
+immediately on contention. The default is 30 seconds. On a busy response,
+retry with the same inventory, pin and state file. The retry may change
+`--report-byte-budget`. Each call reads the last committed offset after it
+acquires the write lock.
+
+Run `python cursor_lock_retry_drill.py`. Across 12 local trials with an
+independent writer holding the lock, every refused call preserved the cursor
+and restore directories. On retry with a 1 KiB budget, the next 26,749-byte
+report advanced alone each time. All 54 synthetic outputs verified. With a
+50 ms lock wait, whole-call duration ranged from 51.18 to 85.41 ms on the
+test host. Read and scheduling time contribute to that duration.
+[Protocol](docs/cursor-lock-retry.md) · [Receipts and timings](docs/evidence/cursor-lock-retry.json)

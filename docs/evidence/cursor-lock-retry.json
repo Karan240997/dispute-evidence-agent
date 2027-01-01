@@ -1,0 +1,998 @@
+[
+  {
+    "snapshot": false,
+    "warm": false,
+    "inventory_pin": "441a1933d2c3dccebf3dbe85b7478ae7d5810dbce014c48bf50a54dffc2ebf59",
+    "report_sizes": [
+      26749,
+      226,
+      226,
+      26749
+    ],
+    "offsets": [
+      0,
+      224,
+      448,
+      672,
+      896
+    ],
+    "timeout_ms": 50,
+    "failed_budget": 65536,
+    "retry_budget": 1024,
+    "busy_call_ns": 53384742,
+    "unchanged_after_busy": true,
+    "receipts": [
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 1,
+        "next_byte": 224,
+        "complete": false,
+        "admitted_report_bytes": 26749
+      },
+      {
+        "batch": {
+          "examined": 2,
+          "retired": 2,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 3,
+        "next_byte": 672,
+        "complete": false,
+        "admitted_report_bytes": 452
+      },
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 4,
+        "next_byte": 896,
+        "complete": true,
+        "admitted_report_bytes": 26749
+      }
+    ],
+    "eof": {
+      "batch": {
+        "examined": 0,
+        "retired": 0,
+        "nonempty": 0,
+        "absent": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "examined": 4,
+      "next_byte": 896,
+      "complete": true,
+      "admitted_report_bytes": 0
+    },
+    "verified_outputs": 4
+  },
+  {
+    "snapshot": false,
+    "warm": true,
+    "inventory_pin": "d036299820be292017c745b7fbd5b8281b798e09db09981d325d0a6ff9d751f9",
+    "report_sizes": [
+      226,
+      26749,
+      226,
+      226,
+      26749
+    ],
+    "offsets": [
+      0,
+      224,
+      448,
+      672,
+      896,
+      1120
+    ],
+    "timeout_ms": 50,
+    "failed_budget": 65536,
+    "retry_budget": 1024,
+    "busy_call_ns": 52081423,
+    "unchanged_after_busy": true,
+    "receipts": [
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 2,
+        "next_byte": 448,
+        "complete": false,
+        "admitted_report_bytes": 26749
+      },
+      {
+        "batch": {
+          "examined": 2,
+          "retired": 2,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 4,
+        "next_byte": 896,
+        "complete": false,
+        "admitted_report_bytes": 452
+      },
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 5,
+        "next_byte": 1120,
+        "complete": true,
+        "admitted_report_bytes": 26749
+      }
+    ],
+    "eof": {
+      "batch": {
+        "examined": 0,
+        "retired": 0,
+        "nonempty": 0,
+        "absent": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "examined": 5,
+      "next_byte": 1120,
+      "complete": true,
+      "admitted_report_bytes": 0
+    },
+    "verified_outputs": 5
+  },
+  {
+    "snapshot": true,
+    "warm": false,
+    "inventory_pin": "d926dfbca8231f712a91e6036a84617c0fb8379ef1ef5ca09c10a9693418f2ab",
+    "report_sizes": [
+      26749,
+      226,
+      226,
+      26749
+    ],
+    "offsets": [
+      0,
+      224,
+      448,
+      672,
+      896
+    ],
+    "timeout_ms": 50,
+    "failed_budget": 65536,
+    "retry_budget": 1024,
+    "busy_call_ns": 60549935,
+    "unchanged_after_busy": true,
+    "receipts": [
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 1,
+        "next_byte": 224,
+        "complete": false,
+        "admitted_report_bytes": 26749
+      },
+      {
+        "batch": {
+          "examined": 2,
+          "retired": 2,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 3,
+        "next_byte": 672,
+        "complete": false,
+        "admitted_report_bytes": 452
+      },
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 4,
+        "next_byte": 896,
+        "complete": true,
+        "admitted_report_bytes": 26749
+      }
+    ],
+    "eof": {
+      "batch": {
+        "examined": 0,
+        "retired": 0,
+        "nonempty": 0,
+        "absent": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "examined": 4,
+      "next_byte": 896,
+      "complete": true,
+      "admitted_report_bytes": 0
+    },
+    "verified_outputs": 4
+  },
+  {
+    "snapshot": true,
+    "warm": true,
+    "inventory_pin": "6ab75c68b06622de482dbd65df6359e43da6275670ed4c1a3cd89a15bde79608",
+    "report_sizes": [
+      226,
+      26749,
+      226,
+      226,
+      26749
+    ],
+    "offsets": [
+      0,
+      224,
+      448,
+      672,
+      896,
+      1120
+    ],
+    "timeout_ms": 50,
+    "failed_budget": 65536,
+    "retry_budget": 1024,
+    "busy_call_ns": 58050894,
+    "unchanged_after_busy": true,
+    "receipts": [
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 2,
+        "next_byte": 448,
+        "complete": false,
+        "admitted_report_bytes": 26749
+      },
+      {
+        "batch": {
+          "examined": 2,
+          "retired": 2,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 4,
+        "next_byte": 896,
+        "complete": false,
+        "admitted_report_bytes": 452
+      },
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 5,
+        "next_byte": 1120,
+        "complete": true,
+        "admitted_report_bytes": 26749
+      }
+    ],
+    "eof": {
+      "batch": {
+        "examined": 0,
+        "retired": 0,
+        "nonempty": 0,
+        "absent": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "examined": 5,
+      "next_byte": 1120,
+      "complete": true,
+      "admitted_report_bytes": 0
+    },
+    "verified_outputs": 5
+  },
+  {
+    "snapshot": false,
+    "warm": false,
+    "inventory_pin": "8aeaa2ba549a667e7090fa2d45a8249e2bde198a6c772e2fd95ec029049c163e",
+    "report_sizes": [
+      26749,
+      226,
+      226,
+      26749
+    ],
+    "offsets": [
+      0,
+      224,
+      448,
+      672,
+      896
+    ],
+    "timeout_ms": 50,
+    "failed_budget": 65536,
+    "retry_budget": 1024,
+    "busy_call_ns": 51507585,
+    "unchanged_after_busy": true,
+    "receipts": [
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 1,
+        "next_byte": 224,
+        "complete": false,
+        "admitted_report_bytes": 26749
+      },
+      {
+        "batch": {
+          "examined": 2,
+          "retired": 2,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 3,
+        "next_byte": 672,
+        "complete": false,
+        "admitted_report_bytes": 452
+      },
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 4,
+        "next_byte": 896,
+        "complete": true,
+        "admitted_report_bytes": 26749
+      }
+    ],
+    "eof": {
+      "batch": {
+        "examined": 0,
+        "retired": 0,
+        "nonempty": 0,
+        "absent": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "examined": 4,
+      "next_byte": 896,
+      "complete": true,
+      "admitted_report_bytes": 0
+    },
+    "verified_outputs": 4
+  },
+  {
+    "snapshot": false,
+    "warm": true,
+    "inventory_pin": "0e7b04f98a33e9a1dbaf62fd5672dfe8627bedaa9ae3be3ebfd606cafe3be629",
+    "report_sizes": [
+      226,
+      26749,
+      226,
+      226,
+      26749
+    ],
+    "offsets": [
+      0,
+      224,
+      448,
+      672,
+      896,
+      1120
+    ],
+    "timeout_ms": 50,
+    "failed_budget": 65536,
+    "retry_budget": 1024,
+    "busy_call_ns": 56656912,
+    "unchanged_after_busy": true,
+    "receipts": [
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 2,
+        "next_byte": 448,
+        "complete": false,
+        "admitted_report_bytes": 26749
+      },
+      {
+        "batch": {
+          "examined": 2,
+          "retired": 2,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 4,
+        "next_byte": 896,
+        "complete": false,
+        "admitted_report_bytes": 452
+      },
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 5,
+        "next_byte": 1120,
+        "complete": true,
+        "admitted_report_bytes": 26749
+      }
+    ],
+    "eof": {
+      "batch": {
+        "examined": 0,
+        "retired": 0,
+        "nonempty": 0,
+        "absent": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "examined": 5,
+      "next_byte": 1120,
+      "complete": true,
+      "admitted_report_bytes": 0
+    },
+    "verified_outputs": 5
+  },
+  {
+    "snapshot": true,
+    "warm": false,
+    "inventory_pin": "87a1d18174b38b66f18d28f29d8b89927062cd5bc98a0ed0f20e7e9415666625",
+    "report_sizes": [
+      26749,
+      226,
+      226,
+      26749
+    ],
+    "offsets": [
+      0,
+      224,
+      448,
+      672,
+      896
+    ],
+    "timeout_ms": 50,
+    "failed_budget": 65536,
+    "retry_budget": 1024,
+    "busy_call_ns": 51315050,
+    "unchanged_after_busy": true,
+    "receipts": [
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 1,
+        "next_byte": 224,
+        "complete": false,
+        "admitted_report_bytes": 26749
+      },
+      {
+        "batch": {
+          "examined": 2,
+          "retired": 2,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 3,
+        "next_byte": 672,
+        "complete": false,
+        "admitted_report_bytes": 452
+      },
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 4,
+        "next_byte": 896,
+        "complete": true,
+        "admitted_report_bytes": 26749
+      }
+    ],
+    "eof": {
+      "batch": {
+        "examined": 0,
+        "retired": 0,
+        "nonempty": 0,
+        "absent": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "examined": 4,
+      "next_byte": 896,
+      "complete": true,
+      "admitted_report_bytes": 0
+    },
+    "verified_outputs": 4
+  },
+  {
+    "snapshot": true,
+    "warm": true,
+    "inventory_pin": "e698d509f6c5136265cf265eeb8bbe22cc884344f48d3d3fc345f5f4ff08268a",
+    "report_sizes": [
+      226,
+      26749,
+      226,
+      226,
+      26749
+    ],
+    "offsets": [
+      0,
+      224,
+      448,
+      672,
+      896,
+      1120
+    ],
+    "timeout_ms": 50,
+    "failed_budget": 65536,
+    "retry_budget": 1024,
+    "busy_call_ns": 59953428,
+    "unchanged_after_busy": true,
+    "receipts": [
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 2,
+        "next_byte": 448,
+        "complete": false,
+        "admitted_report_bytes": 26749
+      },
+      {
+        "batch": {
+          "examined": 2,
+          "retired": 2,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 4,
+        "next_byte": 896,
+        "complete": false,
+        "admitted_report_bytes": 452
+      },
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 5,
+        "next_byte": 1120,
+        "complete": true,
+        "admitted_report_bytes": 26749
+      }
+    ],
+    "eof": {
+      "batch": {
+        "examined": 0,
+        "retired": 0,
+        "nonempty": 0,
+        "absent": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "examined": 5,
+      "next_byte": 1120,
+      "complete": true,
+      "admitted_report_bytes": 0
+    },
+    "verified_outputs": 5
+  },
+  {
+    "snapshot": false,
+    "warm": false,
+    "inventory_pin": "edeef168c64b2000a9e85c924009dad97c7d733f5d25d5c432fa5248fba6cc57",
+    "report_sizes": [
+      26749,
+      226,
+      226,
+      26749
+    ],
+    "offsets": [
+      0,
+      224,
+      448,
+      672,
+      896
+    ],
+    "timeout_ms": 50,
+    "failed_budget": 65536,
+    "retry_budget": 1024,
+    "busy_call_ns": 54101242,
+    "unchanged_after_busy": true,
+    "receipts": [
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 1,
+        "next_byte": 224,
+        "complete": false,
+        "admitted_report_bytes": 26749
+      },
+      {
+        "batch": {
+          "examined": 2,
+          "retired": 2,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 3,
+        "next_byte": 672,
+        "complete": false,
+        "admitted_report_bytes": 452
+      },
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 4,
+        "next_byte": 896,
+        "complete": true,
+        "admitted_report_bytes": 26749
+      }
+    ],
+    "eof": {
+      "batch": {
+        "examined": 0,
+        "retired": 0,
+        "nonempty": 0,
+        "absent": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "examined": 4,
+      "next_byte": 896,
+      "complete": true,
+      "admitted_report_bytes": 0
+    },
+    "verified_outputs": 4
+  },
+  {
+    "snapshot": false,
+    "warm": true,
+    "inventory_pin": "e1daadc52a2ba42c02717b475b11f1f437e635d780e6b9517e0a17ac600721d8",
+    "report_sizes": [
+      226,
+      26749,
+      226,
+      226,
+      26749
+    ],
+    "offsets": [
+      0,
+      224,
+      448,
+      672,
+      896,
+      1120
+    ],
+    "timeout_ms": 50,
+    "failed_budget": 65536,
+    "retry_budget": 1024,
+    "busy_call_ns": 85411569,
+    "unchanged_after_busy": true,
+    "receipts": [
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 2,
+        "next_byte": 448,
+        "complete": false,
+        "admitted_report_bytes": 26749
+      },
+      {
+        "batch": {
+          "examined": 2,
+          "retired": 2,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 4,
+        "next_byte": 896,
+        "complete": false,
+        "admitted_report_bytes": 452
+      },
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 5,
+        "next_byte": 1120,
+        "complete": true,
+        "admitted_report_bytes": 26749
+      }
+    ],
+    "eof": {
+      "batch": {
+        "examined": 0,
+        "retired": 0,
+        "nonempty": 0,
+        "absent": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "examined": 5,
+      "next_byte": 1120,
+      "complete": true,
+      "admitted_report_bytes": 0
+    },
+    "verified_outputs": 5
+  },
+  {
+    "snapshot": true,
+    "warm": false,
+    "inventory_pin": "4d94ba15073898b12fe1a4bc5ca7573b119d79d8915301643c572f21b445c971",
+    "report_sizes": [
+      26749,
+      226,
+      226,
+      26749
+    ],
+    "offsets": [
+      0,
+      224,
+      448,
+      672,
+      896
+    ],
+    "timeout_ms": 50,
+    "failed_budget": 65536,
+    "retry_budget": 1024,
+    "busy_call_ns": 53536585,
+    "unchanged_after_busy": true,
+    "receipts": [
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 1,
+        "next_byte": 224,
+        "complete": false,
+        "admitted_report_bytes": 26749
+      },
+      {
+        "batch": {
+          "examined": 2,
+          "retired": 2,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 3,
+        "next_byte": 672,
+        "complete": false,
+        "admitted_report_bytes": 452
+      },
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 4,
+        "next_byte": 896,
+        "complete": true,
+        "admitted_report_bytes": 26749
+      }
+    ],
+    "eof": {
+      "batch": {
+        "examined": 0,
+        "retired": 0,
+        "nonempty": 0,
+        "absent": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "examined": 4,
+      "next_byte": 896,
+      "complete": true,
+      "admitted_report_bytes": 0
+    },
+    "verified_outputs": 4
+  },
+  {
+    "snapshot": true,
+    "warm": true,
+    "inventory_pin": "a264baec357f8bb716dadbfca06464c8aa0e980ab402bf25d9790aa7db59f2c5",
+    "report_sizes": [
+      226,
+      26749,
+      226,
+      226,
+      26749
+    ],
+    "offsets": [
+      0,
+      224,
+      448,
+      672,
+      896,
+      1120
+    ],
+    "timeout_ms": 50,
+    "failed_budget": 65536,
+    "retry_budget": 1024,
+    "busy_call_ns": 51179849,
+    "unchanged_after_busy": true,
+    "receipts": [
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 2,
+        "next_byte": 448,
+        "complete": false,
+        "admitted_report_bytes": 26749
+      },
+      {
+        "batch": {
+          "examined": 2,
+          "retired": 2,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 4,
+        "next_byte": 896,
+        "complete": false,
+        "admitted_report_bytes": 452
+      },
+      {
+        "batch": {
+          "examined": 1,
+          "retired": 1,
+          "nonempty": 0,
+          "absent": 0,
+          "invalid": 0,
+          "missing": 0
+        },
+        "examined": 5,
+        "next_byte": 1120,
+        "complete": true,
+        "admitted_report_bytes": 26749
+      }
+    ],
+    "eof": {
+      "batch": {
+        "examined": 0,
+        "retired": 0,
+        "nonempty": 0,
+        "absent": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "examined": 5,
+      "next_byte": 1120,
+      "complete": true,
+      "admitted_report_bytes": 0
+    },
+    "verified_outputs": 5
+  }
+]

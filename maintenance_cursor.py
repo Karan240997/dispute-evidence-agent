@@ -86,7 +86,13 @@ def read_snapshot_page(db, inventory, pin, offset, limit, byte_budget=None):
     return counts, after, info.st_size, used
 
 
-def resume(inventory, pin, state, limit, *, snapshot=False, report_byte_budget=None):
+DEFAULT_LOCK_TIMEOUT_MS = 30_000
+
+
+def resume(inventory, pin, state, limit, *, snapshot=False, report_byte_budget=None,
+           lock_timeout_ms=DEFAULT_LOCK_TIMEOUT_MS):
+    if type(lock_timeout_ms) is not int or not 0 <= lock_timeout_ms <= 2**31 - 1:
+        raise ValueError("Lock timeout must be an integer from 0 to 2147483647 milliseconds.")
     if type(limit) is not int or limit <= 0:
         raise ValueError("Limit must be a positive integer.")
     if report_byte_budget is not None and (type(report_byte_budget) is not int or report_byte_budget <= 0):
@@ -95,7 +101,7 @@ def resume(inventory, pin, state, limit, *, snapshot=False, report_byte_budget=N
         content = inventory.read_bytes()
         if sha256(content).hexdigest() != pin:
             raise ValueError("Inventory bytes differ from expected pin.")
-    with closing(sqlite3.connect(state, timeout=30)) as db:
+    with closing(sqlite3.connect(state, timeout=lock_timeout_ms / 1000)) as db:
         with db:
             db.execute("BEGIN IMMEDIATE")
             db.execute("CREATE TABLE IF NOT EXISTS cursor (id INTEGER PRIMARY KEY CHECK(id=1), "
@@ -129,6 +135,16 @@ if __name__ == "__main__":
                         help="Import pinned rows once into the trusted local cursor database.")
     parser.add_argument("--report-byte-budget", type=int,
                         help="Admit this many report bytes per call, or one larger report alone.")
+    parser.add_argument("--lock-timeout-ms", type=int, default=DEFAULT_LOCK_TIMEOUT_MS,
+                        help="SQLite lock wait in milliseconds (default 30000, 0 returns immediately).")
     args = parser.parse_args()
-    print(json.dumps(resume(args.inventory, args.pin, args.state, args.limit, snapshot=args.snapshot,
-                            report_byte_budget=args.report_byte_budget)))
+    try:
+        receipt = resume(args.inventory, args.pin, args.state, args.limit, snapshot=args.snapshot,
+                         report_byte_budget=args.report_byte_budget, lock_timeout_ms=args.lock_timeout_ms)
+    except sqlite3.OperationalError as error:
+        if getattr(error, "sqlite_errorcode", None) != sqlite3.SQLITE_BUSY:
+            raise
+        parser.exit(1, "Cursor database is busy. Retry with the same inventory and state file.\n")
+    except ValueError as error:
+        parser.error(str(error))
+    print(json.dumps(receipt))
