@@ -746,3 +746,13 @@ report advanced alone each time. All 54 synthetic outputs verified. With a
 50 ms lock wait, whole-call duration ranged from 51.18 to 85.41 ms on the
 test host. Read and scheduling time contribute to that duration.
 [Protocol](docs/cursor-lock-retry.md) · [Receipts and timings](docs/evidence/cursor-lock-retry.json)
+
+### Resume after a competing writer advances the inventory
+
+Run `python cursor_backoff_drill.py` to exercise a writer committing while
+another caller backs off after SQLITE_BUSY. Six partial-progress trials
+resumed at the next unprocessed assignment and admitted its 26,749-byte
+report alone under a 1 KiB budget. In six other trials the intervening writer
+finished the inventory and the retry examined zero assignments. The two
+reader modes verified all 60 restored outputs without repeated retirements.
+[Protocol](docs/cursor-backoff.md) · [Per-call receipts and timings](docs/evidence/cursor-backoff.json)
